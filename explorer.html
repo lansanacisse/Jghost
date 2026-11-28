@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="module" src="assets/js/explorer.js"></script>
 </head>
@@ -20,26 +20,28 @@
     <a class="brand" href="index.html"><span class="brand-name">GhostJob</span><span class="brand-tag">observatoire · FR</span></a>
     <nav class="nav" aria-label="Navigation principale">
       <a href="explorer.html" aria-current="page">Explorer</a>
-      <a href="index.html#methodologie">Méthodologie</a>
-      <a class="secondary" href="moderation.html">Espace modération</a>
-      <a class="btn btn-primary btn-sm" href="signaler.html">Signaler une offre</a>
+      <a class="wide-only" href="index.html#methodologie">Méthodologie</a>
+      <a class="btn btn-primary btn-sm" href="signaler.html">Signaler<span class="wide-only">&nbsp;une offre</span></a>
     </nav>
   </div>
 </header>
 
-<main id="contenu" class="wrap" style="padding-bottom:80px">
-  <div class="page-head"><h1 style="margin-bottom:28px">Explorer les signalements</h1></div>
+<main id="contenu" class="wrap page">
+  <h1 class="page-title">Explorer les signalements</h1>
+  <p class="intro">Seuls les signalements relus par la modération apparaissent ici.</p>
   <form id="search-form" role="search">
     <label for="q" class="label">Entreprise, poste, ville ou plateforme</label>
     <input id="q" class="input" type="search" placeholder="ex. Data Analyst, Lyon, Indeed" autocomplete="off">
   </form>
-  <div id="cats" class="chips" role="group" aria-label="Motif" style="margin:16px 0 10px"></div>
-  <div id="filters" class="chips" role="group" aria-label="Critères" style="margin-bottom:28px"></div>
+  <div class="filters">
+    <div id="cats" class="chips" role="group" aria-label="Motif"></div>
+    <div id="filters" class="chips" role="group" aria-label="Critères"></div>
+  </div>
 
   <div class="toolbar">
     <span id="count" aria-live="polite"></span>
     <span class="toolbar-right">
-      <button id="reset" type="button" class="btn-link" style="color:var(--accent);text-decoration:none" hidden>Réinitialiser les filtres</button>
+      <button id="reset" type="button" class="btn-link" hidden>Réinitialiser les filtres</button>
       <label for="sort">Trier par</label>
       <select id="sort" class="select">
         <option value="date">Plus récents</option>
@@ -47,12 +49,24 @@
       </select>
     </span>
   </div>
-  <ol id="list" class="reports" style="border-top:0"></ol>
+  <ol id="list" class="reports"></ol>
   <div id="empty" class="empty" hidden>
     <p>Aucun signalement ne correspond. Si vous avez repéré cette offre, vous pouvez la signaler.</p>
     <a class="btn btn-primary btn-sm" href="signaler.html">Signaler une offre</a>
   </div>
-  <p class="note" style="margin-top:24px">Prototype : entreprises et signalements fictifs.</p>
+  <p class="note">Prototype : entreprises et signalements fictifs.</p>
 </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-nav" aria-label="Pied de page">
+      <a href="index.html#methodologie">Méthodologie</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="signaler.html">Signaler une offre</a>
+      <a href="moderation.html">Espace modération (démo)</a>
+    </nav>
+    <p class="footer-legal">GhostJob, observatoire indépendant, prototype 2026. Mentions légales, CGU, confidentialité et politique de modération : en préparation avant l'ouverture publique.</p>
+  </div>
+</footer>
 </body>
 </html>
