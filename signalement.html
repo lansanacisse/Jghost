@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Data Analyst confirmé, Altamira Conseil — signalement GhostJob</title>
-<meta name="description" content="Signalement modéré : republication répétée d'une offre Data Analyst à Lyon, avec historique des observations et réponse de l'entreprise.">
+<title>Signalement — GhostJob</title>
+<meta name="description" content="Fiche publique d'un signalement d'offre d'emploi : observations, historique de l'annonce et réponse de l'entreprise.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="module" src="assets/js/signalement.js"></script>
 </head>
@@ -20,94 +20,103 @@
     <a class="brand" href="index.html"><span class="brand-name">GhostJob</span><span class="brand-tag">observatoire · FR</span></a>
     <nav class="nav" aria-label="Navigation principale">
       <a href="explorer.html">Explorer</a>
-      <a href="index.html#methodologie">Méthodologie</a>
-      <a class="secondary" href="moderation.html">Espace modération</a>
-      <a class="btn btn-primary btn-sm" href="signaler.html">Signaler une offre</a>
+      <a class="wide-only" href="index.html#methodologie">Méthodologie</a>
+      <a class="btn btn-primary btn-sm" href="signaler.html">Signaler<span class="wide-only">&nbsp;une offre</span></a>
     </nav>
   </div>
 </header>
 
-<main id="contenu" class="wrap" style="padding-bottom:80px">
-  <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="explorer.html">Signalements</a> / Altamira Conseil</nav>
-  <p class="tags">
-    <span>Republication répétée</span>
-    <span class="st-published">Publié après modération</span>
-    <span class="mono note">GJ-2026-01842</span>
-  </p>
-  <h1 style="font-size:clamp(32px,5vw,44px);line-height:1.12;margin-bottom:8px">Data Analyst confirmé (H/F)</h1>
-  <p style="font-size:17px;color:var(--text-3);margin-bottom:40px">Altamira Conseil · Lyon (69) · CDI · diffusée sur LinkedIn et Indeed</p>
+<main id="contenu" class="wrap page page-fiche">
+  <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="explorer.html">Signalements</a> / <span id="crumb"></span></nav>
 
-  <div class="layout">
-    <div class="layout-main">
-      <section aria-labelledby="h-obs" style="margin-bottom:48px">
-        <h2 id="h-obs" style="font-size:28px;margin-bottom:8px">Ce qui a été observé</h2>
-        <dl class="obs" style="margin:0">
-          <div><dt class="st-published">Vérifié par la modération</dt><dd>L'annonce a été observée en ligne à 5 dates distinctes entre janvier et novembre 2026, dont 2 republications sous une nouvelle URL.</dd></div>
-          <div><dt class="st-info">Déclaration d'un utilisateur</dt><dd>« J'ai candidaté en mars, sans réponse. La même offre est réapparue en juin avec un descriptif quasi identique. »</dd></div>
-          <div><dt class="st-contested">Information contestée</dt><dd>Selon un contributeur, le poste aurait été pourvu en avril. L'entreprise ne l'a pas confirmé.</dd></div>
-        </dl>
-      </section>
+  <div id="not-found" class="empty" hidden>
+    <h1 class="page-title">Signalement introuvable</h1>
+    <p>Ce signalement n'existe pas, n'est pas encore publié ou a été retiré.</p>
+    <a class="btn btn-primary btn-sm" href="explorer.html">Explorer les signalements</a>
+  </div>
 
-      <section aria-labelledby="h-hist" style="margin-bottom:48px">
-        <h2 id="h-hist" style="font-size:28px;margin-bottom:16px">Historique de l'annonce</h2>
-        <ol class="timeline">
-          <li><time datetime="2026-01-12">12/01/2026</time><span>Première observation sur LinkedIn</span></li>
-          <li><time datetime="2026-03-15">15/03/2026</time><span>Nouvelle observation</span></li>
-          <li><time datetime="2026-06-20">20/06/2026</time><span>Republication sous une nouvelle URL</span></li>
-          <li><time datetime="2026-09-10">10/09/2026</time><span>Descriptif modifié : liste des missions réécrite</span></li>
-          <li><time datetime="2026-11-20">20/11/2026</time><span>Nouvelle observation sur Indeed</span></li>
-        </ol>
-      </section>
+  <article id="fiche" hidden>
+    <p class="tags">
+      <span id="f-cat"></span>
+      <span id="f-status"></span>
+      <span id="f-id" class="mono muted"></span>
+    </p>
+    <h1 id="f-title" class="page-title"></h1>
+    <p id="f-sub" class="fiche-sub"></p>
 
-      <section aria-labelledby="h-rep" style="margin-bottom:48px">
-        <h2 id="h-rep" style="font-size:28px;margin-bottom:4px">Réponse de l'entreprise</h2>
-        <p class="muted" style="font-size:14px;margin-bottom:12px">Publiée le 26/11/2026 par un représentant dont l'identité a été vérifiée.</p>
-        <blockquote class="reply">« Ce poste correspond à un besoin récurrent : nous recrutons plusieurs analystes par an et republions l'offre à chaque ouverture. »</blockquote>
-      </section>
+    <div class="layout">
+      <div class="layout-main">
+        <section class="block" aria-labelledby="h-obs">
+          <h2 id="h-obs" class="block-title">Ce qui a été observé</h2>
+          <dl id="f-obs" class="obs"></dl>
+        </section>
 
-      <section aria-labelledby="h-conf">
-        <h2 id="h-conf" style="font-size:28px;margin-bottom:4px">Vous avez vu cette annonce ?</h2>
-        <p class="muted" style="font-size:14px;margin-bottom:16px">Ces confirmations documentent des observations. Ce n'est pas un vote sur l'entreprise.</p>
-        <div id="confirms" class="actions" style="gap:8px"></div>
-      </section>
-    </div>
+        <section class="block" aria-labelledby="h-hist">
+          <h2 id="h-hist" class="block-title">Historique de l'annonce</h2>
+          <ol id="f-history" class="timeline"></ol>
+        </section>
 
-    <aside class="layout-side" aria-label="Synthèse et actions">
-      <dl class="facts">
-        <dt>Signalements</dt><dd>3</dd>
-        <dt>Observations</dt><dd>14</dd>
-        <dt>1re observation</dt><dd>12/01/2026</dd>
-        <dt>Dernière</dt><dd>20/11/2026</dd>
-        <dt>Justificatifs</dt><dd>4 captures, dont 2 publiées</dd>
-        <dt>Source</dt><dd class="mono" style="font-size:13px;word-break:break-all">linkedin.com/jobs/view/…</dd>
-      </dl>
-      <button id="follow" type="button" class="btn btn-primary" aria-pressed="false">Suivre cette annonce</button>
-      <a class="btn" href="signaler.html">Ajouter une observation</a>
-      <div style="display:flex;flex-direction:column;gap:4px;margin-top:8px">
-        <button type="button" class="btn-link" data-mode="claim" aria-controls="request" aria-expanded="false">Vous représentez cette entreprise ? Répondre</button>
-        <button type="button" class="btn-link" data-mode="contest" aria-controls="request" aria-expanded="false">Contester ou demander une rectification</button>
+        <section class="block" aria-labelledby="h-rep">
+          <h2 id="h-rep" class="block-title">Réponse de l'entreprise</h2>
+          <div id="f-reply"></div>
+        </section>
+
+        <section aria-labelledby="h-conf">
+          <h2 id="h-conf" class="block-title">Vous avez vu cette annonce ?</h2>
+          <p class="caption">Ces confirmations documentent des observations. Ce n'est pas un vote sur l'entreprise.</p>
+          <div id="confirms" class="actions tight"></div>
+        </section>
       </div>
 
-      <form id="request" class="panel" hidden novalidate>
-        <h3 id="request-title">Contester ou demander une rectification</h3>
-        <div class="field">
-          <label for="r-email">E-mail de contact</label>
-          <input id="r-email" class="input" type="email" autocomplete="email" aria-describedby="r-error">
+      <aside class="layout-side" aria-label="Synthèse et actions">
+        <dl class="facts">
+          <dt>Signalements</dt><dd id="f-reports"></dd>
+          <dt>Observations</dt><dd id="f-count"></dd>
+          <dt>1re observation</dt><dd id="f-first"></dd>
+          <dt>Dernier événement</dt><dd id="f-last"></dd>
+          <dt>Justificatifs</dt><dd id="f-evidence"></dd>
+          <dt>Source</dt><dd id="f-source" class="source"></dd>
+        </dl>
+        <button id="follow" type="button" class="btn btn-primary" aria-pressed="false">Suivre cette annonce</button>
+        <a class="btn" href="signaler.html">Ajouter une observation</a>
+        <div class="stack-links">
+          <button type="button" class="btn-link" data-mode="claim" aria-controls="request" aria-expanded="false">Vous représentez cette entreprise ? Répondre</button>
+          <button type="button" class="btn-link" data-mode="contest" aria-controls="request" aria-expanded="false">Contester ou demander une rectification</button>
         </div>
-        <div class="field">
-          <label for="r-msg">Message (30 caractères minimum)</label>
-          <textarea id="r-msg" class="textarea" rows="4" aria-describedby="r-error"></textarea>
-        </div>
-        <p id="r-error" class="error" role="alert" style="font-size:13px"></p>
-        <div class="actions" style="gap:8px">
-          <button type="submit" class="btn btn-primary btn-sm">Envoyer</button>
-          <button id="r-cancel" type="button" class="btn btn-sm">Annuler</button>
-        </div>
-      </form>
-      <p id="request-done" class="status-box" role="status" hidden>Demande enregistrée. La modération vous répondra par e-mail ; le signalement reste visible pendant l'examen.</p>
-    </aside>
-  </div>
-  <p class="note" style="margin-top:56px">Un signalement n'est pas une preuve d'irrégularité. Prototype : entreprise fictive.</p>
+
+        <form id="request" class="panel" hidden novalidate>
+          <h3 id="request-title">Contester ou demander une rectification</h3>
+          <div class="field">
+            <label for="r-email">E-mail de contact</label>
+            <input id="r-email" class="input" type="email" autocomplete="email" aria-describedby="r-error">
+          </div>
+          <div class="field">
+            <label for="r-msg">Message (30 caractères minimum)</label>
+            <textarea id="r-msg" class="textarea" rows="4" aria-describedby="r-error"></textarea>
+          </div>
+          <p id="r-error" class="help error" role="alert"></p>
+          <div class="actions tight">
+            <button type="submit" class="btn btn-primary btn-sm">Envoyer</button>
+            <button id="r-cancel" type="button" class="btn btn-sm">Annuler</button>
+          </div>
+        </form>
+        <p id="request-done" class="status-box" role="status" hidden>Demande enregistrée. La modération vous répondra par e-mail ; le signalement reste visible pendant l'examen.</p>
+      </aside>
+    </div>
+    <p class="note">Un signalement n'est pas une preuve d'irrégularité. Prototype : entreprise fictive.</p>
+  </article>
 </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="footer-nav" aria-label="Pied de page">
+      <a href="index.html#methodologie">Méthodologie</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="signaler.html">Signaler une offre</a>
+      <a href="moderation.html">Espace modération (démo)</a>
+    </nav>
+    <p class="footer-legal">GhostJob, observatoire indépendant, prototype 2026. Mentions légales, CGU, confidentialité et politique de modération : en préparation avant l'ouverture publique.</p>
+  </div>
+</footer>
 </body>
 </html>

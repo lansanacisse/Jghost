@@ -10,7 +10,7 @@ Site statique HTML, CSS et JavaScript (modules ES), sans dépendance ni étape d
 |---|---|
 | `index.html` | Accueil : présentation, derniers signalements filtrables, motifs, méthodologie |
 | `explorer.html` | Recherche par texte, motif et critères ; tri ; filtres repris dans l'URL (`?q=…&motif=…`) |
-| `signalement.html` | Fiche publique : observations, historique, réponse de l'entreprise, confirmations, contestation |
+| `signalement.html?id=GJ-…` | Fiche publique générée depuis les données : observations, historique, réponse de l'entreprise, confirmations, contestation ; état « introuvable » pour un identifiant inconnu |
 | `signaler.html` | Formulaire de signalement en 3 étapes avec validation |
 | `moderation.html` | File de modération : décisions, note obligatoire pour un rejet, journal |
 
@@ -22,6 +22,8 @@ assets/js/data.js      données de démonstration (à remplacer par l'API)
 assets/js/ui.js        aides DOM partagées
 assets/js/*.js         un script par page
 ```
+
+L'en-tête et le pied de page sont répétés dans chaque page HTML (site sans étape de build) : toute modification doit être reportée dans les cinq fichiers.
 
 ## Lancer en local
 

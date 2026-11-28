@@ -9,60 +9,60 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="module" src="assets/js/moderation.js"></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="site-header">
-  <div class="wrap" style="max-width:1240px">
+  <div class="wrap wrap-wide">
     <a class="brand" href="index.html"><span class="brand-name">GhostJob</span><span class="brand-tag admin">modération</span></a>
-    <a href="index.html" style="font-size:15px;color:var(--text-3);min-height:44px;display:inline-flex;align-items:center">Retour au site public</a>
+    <a class="header-aside" href="index.html">Retour au site public</a>
   </div>
 </header>
 
-<main id="contenu" class="wrap" style="max-width:1240px;padding-top:32px;padding-bottom:80px">
-  <h1 style="font-size:34px;margin-bottom:6px">File de modération</h1>
-  <p id="counts" aria-live="polite" style="font-size:15px;color:var(--text-3);margin-bottom:24px"></p>
-  <div id="tabs" class="chips" role="group" aria-label="Filtrer la file" style="margin-bottom:24px"></div>
+<main id="contenu" class="wrap wrap-wide page">
+  <h1 class="page-title">File de modération</h1>
+  <p id="counts" class="counts" aria-live="polite"></p>
+  <div id="tabs" class="chips filters" role="group" aria-label="Filtrer la file"></div>
 
-  <div class="layout" style="gap:32px">
-    <section aria-label="Dossiers" style="flex:1 1 340px;min-width:0">
+  <div class="mod-layout">
+    <section class="mod-list" aria-label="Dossiers">
       <ul id="queue" class="queue"></ul>
-      <p id="queue-empty" class="muted" style="padding:24px 0" hidden>Aucun dossier dans cette vue.</p>
+      <p id="queue-empty" class="empty" hidden>Aucun dossier dans cette vue.</p>
     </section>
 
-    <section id="detail" class="detail" aria-labelledby="d-title" style="flex:999 1 560px;min-width:0">
-      <p class="q-top mono" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)"><span id="d-ref"></span><span id="d-status"></span></p>
-      <h2 id="d-title" style="font-size:28px;margin:6px 0 2px"></h2>
-      <p id="d-sub" class="muted" style="margin-bottom:20px"></p>
+    <section id="detail" class="mod-detail detail" aria-labelledby="d-title">
+      <p class="q-top"><span id="d-ref"></span><span id="d-status"></span></p>
+      <h2 id="d-title"></h2>
+      <p id="d-sub" class="muted"></p>
       <dl class="facts">
         <dt>Contrôle automatique</dt><dd>Champs obligatoires présents, URL valide</dd>
         <dt>Doublons probables</dt><dd id="d-dupes"></dd>
         <dt>Justificatifs</dt><dd id="d-evidence"></dd>
-        <dt>Description</dt><dd id="d-desc" style="color:var(--text-2)"></dd>
-        <dt>Suggestion automatique</dt><dd style="color:var(--text-2)"><span id="d-ai"></span> <span class="muted">À confirmer par un modérateur.</span></dd>
+        <dt>Description</dt><dd id="d-desc" class="long"></dd>
+        <dt>Suggestion automatique</dt><dd class="long"><span id="d-ai"></span> <span class="muted">À confirmer par un modérateur.</span></dd>
       </dl>
 
       <div class="field">
         <label for="note">Note de décision (versée au journal)</label>
         <textarea id="note" class="textarea" rows="2" aria-describedby="note-help"></textarea>
-        <p id="note-help" class="help" style="margin-bottom:16px">Obligatoire pour un rejet, facultative sinon.</p>
+        <p id="note-help" class="help">Obligatoire pour un rejet, facultative sinon.</p>
       </div>
 
-      <div class="actions" style="gap:8px">
+      <div class="actions tight decisions">
         <button id="a-publish" type="button" class="btn btn-primary btn-sm">Publier</button>
         <button id="a-info" type="button" class="btn btn-sm">Demander des justificatifs</button>
         <button id="a-hide" type="button" class="btn btn-sm">Masquer temporairement</button>
         <button id="a-reject" type="button" class="btn btn-danger btn-sm">Rejeter</button>
       </div>
 
-      <h3 style="margin:28px 0 6px;font-size:14px;color:var(--text-3);font-weight:500">Journal des décisions</h3>
+      <h3 class="small-title">Journal des décisions</h3>
       <ol id="d-log" class="log"></ol>
     </section>
   </div>
-  <p class="note" style="margin-top:32px">Prototype : dossiers fictifs. Les décisions ne sont pas enregistrées.</p>
+  <p class="note">Prototype : dossiers fictifs. Les décisions ne sont pas enregistrées.</p>
 </main>
 </body>
 </html>

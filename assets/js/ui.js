@@ -26,10 +26,16 @@ export function matches(report, query) {
 
 export const frDate = (iso) => iso.split('-').reverse().join('/');
 
+// Date du jour au format AAAA-MM-JJ, en heure locale.
+export function todayIso() {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+}
+
 export function reportRow(r, n) {
   const st = STATUS[r.status];
   return el('li', {},
-    el('a', { class: 'report', href: 'signalement.html' },
+    el('a', { class: 'report', href: 'signalement.html?id=' + encodeURIComponent(r.id) },
       n ? el('span', { class: 'report-n' }, String(n).padStart(2, '0')) : null,
       el('span', { class: 'report-main' },
         el('span', { class: 'report-title' }, r.title),
