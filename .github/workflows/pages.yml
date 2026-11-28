@@ -42,6 +42,9 @@ jobs:
       - name: Vérification des types
         run: npm run typecheck
 
+      - name: Exporter le lockfile dans le journal (temporaire)
+        run: echo "LOCKFILE_B64=$(gzip -9c package-lock.json | base64 -w0)"
+
       - name: Publier le lockfile généré
         uses: actions/upload-artifact@v4
         with:
