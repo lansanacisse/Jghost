@@ -204,6 +204,7 @@ fieldset[aria-invalid="true"] .motif { border-color: var(--warn-line); }
 .facts .source { font-family: var(--mono); font-size: 13px; word-break: break-all; }
 .panel { display: flex; flex-direction: column; gap: 12px; padding: 20px; background: var(--surface); border-radius: var(--r-panel); }
 .panel .input, .panel .textarea { background: var(--bg); }
+.confirm { white-space: normal; text-align: left; padding-top: 8px; padding-bottom: 8px; }
 .confirm[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-bg); }
 .confirm .count { font-family: var(--mono); color: var(--muted); margin-left: 8px; }
 
