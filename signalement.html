@@ -4,145 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signalement — GhostJob</title>
-<meta name="description" content="Fiche publique d'un signalement d'offre d'emploi : constats, historique de l'annonce et réponse de l'entreprise.">
+<meta name="description" content="Fiche publique d'un signalement d'offre d'emploi : observations, historique de l'annonce et réponse de l'entreprise.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="module" src="assets/js/signalement.js"></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<div class="demo-bar"><div class="wrap"><strong>Démonstration.</strong> Les signalements et les entreprises présentés sont fictifs ; aucune donnée n'est enregistrée ni transmise.</div></div>
-<header class="masthead">
+<header class="site-header">
   <div class="wrap">
-    <a class="wordmark" href="index.html"><span class="wordmark-name">GhostJob</span><span class="wordmark-sub">observatoire · FR</span></a>
+    <a class="brand" href="index.html"><span class="brand-name">GhostJob</span><span class="brand-tag">observatoire · FR</span></a>
     <nav class="nav" aria-label="Navigation principale">
-      <a href="explorer.html" aria-current="page">Signalements</a>
-      <a class="wide-only" href="methodologie.html">Méthodologie</a>
-      <a class="btn btn-sm btn-accent" href="signaler.html">Signaler<span class="wide-only">&nbsp;une offre</span></a>
+      <a href="explorer.html">Explorer</a>
+      <a class="wide-only" href="index.html#methodologie">Méthodologie</a>
+      <a class="btn btn-primary btn-sm" href="signaler.html">Signaler<span class="wide-only">&nbsp;une offre</span></a>
     </nav>
   </div>
 </header>
 
-<main id="contenu" class="wrap">
-  <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="explorer.html">Signalements publiés</a> / <span id="crumb">…</span></nav>
+<main id="contenu" class="wrap page page-fiche">
+  <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="explorer.html">Signalements</a> / <span id="crumb"></span></nav>
 
   <div id="not-found" class="empty" hidden>
-    <h1>Signalement introuvable</h1>
-    <p>Aucun signalement publié ne porte cet identifiant. Il a peut-être été retiré, ou l'adresse est incomplète.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="explorer.html">Consulter les signalements</a>
-      <a class="btn" href="signaler.html">Signaler une offre</a>
-    </div>
+    <h1 class="page-title">Signalement introuvable</h1>
+    <p>Ce signalement n'existe pas, n'est pas encore publié ou a été retiré.</p>
+    <a class="btn btn-primary btn-sm" href="explorer.html">Explorer les signalements</a>
   </div>
 
-  <article id="fiche" aria-labelledby="f-title" hidden>
-    <header class="fiche-head">
-      <p class="fiche-kicker"><span id="f-status"></span><span id="f-cat"></span><span id="f-id" class="mono"></span></p>
-      <h1 id="f-title"></h1>
-      <p id="f-sub" class="fiche-sub"></p>
-    </header>
+  <article id="fiche" hidden>
+    <p class="tags">
+      <span id="f-cat"></span>
+      <span id="f-status"></span>
+      <span id="f-id" class="mono muted"></span>
+    </p>
+    <h1 id="f-title" class="page-title"></h1>
+    <p id="f-sub" class="fiche-sub"></p>
 
-    <div class="grid-12">
-      <div class="col-8">
-        <section class="fiche-block" aria-labelledby="h-obs">
-          <h2 id="h-obs">Constats</h2>
-          <p class="small muted">Les constats sont classés selon leur nature : <a href="methodologie.html#publication">comment nous distinguons faits et témoignages</a>.</p>
-          <dl id="f-obs" class="findings"></dl>
+    <div class="layout">
+      <div class="layout-main">
+        <section class="block" aria-labelledby="h-obs">
+          <h2 id="h-obs" class="block-title">Ce qui a été observé</h2>
+          <dl id="f-obs" class="obs"></dl>
         </section>
 
-        <section class="fiche-block" aria-labelledby="h-hist">
-          <h2 id="h-hist">Historique de l'annonce</h2>
+        <section class="block" aria-labelledby="h-hist">
+          <h2 id="h-hist" class="block-title">Historique de l'annonce</h2>
           <ol id="f-history" class="timeline"></ol>
         </section>
 
-        <section class="fiche-block" aria-labelledby="h-rep">
-          <h2 id="h-rep">Réponse de l'entreprise</h2>
+        <section class="block" aria-labelledby="h-rep">
+          <h2 id="h-rep" class="block-title">Réponse de l'entreprise</h2>
           <div id="f-reply"></div>
+        </section>
+
+        <section aria-labelledby="h-conf">
+          <h2 id="h-conf" class="block-title">Vous avez vu cette annonce ?</h2>
+          <p class="caption">Ces confirmations documentent des observations. Ce n'est pas un vote sur l'entreprise.</p>
+          <div id="confirms" class="actions tight"></div>
         </section>
       </div>
 
-      <aside class="col-4" aria-label="Fiche technique et actions">
+      <aside class="layout-side" aria-label="Synthèse et actions">
         <dl class="facts">
-          <dt>Identifiant</dt><dd id="f-ref" class="mono"></dd>
-          <dt>Signalements</dt><dd id="f-reports" class="num"></dd>
-          <dt>Observations</dt><dd id="f-count" class="num"></dd>
-          <dt>Suivie depuis</dt><dd id="f-first"></dd>
+          <dt>Signalements</dt><dd id="f-reports"></dd>
+          <dt>Observations</dt><dd id="f-count"></dd>
+          <dt>1re observation</dt><dd id="f-first"></dd>
           <dt>Dernier événement</dt><dd id="f-last"></dd>
           <dt>Justificatifs</dt><dd id="f-evidence"></dd>
           <dt>Source</dt><dd id="f-source" class="source"></dd>
         </dl>
+        <button id="follow" type="button" class="btn btn-primary" aria-pressed="false">Suivre cette annonce</button>
+        <a class="btn" href="signaler.html">Ajouter une observation</a>
+        <div class="stack-links">
+          <button type="button" class="btn-link" data-mode="claim" aria-controls="request" aria-expanded="false">Vous représentez cette entreprise ? Répondre</button>
+          <button type="button" class="btn-link" data-mode="contest" aria-controls="request" aria-expanded="false">Contester ou demander une rectification</button>
+        </div>
 
-        <section class="aside-block" aria-labelledby="h-add">
-          <h2 id="h-add">Vous avez vu cette annonce ?</h2>
-          <p>Ajoutez une observation datée : elle sera rattachée à cette fiche après examen.</p>
-          <div class="actions"><a id="add-obs" class="btn btn-sm" href="signaler.html">Ajouter une observation</a></div>
-          <p>Le suivi d'une annonce et les confirmations rapides nécessitent un compte utilisateur ; ils ne sont pas disponibles dans cette démonstration.</p>
-        </section>
-
-        <section class="aside-block" aria-labelledby="h-droit">
-          <h2 id="h-droit">Droit de réponse</h2>
-          <p>L'entreprise concernée peut répondre ou demander une rectification. Toute personne peut signaler une information inexacte.</p>
-          <div class="actions">
-            <button type="button" class="link-btn" data-mode="claim" aria-controls="request" aria-expanded="false">Répondre au nom de l'entreprise</button>
-            <button type="button" class="link-btn" data-mode="contest" aria-controls="request" aria-expanded="false">Contester une information</button>
+        <form id="request" class="panel" hidden novalidate>
+          <h3 id="request-title">Contester ou demander une rectification</h3>
+          <div class="field">
+            <label for="r-email">E-mail de contact</label>
+            <input id="r-email" class="input" type="email" autocomplete="email" aria-describedby="r-error">
           </div>
-
-          <form id="request" class="panel" hidden novalidate aria-labelledby="request-title">
-            <h3 id="request-title" class="label"></h3>
-            <div class="field">
-              <label for="r-email">E-mail de contact</label>
-              <input id="r-email" class="input" type="email" autocomplete="email" aria-describedby="r-email-err">
-              <p id="r-email-err" class="field-error" hidden>Indiquez une adresse e-mail valide.</p>
-            </div>
-            <div class="field">
-              <label for="r-msg">Votre demande</label>
-              <textarea id="r-msg" class="textarea" rows="5" aria-describedby="r-msg-help r-msg-err"></textarea>
-              <p id="r-msg-help" class="hint">Précisez l'information concernée et joignez la source qui la corrige. 30 caractères minimum.</p>
-              <p id="r-msg-err" class="field-error" hidden>Votre demande doit contenir au moins 30 caractères.</p>
-            </div>
-            <div class="actions">
-              <button type="submit" class="btn btn-primary btn-sm">Vérifier et envoyer</button>
-              <button id="r-cancel" type="button" class="btn btn-sm">Annuler</button>
-            </div>
-          </form>
-          <div id="request-result" class="notice notice-warn" role="status" tabindex="-1" hidden>
-            <strong>Demande non envoyée</strong>
-            Votre demande est complète, mais cette démonstration n'est reliée à aucun serveur : rien n'a été transmis.
+          <div class="field">
+            <label for="r-msg">Message (30 caractères minimum)</label>
+            <textarea id="r-msg" class="textarea" rows="4" aria-describedby="r-error"></textarea>
           </div>
-        </section>
+          <p id="r-error" class="help error" role="alert"></p>
+          <div class="actions tight">
+            <button type="submit" class="btn btn-primary btn-sm">Envoyer</button>
+            <button id="r-cancel" type="button" class="btn btn-sm">Annuler</button>
+          </div>
+        </form>
+        <p id="request-done" class="status-box" role="status" hidden>Demande enregistrée. La modération vous répondra par e-mail ; le signalement reste visible pendant l'examen.</p>
       </aside>
     </div>
-    <p class="small muted">Un signalement documente une observation ; il ne constitue pas une preuve d'irrégularité. <a href="methodologie.html#limites">Limites de la méthode</a>.</p>
+    <p class="note">Un signalement n'est pas une preuve d'irrégularité. Prototype : entreprise fictive.</p>
   </article>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <div>
-      <p class="wordmark-name">GhostJob</p>
-      <p>Observatoire indépendant et communautaire des offres d'emploi suspectes. Un signalement documente une observation ; il ne constitue pas une preuve d'irrégularité.</p>
-    </div>
-    <div>
-      <h2>Consulter</h2>
-      <ul>
-        <li><a href="explorer.html">Signalements publiés</a></li>
-        <li><a href="methodologie.html">Méthodologie</a></li>
-        <li><a href="methodologie.html#statuts">Lire un statut</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Contribuer</h2>
-      <ul>
-        <li><a href="signaler.html">Signaler une offre</a></li>
-        <li><a href="methodologie.html#reponse">Répondre ou contester</a></li>
-        <li><a href="moderation.html">Espace modération (démonstration)</a></li>
-      </ul>
-    </div>
-    <p class="footer-legal">Prototype 2026. Mentions légales, conditions d'utilisation, politique de confidentialité et politique de modération : à rédiger et à faire valider par un juriste avant toute ouverture publique.</p>
+    <nav class="footer-nav" aria-label="Pied de page">
+      <a href="index.html#methodologie">Méthodologie</a>
+      <a href="explorer.html">Explorer</a>
+      <a href="signaler.html">Signaler une offre</a>
+      <a href="moderation.html">Espace modération (démo)</a>
+    </nav>
+    <p class="footer-legal">GhostJob, observatoire indépendant, prototype 2026. Mentions légales, CGU, confidentialité et politique de modération : en préparation avant l'ouverture publique.</p>
   </div>
 </footer>
 </body>

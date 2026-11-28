@@ -4,70 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modération — GhostJob</title>
-<meta name="description" content="Outil de modération GhostJob (démonstration) : file de traitement, dossiers, justificatifs, décisions motivées et journal d'audit.">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="module" src="assets/js/moderation.js"></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header class="app-bar">
-  <div class="wrap">
-    <a class="app-name" href="moderation.html">GhostJob<span>Modération</span></a>
-    <a href="index.html">Site public</a>
+<header class="site-header">
+  <div class="wrap wrap-wide">
+    <a class="brand" href="index.html"><span class="brand-name">GhostJob</span><span class="brand-tag admin">modération</span></a>
+    <a class="header-aside" href="index.html">Retour au site public</a>
   </div>
 </header>
-<div class="app-warning" role="note">
-  <div class="wrap"><strong>Espace non protégé.</strong> Avant toute utilisation réelle, cet outil doit être placé derrière une authentification et des autorisations vérifiées côté serveur (rôle modérateur, journalisation non modifiable). Dans cette démonstration, les dossiers sont fictifs et les décisions ne sont pas enregistrées.</div>
-</div>
 
-<div class="app">
-  <nav class="app-nav" aria-label="Sections de la modération">
-    <ul id="views"></ul>
-  </nav>
+<main id="contenu" class="wrap wrap-wide page">
+  <h1 class="page-title">File de modération</h1>
+  <p id="counts" class="counts" aria-live="polite"></p>
+  <div id="tabs" class="chips filters" role="group" aria-label="Filtrer la file"></div>
 
-  <main id="contenu" class="app-main">
-    <h1 id="view-title"></h1>
-    <p id="view-desc" class="muted"></p>
-    <div id="flash" class="notice notice-ok" role="status" tabindex="-1" hidden></div>
-
-    <!-- File de traitement et contestations -->
-    <div id="workspace" class="workspace">
-      <section aria-labelledby="queue-title">
-        <h2 id="queue-title" class="sr-only">Dossiers</h2>
-        <div class="queue-tools">
-          <label class="sr-only" for="q-search">Rechercher un dossier</label>
-          <input id="q-search" class="input" type="search" placeholder="Identifiant, entreprise, poste" autocomplete="off">
-          <label class="sr-only" for="q-status">Statut</label>
-          <select id="q-status" class="select"></select>
-        </div>
-        <p id="queue-count" class="small muted" aria-live="polite"></p>
-        <ul id="queue" class="queue"></ul>
-        <div id="queue-empty" class="empty" hidden>
-          <h2>Aucun dossier</h2>
-          <p id="queue-empty-text"></p>
-        </div>
-      </section>
-
-      <section id="dossier" class="dossier" aria-labelledby="d-title" tabindex="-1"></section>
-    </div>
-
-    <!-- Journal d'audit -->
-    <section id="audit" aria-labelledby="view-title" hidden>
-      <div class="table-wrap">
-        <table class="table">
-          <caption class="sr-only">Journal d'audit, du plus récent au plus ancien</caption>
-          <thead><tr><th scope="col">Date</th><th scope="col">Dossier</th><th scope="col">Acteur</th><th scope="col">Action</th></tr></thead>
-          <tbody id="audit-rows"></tbody>
-        </table>
-      </div>
+  <div class="mod-layout">
+    <section class="mod-list" aria-label="Dossiers">
+      <ul id="queue" class="queue"></ul>
+      <p id="queue-empty" class="empty" hidden>Aucun dossier dans cette vue.</p>
     </section>
-  </main>
-</div>
+
+    <section id="detail" class="mod-detail detail" aria-labelledby="d-title">
+      <p class="q-top"><span id="d-ref"></span><span id="d-status"></span></p>
+      <h2 id="d-title"></h2>
+      <p id="d-sub" class="muted"></p>
+      <dl class="facts">
+        <dt>Contrôle automatique</dt><dd>Champs obligatoires présents, URL valide</dd>
+        <dt>Doublons probables</dt><dd id="d-dupes"></dd>
+        <dt>Justificatifs</dt><dd id="d-evidence"></dd>
+        <dt>Description</dt><dd id="d-desc" class="long"></dd>
+        <dt>Suggestion automatique</dt><dd class="long"><span id="d-ai"></span> <span class="muted">À confirmer par un modérateur.</span></dd>
+      </dl>
+
+      <div class="field">
+        <label for="note">Note de décision (versée au journal)</label>
+        <textarea id="note" class="textarea" rows="2" aria-describedby="note-help"></textarea>
+        <p id="note-help" class="help">Obligatoire pour un rejet, facultative sinon.</p>
+      </div>
+
+      <div class="actions tight decisions">
+        <button id="a-publish" type="button" class="btn btn-primary btn-sm">Publier</button>
+        <button id="a-info" type="button" class="btn btn-sm">Demander des justificatifs</button>
+        <button id="a-hide" type="button" class="btn btn-sm">Masquer temporairement</button>
+        <button id="a-reject" type="button" class="btn btn-danger btn-sm">Rejeter</button>
+      </div>
+
+      <h3 class="small-title">Journal des décisions</h3>
+      <ol id="d-log" class="log"></ol>
+    </section>
+  </div>
+  <p class="note">Prototype : dossiers fictifs. Les décisions ne sont pas enregistrées.</p>
+</main>
 </body>
 </html>
