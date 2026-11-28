@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signaler une offre d'emploi — GhostJob</title>
+<meta name="description" content="Signaler une offre d'emploi suspecte à partir de son URL. Chaque signalement est relu avant publication.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="module" src="assets/js/signaler.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-name">GhostJob</span><span class="brand-tag">observatoire · FR</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="explorer.html">Explorer</a>
+      <a href="index.html#methodologie">Méthodologie</a>
+      <a class="secondary" href="moderation.html">Espace modération</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" class="wrap-narrow" style="padding-top:48px;padding-bottom:80px">
+  <h1 style="font-size:clamp(32px,5vw,42px);line-height:1.15;margin-bottom:8px">Signaler une offre</h1>
+  <p style="color:var(--text-3);margin-bottom:28px">Votre signalement sera relu avant toute publication. Vos coordonnées et votre expérience de candidature ne sont jamais publiées.</p>
+
+  <ol class="stepper" aria-label="Étapes">
+    <li data-step="1" aria-current="step"><span class="mono">01</span> Lien</li>
+    <li data-step="2"><span class="mono">02</span> Détails</li>
+    <li data-step="3"><span class="mono">03</span> Envoi</li>
+  </ol>
+
+  <!-- Étape 1 -->
+  <form id="step1" class="stack" style="gap:12px" novalidate>
+    <div class="field">
+      <label for="url">URL de l'annonce</label>
+      <input id="url" class="input" type="url" inputmode="url" placeholder="https://" aria-describedby="url-help" autocomplete="off">
+      <p id="url-help" class="help">Nous pré-remplissons le titre, l'entreprise et la plateforme quand la page le permet. Aucune protection d'accès n'est contournée.</p>
+    </div>
+    <div><button id="extract" type="submit" class="btn btn-primary">Continuer</button></div>
+  </form>
+
+  <!-- Étape 2 -->
+  <form id="step2" class="stack" hidden novalidate>
+    <p id="extract-note" class="status-box" role="status"></p>
+    <div class="grid-fields">
+      <div class="field"><label for="title">Intitulé du poste</label><input id="title" class="input" required></div>
+      <div class="field"><label for="company">Entreprise</label><input id="company" class="input" required></div>
+      <div class="field"><label for="city">Localisation <span class="optional">(facultatif)</span></label><input id="city" class="input"></div>
+      <div class="field"><label for="platform">Plateforme <span class="optional">(facultatif)</span></label><input id="platform" class="input"></div>
+      <div class="field"><label for="d-pub">Date de publication connue <span class="optional">(facultatif)</span></label><input id="d-pub" class="input" type="date"></div>
+      <div class="field"><label for="d-last">Dernière observation <span class="optional">(facultatif)</span></label><input id="d-last" class="input" type="date"></div>
+    </div>
+
+    <fieldset id="motif-set">
+      <legend>Motif du signalement</legend>
+      <div id="motifs" class="motifs"></div>
+    </fieldset>
+
+    <div class="field">
+      <label for="desc">Faits observés</label>
+      <textarea id="desc" class="textarea" rows="5" aria-describedby="desc-help" placeholder="Ce que vous avez constaté, avec des dates si possible."></textarea>
+      <p id="desc-help" class="help"><span id="desc-count">0</span> / 30 caractères minimum. Décrivez des faits, sans qualifier l'intention de l'employeur.</p>
+    </div>
+    <div class="field">
+      <label for="exp">Votre expérience de candidature <span class="optional">(facultatif, privée)</span></label>
+      <textarea id="exp" class="textarea" rows="3" placeholder="Date de candidature, réponse reçue ou non"></textarea>
+    </div>
+    <div class="field">
+      <label for="file">Capture d'écran ou justificatif <span class="optional">(facultatif, stockage privé)</span></label>
+      <input id="file" class="input" type="file" accept="image/png,image/jpeg,application/pdf" style="height:auto;padding:10px" aria-describedby="file-help">
+      <p id="file-help" class="help">PNG, JPG ou PDF, 5 Mo maximum. Seuls les éléments validés par la modération sont publiés.</p>
+    </div>
+
+    <label class="check">
+      <input id="accept" type="checkbox">
+      <span>J'atteste que ces informations sont exactes à ma connaissance et j'accepte les conditions de signalement. Un signalement n'est pas une preuve d'irrégularité.</span>
+    </label>
+
+    <div id="errors" class="alert" role="alert" tabindex="-1" hidden>
+      <p style="font-weight:600">À compléter avant l'envoi :</p>
+      <ul id="error-list"></ul>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">Envoyer à la modération</button>
+      <button id="back" type="button" class="btn">Modifier l'URL</button>
+    </div>
+  </form>
+
+  <!-- Étape 3 -->
+  <section id="step3" role="status" hidden>
+    <h2 style="font-size:30px;margin-bottom:12px" tabindex="-1" id="done-title">Signalement reçu</h2>
+    <p style="color:var(--text-3);margin-bottom:8px">Référence <span class="mono" style="color:var(--text)">GJ-2026-01907</span>, statut : en attente de modération.</p>
+    <p style="color:var(--text-3);margin-bottom:24px">Un modérateur peut vous demander des justificatifs par e-mail. Une annonce déjà signalée semble correspondre ; le rapprochement sera vérifié.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="signalement.html">Voir l'annonce correspondante</a>
+      <button id="again" type="button" class="btn">Faire un autre signalement</button>
+    </div>
+  </section>
+  <p class="note" style="margin-top:32px">Prototype : aucune donnée n'est envoyée ni enregistrée.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorer les signalements — GhostJob</title>
+<meta name="description" content="Rechercher un signalement d'offre d'emploi par entreprise, poste, ville, plateforme ou motif.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="module" src="assets/js/explorer.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-name">GhostJob</span><span class="brand-tag">observatoire · FR</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="explorer.html" aria-current="page">Explorer</a>
+      <a href="index.html#methodologie">Méthodologie</a>
+      <a class="secondary" href="moderation.html">Espace modération</a>
+      <a class="btn btn-primary btn-sm" href="signaler.html">Signaler une offre</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" class="wrap" style="padding-bottom:80px">
+  <div class="page-head"><h1 style="margin-bottom:28px">Explorer les signalements</h1></div>
+  <form id="search-form" role="search">
+    <label for="q" class="label">Entreprise, poste, ville ou plateforme</label>
+    <input id="q" class="input" type="search" placeholder="ex. Data Analyst, Lyon, Indeed" autocomplete="off">
+  </form>
+  <div id="cats" class="chips" role="group" aria-label="Motif" style="margin:16px 0 10px"></div>
+  <div id="filters" class="chips" role="group" aria-label="Critères" style="margin-bottom:28px"></div>
+
+  <div class="toolbar">
+    <span id="count" aria-live="polite"></span>
+    <span class="toolbar-right">
+      <button id="reset" type="button" class="btn-link" style="color:var(--accent);text-decoration:none" hidden>Réinitialiser les filtres</button>
+      <label for="sort">Trier par</label>
+      <select id="sort" class="select">
+        <option value="date">Plus récents</option>
+        <option value="obs">Plus d'observations</option>
+      </select>
+    </span>
+  </div>
+  <ol id="list" class="reports" style="border-top:0"></ol>
+  <div id="empty" class="empty" hidden>
+    <p>Aucun signalement ne correspond. Si vous avez repéré cette offre, vous pouvez la signaler.</p>
+    <a class="btn btn-primary btn-sm" href="signaler.html">Signaler une offre</a>
+  </div>
+  <p class="note" style="margin-top:24px">Prototype : entreprises et signalements fictifs.</p>
+</main>
+</body>
+</html>
