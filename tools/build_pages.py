@@ -64,7 +64,7 @@ for body in sorted(SRC.glob('*.body.html')):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{meta["title"]}</title>
 <meta name="description" content="{meta["desc"]}">{robots}
-<meta name="theme-color" content="#f6f4ee">
+<meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 {FONTS}
 <link rel="stylesheet" href="assets/css/style.css">
@@ -75,7 +75,7 @@ for body in sorted(SRC.glob('*.body.html')):
 <div class="demo-bar"><div class="wrap"><strong>Démonstration.</strong> Les signalements et les entreprises présentés sont fictifs ; aucune donnée n'est enregistrée ni transmise.</div></div>
 <header class="masthead">
   <div class="wrap">
-    <a class="wordmark" href="index.html"><span class="wordmark-name">GhostJob</span><span class="wordmark-sub">Observatoire des offres d'emploi suspectes</span></a>
+    <a class="wordmark" href="index.html"><span class="wordmark-name">GhostJob</span><span class="wordmark-sub">observatoire · FR</span></a>
     {nav(meta["nav"])}
   </div>
 </header>
