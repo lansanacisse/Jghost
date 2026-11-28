@@ -1,0 +1,121 @@
+{"title": "Méthodologie et garanties de modération — GhostJob", "desc": "Comment GhostJob recueille, examine et publie les signalements d'offres d'emploi : motifs, circuit de modération, statuts, droit de réponse et limites.", "script": null, "nav": "methodologie"}
+<main id="contenu" class="wrap page">
+  <p class="rubric">Méthode</p>
+  <h1>Méthodologie et garanties de modération</h1>
+  <p class="lead">Ce document décrit ce que GhostJob publie, comment chaque signalement est examiné, et les recours dont disposent les entreprises et les candidats.</p>
+
+  <div class="doc section">
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">Sommaire</h2>
+      <ol>
+        <li><a href="#principes">Principes</a></li>
+        <li><a href="#motifs">Motifs de signalement</a></li>
+        <li><a href="#circuit">Circuit de modération</a></li>
+        <li><a href="#statuts">Statuts</a></li>
+        <li><a href="#publication">Ce qui est publié</a></li>
+        <li><a href="#reponse">Droit de réponse et contestation</a></li>
+        <li><a href="#limites">Limites</a></li>
+      </ol>
+    </nav>
+
+    <div>
+      <section id="principes" class="doc-section" aria-labelledby="h-principes">
+        <h2 id="h-principes">Principes</h2>
+        <div class="prose">
+          <p>GhostJob est un observatoire des offres d'emploi, pas un site d'avis ni un tribunal. Il centralise des observations faites par des candidats, conserve l'historique des annonces et rend ces informations consultables.</p>
+          <ul>
+            <li>Un signalement décrit une situation observée ; il ne présume pas de l'intention de l'employeur.</li>
+            <li>Une suspicion n'est jamais présentée comme un fait établi.</li>
+            <li>Les confirmations d'autres candidats documentent une observation ; elles ne constituent pas un vote.</li>
+            <li>Aucune décision de publication n'est prise automatiquement : les outils d'analyse assistent la modération, ils ne la remplacent pas.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="motifs" class="doc-section" aria-labelledby="h-motifs">
+        <h2 id="h-motifs">Motifs de signalement</h2>
+        <p class="prose">Chaque signalement relève d'un seul motif, choisi par l'auteur et vérifié par le modérateur.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Motif</th><th scope="col">Situation décrite</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Job fantôme présumé</th><td>L'offre semble ne pas correspondre à un recrutement actif.</td></tr>
+              <tr><th scope="row">Republication répétée</th><td>L'annonce semble republiée régulièrement.</td></tr>
+              <tr><th scope="row">Poste potentiellement pourvu</th><td>L'annonce reste accessible malgré des indices de clôture.</td></tr>
+              <tr><th scope="row">Annonce trompeuse présumée</th><td>Écart apparent entre l'annonce et le poste proposé.</td></tr>
+              <tr><th scope="row">Suspicion d'arnaque</th><td>L'annonce présente des caractéristiques potentiellement frauduleuses.</td></tr>
+              <tr><th scope="row">Autre</th><td>Autre situation à documenter.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="circuit" class="doc-section" aria-labelledby="h-circuit">
+        <h2 id="h-circuit">Circuit de modération</h2>
+        <ol class="flow">
+          <li><strong>Réception.</strong> Le signalement est enregistré avec la date et l'adresse de l'annonce.</li>
+          <li><strong>Contrôle automatique.</strong> Champs obligatoires, validité de l'adresse, recherche d'annonces similaires déjà signalées.</li>
+          <li><strong>Mise en attente.</strong> Le signalement n'est pas visible du public.</li>
+          <li><strong>Examen par un modérateur.</strong> Il lit la description, consulte les justificatifs et les rapprochements proposés.</li>
+          <li><strong>Demande de compléments</strong>, si un élément manque ou doit être justifié.</li>
+          <li><strong>Décision motivée.</strong> Publication ou rejet, avec un motif consigné dans le journal.</li>
+          <li><strong>Publication.</strong> La fiche devient consultable ; seuls les justificatifs jugés publiables sont affichés.</li>
+          <li><strong>Gestion des contestations</strong>, à tout moment après publication.</li>
+        </ol>
+      </section>
+
+      <section id="statuts" class="doc-section" aria-labelledby="h-statuts">
+        <h2 id="h-statuts">Statuts</h2>
+        <p class="prose">Le statut est affiché sur chaque fiche. Les quatre premiers sont visibles du public ; les suivants ne concernent que la modération.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Statut</th><th scope="col">Signification</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="status status-published">Publié</span></th><td>Relu par la modération et visible publiquement.</td></tr>
+              <tr><th scope="row"><span class="status status-contested">Contesté</span></th><td>L'entreprise ou un tiers conteste tout ou partie des informations ; le signalement reste visible pendant l'examen.</td></tr>
+              <tr><th scope="row"><span class="status status-corrected">Rectifié</span></th><td>Des informations ont été corrigées à la suite d'une contestation fondée.</td></tr>
+              <tr><th scope="row"><span class="status status-archived">Archivé</span></th><td>Retiré de la consultation courante, conservé pour l’historique.</td></tr>
+              <tr><th scope="row"><span class="status status-received">Reçu</span></th><td>Le signalement vient d'arriver ; les contrôles automatiques sont en cours.</td></tr>
+              <tr><th scope="row"><span class="status status-pending">En attente</span></th><td>En attente d'examen par un modérateur. Non visible du public.</td></tr>
+              <tr><th scope="row"><span class="status status-needs_info">Compléments demandés</span></th><td>Le modérateur a demandé des justificatifs à l'auteur.</td></tr>
+              <tr><th scope="row"><span class="status status-rejected">Rejeté</span></th><td>Non publié : faits non documentés, hors périmètre ou contraires à la politique de modération.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="publication" class="doc-section" aria-labelledby="h-publication">
+        <h2 id="h-publication">Ce qui est publié</h2>
+        <div class="prose">
+          <p>Chaque fiche distingue trois natures d'information :</p>
+          <ul>
+            <li><strong>Fait vérifié par la modération</strong> : constat que le modérateur a pu établir à partir des justificatifs ou de sources publiques.</li>
+            <li><strong>Déclaration d'un utilisateur</strong> : témoignage rapporté tel quel, sans validation de son contenu.</li>
+            <li><strong>Information contestée</strong> : élément dont l'exactitude est mise en cause et en cours d'examen.</li>
+          </ul>
+          <p>Ne sont jamais publiés : l'identité et les coordonnées de l'auteur, son expérience de candidature, les noms de personnes physiques, les pièces confidentielles. Les annonces ne sont pas reproduites intégralement : la fiche reprend des métadonnées, l'adresse source et des constats datés.</p>
+        </div>
+      </section>
+
+      <section id="reponse" class="doc-section" aria-labelledby="h-reponse">
+        <h2 id="h-reponse">Droit de réponse et contestation</h2>
+        <div class="prose">
+          <p>Une entreprise peut revendiquer sa fiche, confirmer qu'un recrutement est actif, indiquer que le poste est pourvu, apporter du contexte ou demander une rectification. Sa réponse est publiée après vérification de l'identité et de la qualité de son représentant.</p>
+          <p>Toute personne peut contester une information. La modération distingue une demande de rectification fondée d'une demande visant à faire disparaître une observation défavorable mais exacte. Chaque demande et chaque décision sont conservées dans le journal de modération.</p>
+          <p>Le formulaire de réponse se trouve sur chaque fiche, rubrique « Droit de réponse ».</p>
+        </div>
+      </section>
+
+      <section id="limites" class="doc-section" aria-labelledby="h-limites">
+        <h2 id="h-limites">Limites</h2>
+        <div class="prose">
+          <ul>
+            <li>Les signalements reflètent ce que les candidats choisissent de déclarer : certaines entreprises, plateformes ou régions peuvent être sur- ou sous-représentées.</li>
+            <li>Une annonce longtemps en ligne peut correspondre à un besoin récurrent réel ; c'est pourquoi la réponse de l'entreprise figure sur la fiche.</li>
+            <li>Les décomptes affichés portent sur les signalements publiés, pas sur l'ensemble du marché de l'emploi.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
