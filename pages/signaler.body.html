@@ -1,0 +1,172 @@
+{"title": "Signaler une offre d'emploi — GhostJob", "desc": "Signaler une offre d'emploi suspecte : adresse de l'annonce, constats datés et justificatifs. Chaque signalement est relu avant publication.", "script": "signaler", "nav": "signaler"}
+<main id="contenu" class="wrap page">
+  <p class="rubric">Contribuer</p>
+  <h1>Signaler une offre d'emploi</h1>
+  <p class="lead">Quatre étapes, environ cinq minutes. Votre signalement sera relu par un modérateur avant toute publication.</p>
+
+  <div class="form-layout section">
+    <div>
+      <ol class="progress" aria-label="Progression">
+        <li data-step="1">Annonce</li>
+        <li data-step="2">Constats</li>
+        <li data-step="3">Justificatifs</li>
+        <li data-step="4">Vérification</li>
+      </ol>
+
+      <div id="ref-notice" class="notice notice-info" hidden></div>
+
+      <form id="report" novalidate>
+        <!-- Étape 1 -->
+        <section class="form-step" data-step="1" aria-labelledby="s1-title">
+          <div class="step-head">
+            <h2 id="s1-title" tabindex="-1">L'annonce</h2>
+            <p>Étape 1 sur 4. Identifiez l'offre telle qu'elle apparaît sur la plateforme.</p>
+          </div>
+          <div class="field">
+            <label for="url">Adresse de l'annonce</label>
+            <input id="url" name="url" class="input" type="url" inputmode="url" autocomplete="off" placeholder="https://" aria-describedby="url-hint url-err">
+            <p id="url-hint" class="hint">Copiez le lien complet depuis la barre d'adresse. La plateforme est déduite automatiquement.</p>
+            <p id="url-err" class="field-error" hidden></p>
+          </div>
+          <div class="grid-fields">
+            <div class="field span-2">
+              <label for="title">Intitulé du poste</label>
+              <input id="title" name="title" class="input" autocomplete="off" aria-describedby="title-err">
+              <p id="title-err" class="field-error" hidden>Indiquez l'intitulé tel qu'il figure sur l'annonce.</p>
+            </div>
+            <div class="field">
+              <label for="company">Entreprise</label>
+              <input id="company" name="company" class="input" autocomplete="off" aria-describedby="company-err">
+              <p id="company-err" class="field-error" hidden>Indiquez le nom de l'entreprise qui publie l'offre.</p>
+            </div>
+            <div class="field">
+              <label for="city">Lieu <span class="optional">(facultatif)</span></label>
+              <input id="city" name="city" class="input" autocomplete="off" placeholder="ex. Lyon, à distance">
+            </div>
+            <div class="field">
+              <label for="platform">Plateforme <span class="optional">(facultatif)</span></label>
+              <input id="platform" name="platform" class="input" autocomplete="off" aria-describedby="platform-hint">
+              <p id="platform-hint" class="hint">Renseignée d'après l'adresse ; modifiable.</p>
+            </div>
+            <div class="field">
+              <label for="d-pub">Date de publication indiquée <span class="optional">(facultatif)</span></label>
+              <input id="d-pub" name="d-pub" class="input" type="date" aria-describedby="d-pub-err">
+              <p id="d-pub-err" class="field-error" hidden>Cette date ne peut pas être dans le futur.</p>
+            </div>
+            <div class="field">
+              <label for="d-last">Dernière fois que vous l'avez vue <span class="optional">(facultatif)</span></label>
+              <input id="d-last" name="d-last" class="input" type="date" aria-describedby="d-last-err">
+              <p id="d-last-err" class="field-error" hidden></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Étape 2 -->
+        <section class="form-step" data-step="2" aria-labelledby="s2-title" hidden>
+          <div class="step-head">
+            <h2 id="s2-title" tabindex="-1">Ce que vous avez constaté</h2>
+            <p>Étape 2 sur 4. Décrivez des faits datés, sans qualifier l'intention de l'employeur.</p>
+          </div>
+          <fieldset id="motif-set" aria-describedby="motif-err">
+            <legend class="label">Motif du signalement</legend>
+            <div id="motifs" class="choices"></div>
+            <p id="motif-err" class="field-error" hidden>Choisissez le motif qui correspond le mieux à votre observation.</p>
+          </fieldset>
+          <div class="field">
+            <label for="desc">Description des faits</label>
+            <textarea id="desc" name="desc" class="textarea" rows="6" maxlength="2000" aria-describedby="desc-hint desc-count desc-err" placeholder="ex. Annonce vue le 12 janvier, puis republiée le 20 juin sous une nouvelle adresse avec le même descriptif."></textarea>
+            <p id="desc-hint" class="hint">Indiquez des dates et ce que vous avez vu. N'incluez pas de noms de personnes ni de coordonnées.</p>
+            <p id="desc-count" class="counter" aria-live="polite">0 / 2000 caractères (30 minimum)</p>
+            <p id="desc-err" class="field-error" hidden>La description doit contenir au moins 30 caractères.</p>
+          </div>
+          <fieldset>
+            <legend class="label">Votre candidature <span class="optional">(facultatif, jamais publiée)</span></legend>
+            <div class="grid-fields">
+            <div class="field">
+              <label for="applied">Avez-vous postulé ?</label>
+              <select id="applied" name="applied" class="select">
+                <option value="">Non renseigné</option>
+                <option value="non">Non</option>
+                <option value="sans-reponse">Oui, sans réponse</option>
+                <option value="refus">Oui, refus reçu</option>
+                <option value="entretien">Oui, entretien obtenu</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="d-applied">Date de candidature</label>
+              <input id="d-applied" name="d-applied" class="input" type="date" aria-describedby="d-applied-err">
+              <p id="d-applied-err" class="field-error" hidden>Cette date ne peut pas être dans le futur.</p>
+            </div>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- Étape 3 -->
+        <section class="form-step" data-step="3" aria-labelledby="s3-title" hidden>
+          <div class="step-head">
+            <h2 id="s3-title" tabindex="-1">Justificatifs et engagement</h2>
+            <p>Étape 3 sur 4. Les justificatifs restent privés ; seuls ceux validés par la modération peuvent être publiés.</p>
+          </div>
+          <div class="field">
+            <label for="files">Captures d'écran ou documents <span class="optional">(facultatif)</span></label>
+            <input id="files" name="files" class="input" type="file" multiple accept="image/png,image/jpeg,application/pdf" aria-describedby="files-hint files-err">
+            <p id="files-hint" class="hint">PNG, JPG ou PDF, 3 fichiers et 5 Mo par fichier au maximum. Une capture où la date est visible est particulièrement utile.</p>
+            <p id="files-err" class="field-error" hidden></p>
+            <ul id="files-list" class="small"></ul>
+          </div>
+          <div class="field">
+            <label for="email">E-mail <span class="optional">(facultatif, jamais publié)</span></label>
+            <input id="email" name="email" class="input" type="email" autocomplete="email" aria-describedby="email-hint email-err">
+            <p id="email-hint" class="hint">Permet au modérateur de vous demander des compléments. Sans e-mail, un signalement incomplet ne pourra qu'être rejeté.</p>
+            <p id="email-err" class="field-error" hidden>Cette adresse e-mail n'est pas valide.</p>
+          </div>
+          <div class="field">
+            <label class="check" for="accept">
+              <input id="accept" name="accept" type="checkbox" aria-describedby="accept-err">
+              <span>J'atteste que ces informations sont exactes à ma connaissance et que je n'y ai inclus aucune donnée personnelle de tiers. Je comprends qu'un signalement n'est pas une preuve d'irrégularité.</span>
+            </label>
+            <p id="accept-err" class="field-error" hidden>Cette attestation est nécessaire pour soumettre un signalement.</p>
+          </div>
+        </section>
+
+        <!-- Étape 4 -->
+        <section class="form-step" data-step="4" aria-labelledby="s4-title" hidden>
+          <div class="step-head">
+            <h2 id="s4-title" tabindex="-1">Vérification</h2>
+            <p>Étape 4 sur 4. Relisez votre signalement avant de le soumettre.</p>
+          </div>
+          <div id="dup-notice" class="notice notice-info" hidden></div>
+          <div id="recap"></div>
+        </section>
+
+        <div class="form-nav">
+          <button id="next" type="submit" class="btn btn-primary">Continuer</button>
+          <button id="prev" type="button" class="btn" hidden>Étape précédente</button>
+        </div>
+      </form>
+
+      <div id="result" class="notice notice-warn" role="status" tabindex="-1" hidden>
+        <strong>Signalement non envoyé</strong>
+        <p>Votre signalement est complet, mais cette démonstration n'est reliée à aucun serveur : rien n'a été transmis ni enregistré. Vous pouvez copier le récapitulatif pour le conserver.</p>
+        <div class="actions">
+          <button id="copy" type="button" class="btn btn-sm">Copier le récapitulatif</button>
+          <button id="edit" type="button" class="btn btn-sm">Modifier</button>
+          <button id="restart" type="button" class="link-btn">Recommencer</button>
+        </div>
+        <p id="copy-status" class="small" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <aside class="form-aside" aria-labelledby="aside-title">
+      <h2 id="aside-title">Avant de signaler</h2>
+      <ul>
+        <li>Restez factuel : ce que vous avez vu, et quand.</li>
+        <li>Ne nommez pas de recruteur et ne communiquez pas de coordonnées.</li>
+        <li>Une capture datée vaut mieux qu'une longue description.</li>
+        <li>Une annonce longtemps en ligne peut correspondre à un besoin récurrent : la modération en tient compte.</li>
+      </ul>
+      <h2 class="aside-block">Ce qui sera public</h2>
+      <p class="small">Après validation : l'intitulé, l'entreprise, le lieu, la plateforme, le motif et un résumé de vos constats. Jamais votre identité, votre e-mail ni votre candidature.</p>
+    </aside>
+  </div>
+</main>

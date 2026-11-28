@@ -3,86 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GhostJob — Signaler et consulter les offres d'emploi suspectes</title>
-<meta name="description" content="Observatoire communautaire des offres d'emploi suspectes : signalements modérés, historique des annonces et droit de réponse des entreprises.">
-<meta name="theme-color" content="#0a0a0a">
+<title>GhostJob — Observatoire des offres d'emploi suspectes</title>
+<meta name="description" content="Signalements d'offres d'emploi suspectes documentés par les candidats et relus par une modération avant publication. Droit de réponse des entreprises.">
+<meta name="theme-color" content="#f6f4ee">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="module" src="assets/js/home.js"></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header class="site-header">
+<div class="demo-bar"><div class="wrap"><strong>Démonstration.</strong> Les signalements et les entreprises présentés sont fictifs ; aucune donnée n'est enregistrée ni transmise.</div></div>
+<header class="masthead">
   <div class="wrap">
-    <a class="brand" href="index.html"><span class="brand-name">GhostJob</span><span class="brand-tag">observatoire · FR</span></a>
+    <a class="wordmark" href="index.html"><span class="wordmark-name">GhostJob</span><span class="wordmark-sub">Observatoire des offres d'emploi suspectes</span></a>
     <nav class="nav" aria-label="Navigation principale">
-      <a href="explorer.html">Explorer</a>
-      <a class="wide-only" href="index.html#methodologie">Méthodologie</a>
-      <a class="btn btn-primary btn-sm" href="signaler.html">Signaler<span class="wide-only">&nbsp;une offre</span></a>
+      <a href="explorer.html">Signalements</a>
+      <a class="wide-only" href="methodologie.html">Méthodologie</a>
+      <a class="btn btn-sm btn-accent" href="signaler.html">Signaler<span class="wide-only">&nbsp;une offre</span></a>
     </nav>
   </div>
 </header>
 
-<main id="contenu" class="wrap">
-  <section class="hero">
-    <h1>Signalez les offres d'emploi suspectes. Consultez ce que d'autres candidats ont observé.</h1>
-    <p class="lead">GhostJob recense les annonces restées en ligne pendant des mois, republiées à intervalles réguliers ou encore diffusées après la fin du recrutement. Chaque signalement est relu avant publication, et l'entreprise concernée peut répondre.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="signaler.html">Signaler une offre</a>
-      <a class="btn" href="#methodologie">Lire la méthodologie</a>
-    </div>
-  </section>
+<main id="contenu">
+  <div class="wrap">
+    <section class="intro grid-12" aria-labelledby="h-intro">
+      <div class="col-7">
+        <h1 id="h-intro">Les offres d'emploi suspectes, documentées par les candidats et relues avant publication.</h1>
+        <p class="lead">GhostJob recense les annonces qui restent en ligne pendant des mois, réapparaissent à intervalles réguliers ou continuent d'être diffusées après la fin d'un recrutement. Chaque signalement est examiné par un modérateur, et l'entreprise concernée peut répondre.</p>
+        <form action="explorer.html" method="get" role="search">
+          <label class="label" for="q">Rechercher une entreprise, un poste ou une ville</label>
+          <div class="search-row">
+            <input id="q" name="q" class="input" type="search" placeholder="ex. Altamira, Data Analyst, Lyon" autocomplete="off">
+            <button class="btn btn-primary" type="submit">Rechercher</button>
+          </div>
+        </form>
+        <p class="small muted" id="signal-hint">Vous avez repéré une annonce suspecte ? <a href="signaler.html">Signalez-la</a> en quelques minutes.</p>
+      </div>
+      <aside class="col-5 commitments" aria-labelledby="h-garanties">
+        <h2 id="h-garanties">Garanties de modération</h2>
+        <ol>
+          <li><strong>Relecture avant publication</strong><p>Aucun signalement n'est publié sans l'examen d'un modérateur.</p></li>
+          <li><strong>Faits et témoignages distingués</strong><p>Chaque fiche sépare ce qui a été vérifié de ce qui est déclaré ou contesté.</p></li>
+          <li><strong>Droit de réponse</strong><p>L'entreprise peut apporter sa version, publiée après vérification de son identité.</p></li>
+          <li><strong>Rectification et traçabilité</strong><p>Toute information peut être contestée ; chaque décision est consignée dans un journal.</p></li>
+        </ol>
+        <a class="more" href="methodologie.html">Lire la méthodologie</a>
+      </aside>
+    </section>
 
-  <section class="section" aria-labelledby="h-derniers">
-    <div class="section-head">
-      <h2 id="h-derniers">Derniers signalements</h2>
-      <a id="advanced" class="link-accent" href="explorer.html">Recherche avancée</a>
-    </div>
-    <form id="search-form" role="search">
-      <label for="q" class="sr-only">Rechercher une entreprise, un poste, une ville ou une plateforme</label>
-      <input id="q" class="input" type="search" placeholder="Entreprise, poste, ville, plateforme" autocomplete="off">
-    </form>
-    <div id="chips" class="chips filters" role="group" aria-label="Filtrer par motif"></div>
-    <p id="summary" class="summary" aria-live="polite"></p>
-    <ol id="list" class="reports"></ol>
-    <div id="empty" class="empty" hidden>
-      <p>Aucun signalement publié ne correspond à cette recherche.</p>
-      <button id="reset" type="button" class="btn btn-sm">Effacer la recherche</button>
-    </div>
-    <p class="note">Prototype : entreprises et signalements fictifs.</p>
-  </section>
+    <section class="section" aria-labelledby="h-derniers">
+      <div class="section-head">
+        <div>
+          <p class="rubric">Registre</p>
+          <h2 id="h-derniers">Derniers signalements publiés</h2>
+        </div>
+        <a class="more" id="all-link" href="explorer.html">Consulter tous les signalements</a>
+      </div>
+      <div id="latest-head"></div>
+      <ol id="latest" class="register"></ol>
+      <noscript><p class="notice">Le registre nécessite JavaScript. <a href="explorer.html">Ouvrir la page des signalements</a>.</p></noscript>
+    </section>
 
-  <section class="section split" aria-labelledby="h-def">
-    <div>
-      <h2 id="h-def">Ce que l'on peut signaler</h2>
-      <p class="section-text">On parle de « job fantôme » quand une offre ne semble pas correspondre à un recrutement actif. Les autres motifs couvrent les situations voisines. Le motif choisi décrit une observation ; il ne qualifie pas l'intention de l'employeur.</p>
-    </div>
-    <dl id="cats" class="deflist"></dl>
-  </section>
+    <section class="section grid-12" aria-label="Parcourir et comprendre">
+      <div class="col-5">
+        <div class="section-head"><div><p class="rubric">Parcourir</p><h2>Par motif</h2></div></div>
+        <ul id="by-motif" class="by-motif"></ul>
+        <p class="small muted">Nombre de signalements publiés pour chaque motif.</p>
+      </div>
+      <div class="col-7">
+        <div class="section-head"><div><p class="rubric">Lecture</p><h2>Ce que signifie un statut</h2></div></div>
+        <dl id="legend" class="legend"></dl>
+      </div>
+    </section>
 
-  <section id="methodologie" class="section" aria-labelledby="h-methodo">
-    <h2 id="h-methodo">Méthodologie</h2>
-    <ol class="steps">
-      <li><span class="num">01</span><div><h3>Le candidat signale</h3><p>Il transmet l'URL, choisit un motif et décrit les faits. Les informations de l'annonce sont pré-remplies quand la plateforme le permet, puis vérifiées par l'auteur.</p></div></li>
-      <li><span class="num">02</span><div><h3>Un modérateur relit</h3><p>Rien n'est publié sans examen. La fiche publique distingue les faits vérifiés, les déclarations des utilisateurs et les informations contestées.</p></div></li>
-      <li><span class="num">03</span><div><h3>L'entreprise peut répondre</h3><p>Après vérification de son identité, son représentant peut apporter du contexte, indiquer que le poste est pourvu ou demander une rectification.</p></div></li>
-    </ol>
-    <p class="disclaimer"><strong>Un signalement n'est pas une preuve d'irrégularité.</strong> GhostJob documente des observations ; il ne se prononce pas sur les intentions des employeurs.</p>
-  </section>
+    <section class="section" aria-labelledby="h-methode">
+      <div class="section-head">
+        <div><p class="rubric">Méthode</p><h2 id="h-methode">Du signalement à la publication</h2></div>
+        <a class="more" href="methodologie.html#circuit">Le circuit complet</a>
+      </div>
+      <ol class="steps-inline">
+        <li><h3>Le candidat signale</h3><p>Il transmet l'adresse de l'annonce, choisit un motif et décrit ce qu'il a constaté, avec des justificatifs s'il en dispose.</p></li>
+        <li><h3>Un modérateur examine</h3><p>Il vérifie les éléments, demande des compléments si besoin, puis publie ou rejette en motivant sa décision.</p></li>
+        <li><h3>L'entreprise peut répondre</h3><p>Sa réponse est publiée sur la fiche. Une contestation fondée entraîne une rectification.</p></li>
+      </ol>
+    </section>
+  </div>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <nav class="footer-nav" aria-label="Pied de page">
-      <a href="index.html#methodologie">Méthodologie</a>
-      <a href="explorer.html">Explorer</a>
-      <a href="signaler.html">Signaler une offre</a>
-      <a href="moderation.html">Espace modération (démo)</a>
-    </nav>
-    <p class="footer-legal">GhostJob, observatoire indépendant, prototype 2026. Mentions légales, CGU, confidentialité et politique de modération : en préparation avant l'ouverture publique.</p>
+    <div>
+      <p class="wordmark-name">GhostJob</p>
+      <p>Observatoire indépendant et communautaire des offres d'emploi suspectes. Un signalement documente une observation ; il ne constitue pas une preuve d'irrégularité.</p>
+    </div>
+    <div>
+      <h2>Consulter</h2>
+      <ul>
+        <li><a href="explorer.html">Signalements publiés</a></li>
+        <li><a href="methodologie.html">Méthodologie</a></li>
+        <li><a href="methodologie.html#statuts">Lire un statut</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contribuer</h2>
+      <ul>
+        <li><a href="signaler.html">Signaler une offre</a></li>
+        <li><a href="methodologie.html#reponse">Répondre ou contester</a></li>
+        <li><a href="moderation.html">Espace modération (démonstration)</a></li>
+      </ul>
+    </div>
+    <p class="footer-legal">Prototype 2026. Mentions légales, conditions d'utilisation, politique de confidentialité et politique de modération : à rédiger et à faire valider par un juriste avant toute ouverture publique.</p>
   </div>
 </footer>
 </body>

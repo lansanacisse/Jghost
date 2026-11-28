@@ -3,69 +3,120 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Explorer les signalements — GhostJob</title>
-<meta name="description" content="Rechercher un signalement d'offre d'emploi par entreprise, poste, ville, plateforme ou motif.">
-<meta name="theme-color" content="#0a0a0a">
+<title>Signalements publiés — GhostJob</title>
+<meta name="description" content="Rechercher et filtrer les signalements d'offres d'emploi publiés : motif, statut, plateforme, date d'observation.">
+<meta name="theme-color" content="#f6f4ee">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="module" src="assets/js/explorer.js"></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header class="site-header">
+<div class="demo-bar"><div class="wrap"><strong>Démonstration.</strong> Les signalements et les entreprises présentés sont fictifs ; aucune donnée n'est enregistrée ni transmise.</div></div>
+<header class="masthead">
   <div class="wrap">
-    <a class="brand" href="index.html"><span class="brand-name">GhostJob</span><span class="brand-tag">observatoire · FR</span></a>
+    <a class="wordmark" href="index.html"><span class="wordmark-name">GhostJob</span><span class="wordmark-sub">Observatoire des offres d'emploi suspectes</span></a>
     <nav class="nav" aria-label="Navigation principale">
-      <a href="explorer.html" aria-current="page">Explorer</a>
-      <a class="wide-only" href="index.html#methodologie">Méthodologie</a>
-      <a class="btn btn-primary btn-sm" href="signaler.html">Signaler<span class="wide-only">&nbsp;une offre</span></a>
+      <a href="explorer.html" aria-current="page">Signalements</a>
+      <a class="wide-only" href="methodologie.html">Méthodologie</a>
+      <a class="btn btn-sm btn-accent" href="signaler.html">Signaler<span class="wide-only">&nbsp;une offre</span></a>
     </nav>
   </div>
 </header>
 
 <main id="contenu" class="wrap page">
-  <h1 class="page-title">Explorer les signalements</h1>
-  <p class="intro">Seuls les signalements relus par la modération apparaissent ici.</p>
-  <form id="search-form" role="search">
-    <label for="q" class="label">Entreprise, poste, ville ou plateforme</label>
-    <input id="q" class="input" type="search" placeholder="ex. Data Analyst, Lyon, Indeed" autocomplete="off">
-  </form>
-  <div class="filters">
-    <div id="cats" class="chips" role="group" aria-label="Motif"></div>
-    <div id="filters" class="chips" role="group" aria-label="Critères"></div>
-  </div>
+  <p class="rubric">Registre</p>
+  <h1>Signalements publiés</h1>
+  <p class="lead">Seuls les signalements relus par la modération figurent ici. Chaque ligne indique la date du dernier événement observé sur l'annonce et depuis quand elle est suivie.</p>
 
-  <div class="toolbar">
-    <span id="count" aria-live="polite"></span>
-    <span class="toolbar-right">
-      <button id="reset" type="button" class="btn-link" hidden>Réinitialiser les filtres</button>
-      <label for="sort">Trier par</label>
-      <select id="sort" class="select">
-        <option value="date">Plus récents</option>
-        <option value="obs">Plus d'observations</option>
-      </select>
-    </span>
+  <form id="search" class="search-block" role="search" action="explorer.html" method="get">
+    <div class="field">
+      <label for="q">Rechercher une entreprise, un poste, une ville ou une plateforme</label>
+      <div class="search-row">
+        <input id="q" name="q" class="input" type="search" autocomplete="off" placeholder="ex. Brivane, comptable, Indeed">
+        <button class="btn btn-primary" type="submit">Rechercher</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="explorer">
+    <details id="filters-panel" class="filters-panel" open>
+      <summary>Filtres <span id="filters-count" class="muted"></span></summary>
+      <fieldset class="filter-group" id="f-motif"><legend>Motif</legend></fieldset>
+      <fieldset class="filter-group" id="f-status"><legend>Statut</legend></fieldset>
+      <div class="filter-group">
+        <label for="f-platform">Plateforme</label>
+        <select id="f-platform" class="select"></select>
+      </div>
+      <div class="filter-group">
+        <label for="f-period">Dernier événement</label>
+        <select id="f-period" class="select">
+          <option value="">Toutes les dates</option>
+          <option value="30">Au cours des 30 derniers jours</option>
+          <option value="90">Au cours des 90 derniers jours</option>
+        </select>
+      </div>
+      <fieldset class="filter-group">
+        <legend>Documentation</legend>
+        <label class="check"><input id="f-doc" type="checkbox"> Justificatifs publiés</label>
+        <label class="check"><input id="f-reply" type="checkbox"> Réponse de l'entreprise</label>
+      </fieldset>
+    </details>
+
+    <section aria-labelledby="results-title">
+      <h2 id="results-title" class="sr-only">Résultats</h2>
+      <div class="results-bar">
+        <p id="count" class="results-count" aria-live="polite"></p>
+        <div class="sort">
+          <label for="sort">Trier par</label>
+          <select id="sort" class="select">
+            <option value="recent">Dernier événement</option>
+            <option value="oldest">Annonce suivie depuis le plus longtemps</option>
+            <option value="obs">Nombre d'observations</option>
+          </select>
+        </div>
+      </div>
+      <div id="active" class="active-filters" hidden></div>
+      <div id="list-head"></div>
+      <ol id="list" class="register"></ol>
+      <div id="empty" class="empty" hidden>
+        <h2>Aucun signalement ne correspond</h2>
+        <p id="empty-text">Essayez un autre terme ou retirez un filtre. Si l'annonce que vous cherchez n'a pas encore été signalée, vous pouvez le faire.</p>
+        <div class="actions">
+          <button id="empty-reset" type="button" class="btn">Retirer tous les filtres</button>
+          <a class="btn btn-accent" href="signaler.html">Signaler une offre</a>
+        </div>
+      </div>
+    </section>
   </div>
-  <ol id="list" class="reports"></ol>
-  <div id="empty" class="empty" hidden>
-    <p>Aucun signalement ne correspond. Si vous avez repéré cette offre, vous pouvez la signaler.</p>
-    <a class="btn btn-primary btn-sm" href="signaler.html">Signaler une offre</a>
-  </div>
-  <p class="note">Prototype : entreprises et signalements fictifs.</p>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <nav class="footer-nav" aria-label="Pied de page">
-      <a href="index.html#methodologie">Méthodologie</a>
-      <a href="explorer.html">Explorer</a>
-      <a href="signaler.html">Signaler une offre</a>
-      <a href="moderation.html">Espace modération (démo)</a>
-    </nav>
-    <p class="footer-legal">GhostJob, observatoire indépendant, prototype 2026. Mentions légales, CGU, confidentialité et politique de modération : en préparation avant l'ouverture publique.</p>
+    <div>
+      <p class="wordmark-name">GhostJob</p>
+      <p>Observatoire indépendant et communautaire des offres d'emploi suspectes. Un signalement documente une observation ; il ne constitue pas une preuve d'irrégularité.</p>
+    </div>
+    <div>
+      <h2>Consulter</h2>
+      <ul>
+        <li><a href="explorer.html">Signalements publiés</a></li>
+        <li><a href="methodologie.html">Méthodologie</a></li>
+        <li><a href="methodologie.html#statuts">Lire un statut</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contribuer</h2>
+      <ul>
+        <li><a href="signaler.html">Signaler une offre</a></li>
+        <li><a href="methodologie.html#reponse">Répondre ou contester</a></li>
+        <li><a href="moderation.html">Espace modération (démonstration)</a></li>
+      </ul>
+    </div>
+    <p class="footer-legal">Prototype 2026. Mentions légales, conditions d'utilisation, politique de confidentialité et politique de modération : à rédiger et à faire valider par un juriste avant toute ouverture publique.</p>
   </div>
 </footer>
 </body>
