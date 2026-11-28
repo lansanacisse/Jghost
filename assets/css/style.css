@@ -396,3 +396,15 @@ fieldset > legend.label { margin-bottom: var(--s2); }
 .form-aside .aside-block { margin-top: var(--s5); }
 .notice p { margin-top: var(--s1); }
 #files-list { margin: 0; padding-left: 18px; }
+
+/* Cibles et très petits écrans */
+.wordmark { min-height: 44px; justify-content: center; }
+.toc a { display: inline-flex; min-height: 36px; align-items: center; padding: 0; }
+@media (max-width: 400px) {
+  :root { --gutter: 12px; }
+  .wordmark-name { font-size: 22px; }
+  .nav { gap: var(--s3); font-size: 14px; }
+  .nav .btn-sm { padding: 0 10px; }
+}
+.doc > *, .app > *, .explorer > *, .form-layout > * { min-width: 0; }
+.toc a { overflow-wrap: anywhere; }
