@@ -75,6 +75,9 @@ function fail(id, message) {
 }
 
 function validate(n) {
+  // Repartir d'un état propre pour l'étape validée (une valeur peut avoir changé sans événement de saisie).
+  form.querySelector(`.form-step[data-step="${n}"]`).querySelectorAll('.field-error').forEach((e) => { e.hidden = true; });
+  form.querySelector(`.form-step[data-step="${n}"]`).querySelectorAll('[aria-invalid]').forEach((x) => setInvalid(x, false));
   const errors = [];
   const add = (id, msg) => errors.push(fail(id, msg));
   if (n === 1) {

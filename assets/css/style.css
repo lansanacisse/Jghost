@@ -408,3 +408,5 @@ fieldset > legend.label { margin-bottom: var(--s2); }
 }
 .doc > *, .app > *, .explorer > *, .form-layout > * { min-width: 0; }
 .toc a { overflow-wrap: anywhere; }
+.sort { flex-wrap: wrap; max-width: 100%; }
+.sort .select { max-width: 100%; min-width: 0; }

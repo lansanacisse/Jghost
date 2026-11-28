@@ -38,7 +38,7 @@ function visible() {
 function log(d, what) { d.log.push({ at: nowIso(), who: ACTOR, what }); }
 function flash(text) {
   $('flash').hidden = false;
-  $('flash').replaceChildren(el('strong', {}, 'Décision consignée'), text, ' Elle n’est pas enregistrée : aucun serveur n’est connecté.');
+  $('flash').replaceChildren(el('strong', {}, 'Décision consignée dans le journal'), text, el('p', { class: 'small' }, 'Démonstration : la décision n’est pas enregistrée sur un serveur.'));
   $('flash').focus();
 }
 
@@ -161,10 +161,11 @@ function decisionForm(d) {
     return r ? options.find((o) => o.id === r.value) : null;
   };
   const noteRequired = (dec) => dec && (dec.noteRequired || reason.value === 'Autre');
-  const refresh = () => {
+  // Les motifs ne sont reconstruits que lorsque la décision change, pour conserver le motif choisi.
+  const refresh = (decisionChanged) => {
     const dec = chosen();
     reasonField.hidden = !dec || dec.reasons.length === 0;
-    if (dec) reason.replaceChildren(el('option', { value: '' }, 'Choisir…'), ...dec.reasons.map((r) => el('option', { value: r }, r)));
+    if (dec && decisionChanged) reason.replaceChildren(el('option', { value: '' }, 'Choisir…'), ...dec.reasons.map((r) => el('option', { value: r }, r)));
     noteHint.textContent = noteRequired(dec) ? 'Obligatoire : expliquez la décision, elle sera versée au journal.' : 'Facultative pour cette décision.';
   };
 
@@ -184,8 +185,8 @@ function decisionForm(d) {
   );
 
   form.addEventListener('change', (e) => {
-    if (e.target.name === 'decision') { choiceErr.hidden = true; refresh(); }
-    if (e.target === reason) { reasonField.querySelector('.field-error').hidden = true; setInvalid(reason, false); refresh(); }
+    if (e.target.name === 'decision') { choiceErr.hidden = true; refresh(true); }
+    if (e.target === reason) { reasonField.querySelector('.field-error').hidden = true; setInvalid(reason, false); refresh(false); }
   });
   note.addEventListener('input', () => { noteErr.hidden = true; setInvalid(note, false); });
 
@@ -206,7 +207,7 @@ function decisionForm(d) {
 
     const stillHere = VIEWS[state.view].test(d);
     render();
-    flash(`${d.id} : ${dec.label.toLowerCase()}.${stillHere ? '' : ' Le dossier a quitté cette file.'}`);
+    flash(`${d.id} — ${dec.label}.${stillHere ? '' : ' Le dossier a quitté cette file.'}`);
   });
 
   return form;
