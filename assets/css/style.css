@@ -249,7 +249,8 @@ legend { font-size: 14px; color: var(--text-3); margin-bottom: 8px; padding: 0; 
 /* Mobile : en-tête sur une ligne, libellés raccourcis */
 @media (max-width: 560px) {
   :root { --gutter: 16px; }
-  .brand-tag, .nav .wide-only, .btn .wide-only { display: none; }
+  /* !important : doit l'emporter sur .nav a:not(.btn) { display: inline-flex } */
+  .brand-tag, .wide-only { display: none !important; }
   .nav { gap: 14px; }
   .nav .btn-sm { padding: 0 12px; }
   .hero { padding: 40px 0 40px; }
