@@ -1,44 +1,52 @@
 # GhostJob
 
-Prototype de la plateforme communautaire de signalement des offres d'emploi suspectes (« jobs fantômes »), zone de lancement France.
+Prototype de la plateforme communautaire de signalement des offres d'emploi suspectes (« jobs fantômes »), zone de lancement France. Les entreprises et signalements sont fictifs ; rien n'est enregistré.
 
-Site statique HTML, CSS et JavaScript (modules ES), sans dépendance ni étape de build. Les données sont fictives et rien n'est enregistré.
+## Pile technique
 
-## Pages
+- **Next.js 15** (App Router) en **TypeScript** strict, exporté en site statique (`output: "export"`)
+- **Tailwind CSS 4** et composants **shadcn/ui** (Radix UI) dans `src/components/ui`
+- **Vitest** pour la logique métier, **ESLint** (configuration Next.js)
+- Déploiement sur **GitHub Pages** par GitHub Actions ; polices auto-hébergées par `next/font`
 
-| Fichier | Rôle |
-|---|---|
-| `index.html` | Accueil : présentation, derniers signalements filtrables, motifs, méthodologie |
-| `explorer.html` | Recherche par texte, motif et critères ; tri ; filtres repris dans l'URL (`?q=…&motif=…`) |
-| `signalement.html?id=GJ-…` | Fiche publique générée depuis les données : observations, historique, réponse de l'entreprise, confirmations, contestation ; état « introuvable » pour un identifiant inconnu |
-| `signaler.html` | Formulaire de signalement en 3 étapes avec validation |
-| `moderation.html` | File de modération : décisions, note obligatoire pour un rejet, journal |
+## Démarrer
+
+```sh
+npm install
+npm run dev        # http://localhost:3000
+npm test           # tests unitaires
+npm run lint
+npm run build      # export statique dans out/
+```
+
+Pour reproduire le build de production (servi sous `/Jghost`) : `GITHUB_PAGES=true npm run build`.
 
 ## Structure
 
 ```
-assets/css/style.css   jetons de design et composants
-assets/js/data.js      données de démonstration (à remplacer par l'API)
-assets/js/ui.js        aides DOM partagées
-assets/js/*.js         un script par page
+src/app/(site)/            pages publiques (en-tête et pied de page communs)
+  page.tsx                 accueil
+  explorer/                recherche, filtres, tri (?q=…&motif=…)
+  signalements/[id]/       une page statique par signalement publié
+  signaler/                formulaire en 3 étapes
+src/app/moderation/        file de modération (démonstration)
+src/components/            composants de l'application
+src/components/ui/         composants shadcn/ui
+src/lib/data.ts            données de démonstration et types
+src/lib/reports.ts         recherche, filtres, tri (testés)
+src/lib/validation.ts      validation du formulaire (testée)
+public/*.html              redirections des anciennes adresses (.html)
 ```
 
-L'en-tête et le pied de page sont répétés dans chaque page HTML (site sans étape de build) : toute modification doit être reportée dans les cinq fichiers.
+## Adresses
 
-## Lancer en local
-
-Les modules ES exigent un serveur HTTP :
-
-```sh
-python3 -m http.server 8000
-```
-
-puis ouvrir http://localhost:8000.
-
-## Déploiement
-
-Le workflow `.github/workflows/pages.yml` publie le site sur GitHub Pages à chaque push sur `main`.
+| Ancienne adresse | Nouvelle adresse |
+|---|---|
+| `explorer.html` | `/explorer/` |
+| `signalement.html?id=GJ-…` | `/signalements/GJ-…/` |
+| `signaler.html` | `/signaler/` |
+| `moderation.html` | `/moderation/` |
 
 ## Suite prévue
 
-Voir le cahier des charges : back-end Supabase, comptes utilisateurs, extraction réelle des annonces, détection des doublons, documents juridiques avant ouverture publique.
+Back-end Supabase (authentification, base PostgreSQL, stockage privé des justificatifs), protection de la modération côté serveur, hébergement compatible rendu serveur (Vercel) quand des fonctions dynamiques seront nécessaires.
