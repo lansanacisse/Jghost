@@ -16,25 +16,28 @@ export function StatusText({ status, className }: { status: Report["status"]; cl
   return <span className={cn(toneText[st.tone], className)}>{st.label}</span>;
 }
 
-/** Ligne de liste d'une offre signalée. */
-export function ReportRow({ report: r }: { report: Report }) {
+/** Carte de résultat : intitulé, informations clés et premier constat. */
+export function ReportCard({ report: r }: { report: Report }) {
+  const excerpt = (r.observations.find((o) => o.kind === "verified") ?? r.observations[0])?.text;
   return (
-    <li className="border-b border-border">
-      <Link
-        href={`/signalements/${r.id}/`}
-        className="group flex flex-wrap items-center gap-x-5 gap-y-1 px-2 py-4 hover:bg-card hover:text-foreground"
-      >
-        <span className="min-w-0 flex-[1_1_340px]">
-          <span className="block font-serif text-xl">{r.title}</span>
-          <span className="block text-sm text-muted-foreground">
-            {[r.company, r.city, r.contractType, r.platform].join(", ")}
-            {`, signalé le ${frDate(r.date)}`}
-          </span>
-        </span>
-        <span className="text-sm text-[#c8c8c8] sm:w-[190px]">{catLabel(r.cat)}</span>
-        <span className="text-sm text-muted-foreground sm:w-[120px]">{r.obs} observations</span>
-        <StatusText status={r.status} className="text-sm sm:w-[100px]" />
-      </Link>
+    <li className="relative rounded-md border border-border bg-card px-5 py-4 transition-colors hover:border-[#3a3a3a]">
+      <h3 className="font-serif text-xl leading-snug">
+        <Link
+          href={`/signalements/${r.id}/`}
+          className="underline-offset-4 after:absolute after:inset-0 after:rounded-md hover:text-brand hover:underline"
+        >
+          {r.title}
+        </Link>
+      </h3>
+      <p className="mt-1 text-sm text-muted-foreground">
+        {[r.company, r.city, r.contractType, r.platform].join(", ")}, signalé le {frDate(r.date)}
+      </p>
+      {excerpt && <p className="mt-3 line-clamp-2 text-[15px] text-[#b5b5b5]">{excerpt}</p>}
+      <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        <span className="text-[#c8c8c8]">{catLabel(r.cat)}</span>
+        <span className="text-muted-foreground">{r.obs} observations</span>
+        <StatusText status={r.status} />
+      </p>
     </li>
   );
 }

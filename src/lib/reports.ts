@@ -38,13 +38,16 @@ export const sizeOptions = (reports: Report[]): CompanySize[] =>
   SIZES.map((s) => s.code).filter((code) => reports.some((r) => r.size === code));
 
 export interface ExplorerQuery {
+  /** Poste, entreprise ou plateforme. */
   query: string;
-  cat: CategoryCode | null;
-  city: string | null;
-  sector: string | null;
-  size: CompanySize | null;
-  contract: ContractType | null;
-  status: StatusFilter | null;
+  /** Ville ou région saisie dans la barre de recherche. */
+  where: string;
+  cats: CategoryCode[];
+  cities: string[];
+  sectors: string[];
+  sizes: CompanySize[];
+  contracts: ContractType[];
+  statuses: StatusFilter[];
   period: Period | null;
   /** Justificatifs publiés. */
   doc: boolean;
@@ -57,12 +60,13 @@ export interface ExplorerQuery {
 
 export const EMPTY_QUERY: ExplorerQuery = {
   query: "",
-  cat: null,
-  city: null,
-  sector: null,
-  size: null,
-  contract: null,
-  status: null,
+  where: "",
+  cats: [],
+  cities: [],
+  sectors: [],
+  sizes: [],
+  contracts: [],
+  statuses: [],
   period: null,
   doc: false,
   repub: false,
@@ -70,10 +74,23 @@ export const EMPTY_QUERY: ExplorerQuery = {
   sort: "date",
 };
 
-/** Nombre de filtres actifs (hors recherche texte et tri). */
+/** La ville ou la région contient le lieu saisi. */
+export function matchesWhere(report: Report, where: string): boolean {
+  if (!where.trim()) return true;
+  return normalize(`${report.city} ${report.region}`).includes(normalize(where));
+}
+
+/** Nombre de critères cochés dans le panneau « Affiner » (hors barre de recherche et tri). */
 export const activeFilterCount = (q: ExplorerQuery): number =>
-  [q.cat, q.city, q.sector, q.size, q.contract, q.status, q.period, q.doc || null, q.repub || null, q.multi || null].filter(Boolean)
-    .length;
+  q.cats.length +
+  q.cities.length +
+  q.sectors.length +
+  q.sizes.length +
+  q.contracts.length +
+  q.statuses.length +
+  [q.period, q.doc || null, q.repub || null, q.multi || null].filter(Boolean).length;
+
+const within = <T,>(selected: T[], value: T) => selected.length === 0 || selected.includes(value);
 
 export function selectReports(reports: Report[], q: ExplorerQuery): Report[] {
   // Les données de démonstration datent de fin novembre 2026 : la période se mesure
@@ -84,18 +101,25 @@ export function selectReports(reports: Report[], q: ExplorerQuery): Report[] {
   return reports
     .filter(
       (r) =>
-        (!q.cat || r.cat === q.cat) &&
-        (!q.city || r.city === q.city) &&
-        (!q.sector || r.sector === q.sector) &&
-        (!q.size || r.size === q.size) &&
-        (!q.contract || r.contractType === q.contract) &&
-        (!q.status || r.status === q.status) &&
+        within(q.cats, r.cat) &&
+        within(q.cities, r.city) &&
+        within(q.sectors, r.sector) &&
+        within(q.sizes, r.size) &&
+        within(q.contracts, r.contractType) &&
+        within(q.statuses, r.status as StatusFilter) &&
         withinPeriod(r) &&
         (!q.doc || r.doc) &&
         (!q.repub || r.repub) &&
         (!q.multi || r.obs >= 5) &&
-        matches(r, q.query),
+        matches(r, q.query) &&
+        matchesWhere(r, q.where),
     )
     .sort((a, b) => (q.sort === "obs" ? b.obs - a.obs : b.date.localeCompare(a.date)));
 }
 
+/**
+ * Nombre d'offres obtenues si l'on cochait uniquement cette valeur dans sa rubrique,
+ * les autres critères restant inchangés.
+ */
+export const facetCount = (reports: Report[], q: ExplorerQuery, patch: Partial<ExplorerQuery>): number =>
+  selectReports(reports, { ...q, ...patch }).length;

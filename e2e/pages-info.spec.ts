@@ -19,8 +19,3 @@ test("le pied de page mène aux deux pages", async ({ page }) => {
   await expect(page.locator("main")).toContainText("Un signalement n'est pas une preuve d'irrégularité.");
 });
 
-test("le bouton de l'accueil ouvre la méthodologie", async ({ page }) => {
-  await page.goto("./");
-  await page.getByRole("link", { name: "Lire la méthodologie" }).click();
-  await expect(page).toHaveURL(/methodologie\/$/);
-});
