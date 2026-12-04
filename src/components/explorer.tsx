@@ -231,7 +231,8 @@ export function Explorer() {
       <div className="mt-7 flex flex-wrap items-end justify-between gap-x-4 gap-y-3 border-b border-border pb-3">
         <p aria-live="polite" className="flex min-h-11 flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
           <span className="text-foreground">
-            {rows.length} signalement{rows.length > 1 ? "s" : ""}
+            {rows.length} {rows.length > 1 ? "offres" : "offre"}
+            {rows.length === REPORTS.length ? " signalées au total" : ` sur ${REPORTS.length} au total`}
           </span>
           {active > 0 && (
             <Button type="button" variant="link" className="min-h-11 text-sm" onClick={clear}>
@@ -250,11 +251,11 @@ export function Explorer() {
         </div>
       </div>
 
-      <ol>
+      <ul>
         {rows.map((r) => (
           <ReportRow key={r.id} report={r} />
         ))}
-      </ol>
+      </ul>
 
       {rows.length === 0 && (
         <div className="py-8 text-[#b5b5b5]">
