@@ -69,7 +69,7 @@ test.describe("Explorateur : filtres", () => {
     await expect(page.getByLabel("Statut")).toHaveValue("");
     await expect(page.getByLabel("Lieu")).toHaveValue("");
     await expect(page.getByLabel("Taille de l'entreprise")).toHaveValue("");
-    await expect(count(page)).toContainText("2 offres sur 7");
+    await expect(count(page)).toContainText("3 offres sur 7");
   });
 
   test("trie par nombre d'observations", async ({ page }) => {

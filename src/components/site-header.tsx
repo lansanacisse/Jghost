@@ -28,7 +28,7 @@ export function SiteHeader() {
           <Link href="/explorer/" aria-current={active("/explorer")} className="inline-flex min-h-11 items-center aria-[current=page]:text-brand">
             Explorer
           </Link>
-          <Link href="/#methodologie" className="hidden min-h-11 items-center sm:inline-flex">
+          <Link href="/methodologie/" aria-current={active("/methodologie")} className="hidden aria-[current=page]:text-brand min-h-11 items-center sm:inline-flex">
             Méthodologie
           </Link>
           {!onReportPage && (
