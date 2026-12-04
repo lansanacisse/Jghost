@@ -47,11 +47,14 @@ test.describe("Accueil : recherche avancée", () => {
     await page.goto("./");
     const panel = page.getByRole("complementary", { name: "Affiner la recherche" });
     await expect(panel).toBeVisible();
-    for (const title of ["Motif", "Lieu", "Type de contrat", "Secteur", "Taille de l'entreprise", "Statut", "Signalé depuis", "Autres critères"]) {
+    for (const title of ["Motif", "Lieu", "Type de contrat", "Secteur"]) {
       await expect(panel.locator("summary", { hasText: title })).toBeVisible();
     }
     await expect(box(page, "Paris (2)")).toBeVisible();
     await expect(box(page, "Job fantôme (3)")).toBeVisible();
+    for (const removed of ["Taille de l'entreprise", "Statut", "Signalé depuis", "Autres critères"]) {
+      await expect(panel.locator("summary", { hasText: removed })).toHaveCount(0);
+    }
     await expect(page.locator("main button[aria-pressed]")).toHaveCount(0);
   });
 
@@ -63,50 +66,36 @@ test.describe("Accueil : recherche avancée", () => {
     await expect(page).toHaveURL(/lieu=Lyon&lieu=Paris|lieu=Paris&lieu=Lyon/);
 
     // Les compteurs des autres rubriques tiennent compte des lieux cochés.
-    await page.locator("summary", { hasText: "Taille de l'entreprise" }).click();
-    await expect(box(page, /^PME/)).toHaveAccessibleName(/\(2\)/);
-    await box(page, /^PME/).click();
-    await expect(count(page)).toContainText("2 offres sur 7");
-    await expect(page).toHaveURL(/taille=PME/);
+    await expect(box(page, /^CDI/)).toHaveAccessibleName(/\(3\)/);
+    await expect(box(page, /^CDD/)).toHaveAccessibleName(/\(0\)/);
+    await box(page, /^CDI/).click();
+    await expect(count(page)).toContainText("3 offres sur 7");
+    await expect(page).toHaveURL(/contrat=CDI/);
 
     await page.reload();
     await expect(box(page, /^Paris/)).toHaveAttribute("data-state", "checked");
-    await expect(box(page, /^PME/)).toBeVisible();
-    await expect(count(page)).toContainText("2 offres sur 7");
+    await expect(box(page, /^CDI/)).toHaveAttribute("data-state", "checked");
+    await expect(count(page)).toContainText("3 offres sur 7");
 
     await page.getByRole("button", { name: "Effacer (3)" }).click();
     await expect(count(page)).toContainText("7 offres signalées au total");
     await expect(page).not.toHaveURL(/lieu=/);
   });
 
-  test("filtre par motif, contrat, statut, période et autres critères", async ({ page }) => {
+  test("filtre par contrat et par secteur", async ({ page }) => {
     await page.goto("./");
     await box(page, /^CDD/).click();
     await expect(results(page)).toHaveCount(1);
     await expect(results(page)).toContainText("Comptable fournisseurs");
     await box(page, /^CDD/).click();
 
-    await page.locator("summary", { hasText: "Statut" }).click();
-    await box(page, /^Contestés/).click();
-    await expect(count(page)).toContainText("1 offre sur 7");
-    await box(page, /^Contestés/).click();
-
-    await page.locator("summary", { hasText: "Signalé depuis" }).click();
-    await page.getByRole("radio", { name: "10 derniers jours" }).check();
-    await expect(page.getByRole("link", { name: /Comptable fournisseurs/ })).toHaveCount(0);
-    await page.getByRole("radio", { name: "Toute période" }).check();
-    await expect(page.getByRole("link", { name: /Comptable fournisseurs/ })).toHaveCount(1);
-
-    await page.locator("summary", { hasText: "Autres critères" }).click();
-    await box(page, /^Avec justificatifs publiés/).click();
-    await box(page, /^5 observations ou plus/).click();
-    await expect(count(page)).toContainText("3 offres sur 7");
-    await expect(page).toHaveURL(/justificatifs=1/);
-    await expect(page).toHaveURL(/observations=5/);
+    await page.locator("summary", { hasText: "Secteur" }).click();
+    await box(page, /^Transport et logistique/).click();
+    await expect(count(page)).toContainText("2 offres sur 7");
   });
 
   test("lit les critères depuis l'adresse et ignore les valeurs inconnues", async ({ page }) => {
-    await page.goto("./?motif=GHOST&motif=XXX&statut=INCONNU&lieu=Marseille&taille=XXL");
+    await page.goto("./?motif=GHOST&motif=XXX&lieu=Marseille&taille=PME&statut=CONTESTED");
     await expect(box(page, /^Job fantôme/)).toHaveAttribute("data-state", "checked");
     await expect(page.getByRole("button", { name: "Effacer (1)" })).toBeVisible();
     await expect(count(page)).toContainText("3 offres sur 7");
@@ -120,7 +109,7 @@ test.describe("Accueil : recherche avancée", () => {
   });
 
   test("propose de tout effacer quand rien ne correspond", async ({ page }) => {
-    await page.goto("./?motif=FRAUD&justificatifs=1&republication=1");
+    await page.goto("./?motif=FRAUD&contrat=CDD");
     await expect(page.getByText("Aucun signalement ne correspond à ces critères.")).toBeVisible();
     await page.getByRole("button", { name: "Tout effacer" }).click();
     await expect(count(page)).toContainText("7 offres signalées au total");
