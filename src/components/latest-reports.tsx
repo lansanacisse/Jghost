@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { CATEGORIES, REPORTS, isCategoryCode, type CategoryCode } from "@/lib/data";
-import { matches, summarize } from "@/lib/reports";
+import { matches } from "@/lib/reports";
 
 const LATEST = REPORTS.slice(0, 5);
 
@@ -79,13 +79,15 @@ export function LatestReports() {
       </form>
 
       <p aria-live="polite" className="mt-5 mb-2 text-sm text-muted-foreground">
-        {query.trim() || cat ? `Parmi les 5 derniers : ${summarize(rows)}` : summarize(rows)}
+        {query.trim() || cat
+          ? `${rows.length} ${rows.length > 1 ? "offres" : "offre"} parmi les 5 dernières, sur ${REPORTS.length} au total`
+          : `${REPORTS.length} offres signalées au total. Les 5 plus récentes :`}
       </p>
-      <ol className="border-t border-border">
-        {rows.map((r, i) => (
-          <ReportRow key={r.id} report={r} index={i + 1} />
+      <ul className="border-t border-border">
+        {rows.map((r) => (
+          <ReportRow key={r.id} report={r} />
         ))}
-      </ol>
+      </ul>
 
       {rows.length === 0 && (
         <div className="py-8 text-[#b5b5b5]">

@@ -40,5 +40,5 @@ test("aucun séparateur « · » ni mention « observatoire » dans l'en-tête",
   await page.goto("explorer/");
   await expect(page.locator("header")).not.toContainText("observatoire");
   // Point médian entouré d'espaces (séparateur), à distinguer de l'écriture inclusive « Chargé·e ».
-  expect(await page.locator("main ol").innerText()).not.toMatch(/\s·\s/);
+  expect(await page.locator("main ul").last().innerText()).not.toMatch(/\s·\s/);
 });

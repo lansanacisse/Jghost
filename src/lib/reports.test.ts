@@ -12,7 +12,6 @@ import {
   sectorOptions,
   selectReports,
   sizeOptions,
-  summarize,
 } from "./reports";
 
 const base = EMPTY_QUERY;
@@ -81,11 +80,6 @@ describe("filtres", () => {
     expect(obs).toEqual([...obs].sort((a, b) => b - a));
   });
 
-  it("résume la sélection", () => {
-    expect(summarize(REPORTS.slice(0, 2))).toBe("2 signalements, 23 observations, dont 1 contesté");
-    expect(summarize(REPORTS.slice(2, 3))).toBe("1 signalement, 6 observations");
-    expect(summarize([])).toBe("0 signalement, 0 observation");
-  });
 });
 
 describe("dates", () => {

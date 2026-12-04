@@ -16,22 +16,19 @@ export function StatusText({ status, className }: { status: Report["status"]; cl
   return <span className={cn(toneText[st.tone], className)}>{st.label}</span>;
 }
 
-/** Ligne de liste : numérotée sur l'accueil, datée dans l'explorateur. */
-export function ReportRow({ report: r, index }: { report: Report; index?: number }) {
+/** Ligne de liste d'une offre signalée. */
+export function ReportRow({ report: r }: { report: Report }) {
   return (
     <li className="border-b border-border">
       <Link
         href={`/signalements/${r.id}/`}
         className="group flex flex-wrap items-center gap-x-5 gap-y-1 px-2 py-4 hover:bg-card hover:text-foreground"
       >
-        {index !== undefined && (
-          <span className="hidden w-7 font-mono text-sm text-subtle sm:inline">{String(index).padStart(2, "0")}</span>
-        )}
         <span className="min-w-0 flex-[1_1_340px]">
           <span className="block font-serif text-xl">{r.title}</span>
           <span className="block text-sm text-muted-foreground">
             {[r.company, r.city, r.contractType, r.platform].join(", ")}
-            {index === undefined && `, signalé le ${frDate(r.date)}`}
+            {`, signalé le ${frDate(r.date)}`}
           </span>
         </span>
         <span className="text-sm text-[#c8c8c8] sm:w-[190px]">{catLabel(r.cat)}</span>

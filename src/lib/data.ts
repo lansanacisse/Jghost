@@ -1,7 +1,7 @@
 // Données de démonstration : entreprises et signalements fictifs.
 // À remplacer par les appels à l'API (Supabase) lors du développement du MVP.
 
-export type CategoryCode = "GHOST" | "REPOST" | "CLOSED" | "BAIT" | "FRAUD" | "OTHER";
+export type CategoryCode = "GHOST" | "REPOST" | "BAIT" | "FRAUD";
 export type ReportStatus = "PUBLISHED" | "CONTESTED" | "NEEDS_INFO" | "PENDING" | "REJECTED";
 export type Tone = "published" | "contested" | "info" | "pending";
 export type ObservationKind = "verified" | "user" | "contested";
@@ -59,12 +59,10 @@ export interface QueueItem {
 }
 
 export const CATEGORIES: Category[] = [
-  { code: "GHOST", label: "Job fantôme présumé", desc: "L'offre semble ne pas correspondre à un recrutement actif." },
-  { code: "REPOST", label: "Republication répétée", desc: "L'annonce semble republiée régulièrement." },
-  { code: "CLOSED", label: "Poste potentiellement pourvu", desc: "L'annonce reste accessible malgré des indices de clôture." },
-  { code: "BAIT", label: "Annonce trompeuse présumée", desc: "Écart apparent entre l'annonce et le poste proposé." },
-  { code: "FRAUD", label: "Suspicion d'arnaque", desc: "L'annonce présente des caractéristiques potentiellement frauduleuses." },
-  { code: "OTHER", label: "Autre", desc: "Autre situation à documenter." },
+  { code: "GHOST", label: "Job fantôme", desc: "L'offre ne semble pas correspondre à un recrutement actif, ou le poste semble déjà pourvu." },
+  { code: "REPOST", label: "Republication", desc: "La même annonce semble republiée régulièrement." },
+  { code: "BAIT", label: "Annonce trompeuse", desc: "Écart apparent entre l'annonce et le poste proposé." },
+  { code: "FRAUD", label: "Arnaque", desc: "L'annonce présente des caractéristiques potentiellement frauduleuses." },
 ];
 
 /** Catégories d'entreprises selon l'effectif (catégories INSEE). */
@@ -134,7 +132,7 @@ const RAW_REPORTS: Omit<Report, "sector" | "size">[] = [
   },
   {
     id: "GJ-01827", title: "Développeur Full-Stack", company: "Kerlis Digital", city: "Nantes", region: "Nantes (44)", contract: "CDI", contractType: "CDI",
-    platform: "Welcome to the Jungle", platforms: "Welcome to the Jungle", cat: "CLOSED", status: "PUBLISHED", date: "2026-11-21",
+    platform: "Welcome to the Jungle", platforms: "Welcome to the Jungle", cat: "GHOST", status: "PUBLISHED", date: "2026-11-21",
     obs: 6, reports: 1, evidence: "2 captures publiées", source: "welcometothejungle.com/…", doc: true, repub: false,
     observations: [
       { kind: "verified", text: "Le profil LinkedIn de l'entreprise annonce l'arrivée d'un développeur full-stack en septembre ; l'offre est toujours en ligne fin novembre." },
