@@ -3,7 +3,6 @@ import { expect, test } from "@playwright/test";
 const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
 const PAGES = [
   "./",
-  "explorer/",
   "signalements/GJ-01842/",
   "signaler/",
   "motifs/",
@@ -33,8 +32,8 @@ for (const width of WIDTHS) {
       });
     }
 
-    test("explorateur : contrôles de filtre utilisables au doigt", async ({ page }) => {
-      await page.goto("explorer/");
+    test("accueil : contrôles de filtre utilisables au doigt", async ({ page }) => {
+      await page.goto("./");
       for (const label of ["Motif", "Lieu", "Secteur", "Type de contrat", "Taille de l'entreprise", "Statut", "Signalé depuis", "Trier par"]) {
         const box = await page.getByLabel(label).boundingBox();
         expect(box?.height ?? 0, label).toBeGreaterThanOrEqual(40);

@@ -37,7 +37,7 @@ for (const p of PAGES) {
 }
 
 test("aucun séparateur « · » ni mention « observatoire » dans l'en-tête", async ({ page }) => {
-  await page.goto("explorer/");
+  await page.goto("./");
   await expect(page.locator("header")).not.toContainText("observatoire");
   // Point médian entouré d'espaces (séparateur), à distinguer de l'écriture inclusive « Chargé·e ».
   expect(await page.locator("main ul").last().innerText()).not.toMatch(/\s·\s/);

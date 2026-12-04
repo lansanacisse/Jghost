@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const MESSAGE = "GhostJob, prototype 2026. Les entreprises et signalements présentés sont fictifs.";
 
 test.describe("Bande défilante d'avertissement", () => {
-  for (const path of ["./", "explorer/", "mentions-legales/", "moderation/"]) {
+  for (const path of ["./", "signaler/", "mentions-legales/", "moderation/"]) {
     test(`présente en haut de ${path}`, async ({ page }) => {
       await page.goto(path);
       const banner = page.getByRole("region", { name: "Avertissement" });

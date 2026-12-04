@@ -25,8 +25,8 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Brand />
         <nav aria-label="Navigation principale" className="flex items-center gap-3.5 text-[15px] sm:gap-5">
-          <Link href="/explorer/" aria-current={active("/explorer")} className="inline-flex min-h-11 items-center aria-[current=page]:text-brand">
-            Explorer
+          <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className="hidden min-h-11 sm:inline-flex items-center aria-[current=page]:text-brand">
+            Signalements
           </Link>
           <Link href="/methodologie/" aria-current={active("/methodologie")} className="hidden aria-[current=page]:text-brand min-h-11 items-center sm:inline-flex">
             Méthodologie

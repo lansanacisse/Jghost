@@ -5,7 +5,7 @@ import { LEGAL_PAGES } from "@/lib/legal";
 const LINKS = [
   { href: "/methodologie/", label: "Méthodologie" },
   { href: "/motifs/", label: "Ce que l'on peut signaler" },
-  { href: "/explorer/", label: "Explorer" },
+  { href: "/", label: "Signalements" },
   { href: "/signaler/", label: "Signaler une offre" },
   { href: "/moderation/", label: "Espace modération (démo)" },
 ];
