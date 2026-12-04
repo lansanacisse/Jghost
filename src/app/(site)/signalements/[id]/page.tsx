@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ReportConfirmations, ReportPanel } from "@/components/report-actions";
-import { StatusText, toneText } from "@/components/report-row";
+import { toneText } from "@/components/report-row";
 import { OBS_KIND, REPORTS, catLabel, findReport, sizeLabel } from "@/lib/data";
 import { frDate } from "@/lib/reports";
 import { cn } from "@/lib/utils";
@@ -53,7 +53,6 @@ export default async function ReportPage({ params }: Params) {
       <article>
         <p className="mt-4 mb-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
           <span>{catLabel(r.cat)}</span>
-          {r.status === "PUBLISHED" ? <span className="text-published">Publié après modération</span> : <StatusText status={r.status} />}
           <span className="font-mono text-subtle">{r.id}</span>
         </p>
         <h1 className="mb-2 text-[clamp(32px,5vw,44px)] leading-tight">{r.title}</h1>
