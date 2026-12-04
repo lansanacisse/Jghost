@@ -1,37 +1,53 @@
 @import "tailwindcss";
 
-/* Thème LensUp Work : palette zinc sombre et monochrome de shadcn/ui, police Geist.
+/* Thème LensUp Work : palette zinc claire (fond blanc) et monochrome de shadcn/ui, police Geist.
    Variables au format shadcn/ui pour que les composants s'y branchent directement. */
 :root {
   --radius: 0.625rem;
 
-  --background: #09090b;
-  --foreground: #fafafa;
-  --card: #111113;
-  --card-foreground: #fafafa;
-  --popover: #111113;
-  --popover-foreground: #fafafa;
-  --primary: #fafafa;
-  --primary-foreground: #09090b;
-  --secondary: #27272a;
-  --secondary-foreground: #fafafa;
-  --muted: #18181b;
-  --muted-foreground: #a1a1aa;
-  --accent: #27272a;
-  --accent-foreground: #fafafa;
-  --destructive: #fbbf24;
-  --border: #27272a;
-  --input: #27272a;
-  --ring: #d4d4d8;
+  --background: #ffffff;
+  --foreground: #09090b;
+  --card: #fafafa;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --destructive: #b45309;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #71717a;
 
   /* Marque monochrome ; les statuts gardent leur couleur de sens. */
-  --brand: #fafafa;
-  --brand-muted: #18181b;
-  --published: #4ade80;
-  --contested: #fbbf24;
-  --info: #60a5fa;
-  --pending: #d4d4d8;
-  --subtle: #8e8e96;
+  --brand: #09090b;
+  --brand-muted: #f4f4f5;
+  --published: #15803d;
+  --contested: #b45309;
+  --info: #2563eb;
+  --pending: #52525b;
+  --subtle: #71717a;
+}
+
+/* Thème clair : l'échelle zinc est inversée pour que les classes codées en dur dans les
+   composants (text-zinc-300, bg-zinc-950…), pensées pour un fond sombre, restent lisibles. */
+@theme {
+  --color-zinc-50: #18181b;
+  --color-zinc-100: #27272a;
+  --color-zinc-200: #3f3f46;
+  --color-zinc-300: #52525b;
+  --color-zinc-400: #71717a;
+  --color-zinc-500: #a1a1aa;
+  --color-zinc-600: #d4d4d8;
+  --color-zinc-700: #e4e4e7;
+  --color-zinc-800: #f4f4f5;
+  --color-zinc-900: #f4f4f5;
+  --color-zinc-950: #fafafa;
 }
 
 @theme inline {
@@ -76,7 +92,7 @@
     @apply border-border;
   }
   html {
-    color-scheme: dark;
+    color-scheme: light;
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
