@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
 
 export function Brand({ tag, admin = false }: { tag?: string; admin?: boolean }) {
   return (
-    <Link href="/" className="inline-flex min-h-11 items-baseline gap-2.5 pt-2 hover:text-foreground">
-      <span className="font-serif text-2xl font-semibold text-foreground">LensUp Work</span>
+    <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 hover:text-foreground">
+      <span className="text-lg font-semibold tracking-tight text-foreground">LensUp Work</span>
       {tag && <span className={cn("hidden text-sm sm:inline", admin ? "text-contested" : "text-muted-foreground")}>{tag}</span>}
     </Link>
   );
@@ -21,14 +21,14 @@ export function SiteHeader() {
   const active = (prefix: string) => (pathname.startsWith(prefix) ? "page" : undefined);
 
   return (
-    <header className="border-b border-border">
-      <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="mx-auto flex h-14 max-w-[1120px] items-center justify-between gap-4 px-4 sm:px-6">
         <Brand />
-        <nav aria-label="Navigation principale" className="flex items-center gap-3.5 text-[15px] sm:gap-5">
-          <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className="hidden min-h-11 sm:inline-flex items-center aria-[current=page]:text-brand">
+        <nav aria-label="Navigation principale" className="flex items-center gap-3.5 text-sm sm:gap-6">
+          <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className="hidden min-h-11 items-center text-muted-foreground hover:text-foreground sm:inline-flex aria-[current=page]:text-foreground">
             Signalements
           </Link>
-          <Link href="/methodologie/" aria-current={active("/methodologie")} className="hidden aria-[current=page]:text-brand min-h-11 items-center sm:inline-flex">
+          <Link href="/methodologie/" aria-current={active("/methodologie")} className="hidden min-h-11 items-center text-muted-foreground hover:text-foreground sm:inline-flex aria-[current=page]:text-foreground">
             Méthodologie
           </Link>
           {!onReportPage && (

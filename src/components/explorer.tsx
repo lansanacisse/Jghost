@@ -89,7 +89,7 @@ function Option({ label, count, checked, onChange }: { label: string; count?: nu
   return (
     <div className={cn("flex min-h-10 items-center gap-3", empty && "opacity-50")}>
       <Checkbox id={id} checked={checked} onCheckedChange={(v) => onChange(v === true)} className="mt-0" />
-      <label htmlFor={id} className="flex-1 cursor-pointer text-[15px] text-[#c8c8c8]">
+      <label htmlFor={id} className="flex-1 cursor-pointer text-[15px] text-zinc-300">
         {label}
         {count !== undefined && <span className="text-subtle"> ({count})</span>}
       </label>
@@ -147,7 +147,7 @@ export function Explorer() {
       <form
         role="search"
         aria-label="Rechercher une offre signalée"
-        className="grid overflow-hidden rounded-md border border-[#3a3a3a] bg-card sm:grid-cols-[1fr_1fr_auto]"
+        className="mx-auto grid max-w-[860px] overflow-hidden rounded-xl border border-border bg-card shadow-sm sm:grid-cols-[1fr_1fr_auto]"
         onSubmit={(e) => {
           e.preventDefault();
           update({ query: draft.query, where: draft.where });
@@ -185,13 +185,13 @@ export function Explorer() {
           />
         </div>
         <div className="p-2">
-          <Button type="submit" className="h-12 w-full px-6 sm:w-auto">
+          <Button type="submit" className="h-12 w-full rounded-lg px-6 sm:w-auto">
             Rechercher
           </Button>
         </div>
       </form>
 
-      <div className="mt-8 grid gap-x-10 gap-y-4 lg:grid-cols-[260px_minmax(0,1fr)]">
+      <div className="mt-14 grid gap-x-10 gap-y-4 lg:grid-cols-[260px_minmax(0,1fr)]">
         <div>
           <Button
             type="button"
@@ -260,7 +260,7 @@ export function Explorer() {
           </ul>
 
           {rows.length === 0 && (
-            <div className="py-8 text-[#b5b5b5]">
+            <div className="py-8 text-muted-foreground">
               <p className="mb-3">
                 Aucun signalement ne correspond à ces critères. Essayez d&apos;élargir la recherche. Si vous avez repéré cette
                 offre, vous pouvez la signaler.

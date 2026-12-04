@@ -66,7 +66,7 @@ export function ModerationQueue() {
 
   return (
     <>
-      <p aria-live="polite" className="mb-6 text-[15px] text-[#b5b5b5]">
+      <p aria-live="polite" className="mb-6 text-[15px] text-muted-foreground">
         {count("PENDING")} en attente, {count("NEEDS_INFO")} en attente de justificatifs, {count("CONTESTED")} contestation(s)
       </p>
       <div role="group" aria-label="Filtrer la file" className="mb-6 flex flex-wrap gap-2">
@@ -87,7 +87,7 @@ export function ModerationQueue() {
                     type="button"
                     aria-current={i.id === current?.id}
                     onClick={() => select(i.id)}
-                    className="w-full px-3 py-3.5 text-left hover:bg-card aria-[current=true]:bg-[#16211b]"
+                    className="w-full px-3 py-3.5 text-left hover:bg-card aria-[current=true]:bg-zinc-900"
                   >
                     <span className="flex flex-wrap justify-between gap-2 font-mono text-xs text-muted-foreground">
                       <span className="flex gap-3">
@@ -110,7 +110,7 @@ export function ModerationQueue() {
         </section>
 
         {current && (
-          <section aria-labelledby="d-title" className="min-w-0 flex-[999_1_560px] rounded-lg border border-border bg-[#101010] p-4 sm:p-6">
+          <section aria-labelledby="d-title" className="min-w-0 flex-[999_1_560px] rounded-lg border border-border bg-zinc-950 p-4 sm:p-6">
             <p className="flex flex-wrap justify-between gap-2 font-mono text-xs text-muted-foreground">
               <span className="flex gap-3">
                 <span>{current.id}</span>
@@ -133,9 +133,9 @@ export function ModerationQueue() {
               <dt className="text-muted-foreground">Justificatifs</dt>
               <dd className="m-0">{current.evidence}</dd>
               <dt className="text-muted-foreground">Description</dt>
-              <dd className="m-0 text-[#d6d6d6]">{current.desc}</dd>
+              <dd className="m-0 text-zinc-200">{current.desc}</dd>
               <dt className="text-muted-foreground">Suggestion automatique</dt>
-              <dd className="m-0 text-[#d6d6d6]">
+              <dd className="m-0 text-zinc-200">
                 {current.ai} <span className="text-muted-foreground">À confirmer par un modérateur.</span>
               </dd>
             </dl>
@@ -186,8 +186,8 @@ export function ModerationQueue() {
               </Button>
             </div>
 
-            <h3 className="mt-7 mb-1.5 text-sm font-medium text-[#b5b5b5]">Journal des décisions</h3>
-            <ol className="font-mono text-[13px] text-[#b5b5b5]">
+            <h3 className="mt-7 mb-1.5 text-sm font-medium text-muted-foreground">Journal des décisions</h3>
+            <ol className="font-mono text-[13px] text-muted-foreground">
               {current.log.map((l, n) => (
                 <li key={n} className="border-t border-border py-1.5">
                   {l}

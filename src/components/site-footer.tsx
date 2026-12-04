@@ -16,7 +16,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-[1120px] flex-col gap-2 px-4 pt-6 pb-8 text-sm text-muted-foreground sm:px-6">
         <nav aria-label="Pied de page" className="flex flex-wrap gap-x-5">
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center text-[#b5b5b5]">
+            <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center text-muted-foreground">
               {l.label}
             </Link>
           ))}

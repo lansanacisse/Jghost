@@ -11,7 +11,7 @@ function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxP
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        "peer mt-0.5 size-5 shrink-0 rounded-sm border border-[#666666] bg-card",
+        "peer mt-0.5 size-5 shrink-0 rounded-sm border border-zinc-600 bg-card",
         "data-[state=checked]:border-brand data-[state=checked]:bg-brand data-[state=checked]:text-primary-foreground",
         "aria-invalid:border-contested",
         className,

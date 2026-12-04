@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 const alertVariants = cva("rounded-md px-3.5 py-3 text-sm", {
   variants: {
     variant: {
-      default: "bg-card text-[#c8c8c8]",
+      default: "bg-card text-zinc-300",
       warning: "border border-contested/80 text-contested",
     },
   },

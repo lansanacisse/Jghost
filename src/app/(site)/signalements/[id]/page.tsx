@@ -51,13 +51,13 @@ export default async function ReportPage({ params }: Params) {
       </nav>
 
       <article>
-        <p className="mt-4 mb-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#b5b5b5]">
+        <p className="mt-4 mb-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
           <span>{catLabel(r.cat)}</span>
           {r.status === "PUBLISHED" ? <span className="text-published">Publié après modération</span> : <StatusText status={r.status} />}
           <span className="font-mono text-subtle">{r.id}</span>
         </p>
         <h1 className="mb-2 text-[clamp(32px,5vw,44px)] leading-tight">{r.title}</h1>
-        <p className="mb-10 text-[17px] text-[#b5b5b5]">
+        <p className="mb-10 text-[17px] text-muted-foreground">
           {[r.company, r.region, r.contract, `diffusée sur ${r.platforms}`].join(", ")}
         </p>
 
@@ -71,7 +71,7 @@ export default async function ReportPage({ params }: Params) {
                 {r.observations.map((o) => (
                   <div key={o.text} className="border-b border-border py-4">
                     <dt className={cn("text-[13px] font-semibold", toneText[OBS_KIND[o.kind].tone])}>{OBS_KIND[o.kind].label}</dt>
-                    <dd className="m-0 mt-1 text-[#d6d6d6]">{o.text}</dd>
+                    <dd className="m-0 mt-1 text-zinc-200">{o.text}</dd>
                   </div>
                 ))}
               </dl>
@@ -102,7 +102,7 @@ export default async function ReportPage({ params }: Params) {
                   <p className="mb-3 text-sm text-muted-foreground">
                     Publiée le {frDate(r.reply.date)} par un représentant dont l&apos;identité a été vérifiée.
                   </p>
-                  <blockquote className="m-0 rounded-lg bg-card px-5 py-4 text-[#d6d6d6]">{r.reply.text}</blockquote>
+                  <blockquote className="m-0 rounded-lg bg-card px-5 py-4 text-zinc-200">{r.reply.text}</blockquote>
                 </>
               ) : (
                 <p className="text-muted-foreground">

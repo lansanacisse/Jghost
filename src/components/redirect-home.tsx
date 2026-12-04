@@ -11,7 +11,7 @@ export function RedirectHome() {
     router.replace("/" + window.location.search);
   }, [router]);
   return (
-    <p className="text-[#b5b5b5]">
+    <p className="text-muted-foreground">
       Les signalements sont désormais sur la{" "}
       <Link href="/" className="text-brand underline-offset-4 hover:underline">
         page d&apos;accueil

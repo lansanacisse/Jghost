@@ -169,7 +169,7 @@ export function ReportPanel() {
         </form>
       )}
       {done && (
-        <p role="status" className="rounded-md bg-card px-3.5 py-3 text-sm text-[#c8c8c8]">
+        <p role="status" className="rounded-md bg-card px-3.5 py-3 text-sm text-zinc-300">
           Demande enregistrée. La modération vous répondra par e-mail ; le signalement reste visible pendant l&apos;examen.
         </p>
       )}

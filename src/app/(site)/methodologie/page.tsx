@@ -25,20 +25,20 @@ export default function MethodologiePage() {
   return (
     <main id="contenu" className="mx-auto max-w-[720px] px-4 pt-12 pb-20 sm:px-6">
       <h1 className="mb-4 text-[clamp(32px,5vw,42px)] leading-tight">Méthodologie</h1>
-      <p className="text-[#b5b5b5]">Un signalement passe par trois étapes avant et après sa publication.</p>
+      <p className="text-muted-foreground">Un signalement passe par trois étapes avant et après sa publication.</p>
       <ol className="mt-8 border-t border-border">
         {STEPS.map((s) => (
           <li key={s.title} className="border-b border-border py-4">
             <h2 className="font-sans text-[17px] font-semibold">{s.title}</h2>
-            <p className="mt-1 text-[#b5b5b5]">{s.text}</p>
+            <p className="mt-1 text-muted-foreground">{s.text}</p>
           </li>
         ))}
       </ol>
-      <p className="mt-8 text-[#b5b5b5]">
+      <p className="mt-8 text-muted-foreground">
         <strong className="font-semibold text-foreground">Un signalement n&apos;est pas une preuve d&apos;irrégularité.</strong>{" "}
         LensUp Work documente des observations, il ne se prononce pas sur les intentions des employeurs.
       </p>
-      <p className="mt-4 text-[#b5b5b5]">
+      <p className="mt-4 text-muted-foreground">
         Les motifs possibles sont décrits dans{" "}
         <Link href="/motifs/" className="text-brand underline-offset-4 hover:underline">
           ce que l&apos;on peut signaler

@@ -183,7 +183,7 @@ export function ReportForm() {
           </div>
 
           <fieldset className="min-w-0">
-            <legend className="mb-2 text-sm text-[#b5b5b5]">Motif du signalement</legend>
+            <legend className="mb-2 text-sm text-muted-foreground">Motif du signalement</legend>
             <RadioGroup
               value={d.motif}
               onValueChange={(v) => set("motif", v)}
@@ -253,7 +253,7 @@ export function ReportForm() {
             </p>
           </Field>
 
-          <div className="flex items-start gap-3 text-[#c8c8c8]">
+          <div className="flex items-start gap-3 text-zinc-300">
             <Checkbox id="accept" checked={d.accepted} aria-invalid={invalid("accepted")} onCheckedChange={(v) => set("accepted", v === true)} />
             <label htmlFor="accept" className="cursor-pointer">
               J&apos;atteste que ces informations sont exactes à ma connaissance et j&apos;accepte les conditions de signalement. Un
@@ -294,10 +294,10 @@ export function ReportForm() {
           <h2 ref={doneRef} id="done-title" tabIndex={-1} className="mb-3 text-[30px]">
             Signalement reçu
           </h2>
-          <p className="mb-2 text-[#b5b5b5]">
+          <p className="mb-2 text-muted-foreground">
             Référence <span className="font-mono text-foreground">GJ-01907</span>, statut : en attente de modération.
           </p>
-          <p className="mb-6 text-[#b5b5b5]">
+          <p className="mb-6 text-muted-foreground">
             {matched
               ? "Une annonce déjà signalée semble correspondre (GJ-01842). La modération vérifiera le rapprochement."
               : "Un modérateur peut vous demander des justificatifs par e-mail."}
