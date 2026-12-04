@@ -9,53 +9,39 @@ import { ReportCard } from "@/components/report-row";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { NativeSelect } from "@/components/ui/native-select";
-import { CATEGORIES, REPORTS, isCategoryCode, sizeLabel, type CompanySize, type ContractType } from "@/lib/data";
+import { CATEGORIES, REPORTS, isCategoryCode, type ContractType } from "@/lib/data";
 import {
   EMPTY_QUERY,
-  PERIOD_OPTIONS,
-  STATUS_OPTIONS,
   activeFilterCount,
   cityOptions,
   contractOptions,
   facetCount,
   sectorOptions,
   selectReports,
-  sizeOptions,
   type ExplorerQuery,
-  type Period,
   type SortKey,
-  type StatusFilter,
 } from "@/lib/reports";
 import { cn } from "@/lib/utils";
 
 // Options proposées : uniquement les valeurs présentes dans les signalements publiés.
 const CITIES = cityOptions(REPORTS);
 const SECTORS = sectorOptions(REPORTS);
-const SIZE_CODES = sizeOptions(REPORTS);
 const CONTRACTS = contractOptions(REPORTS);
-const STATUSES = STATUS_OPTIONS.map((o) => o.value);
 
-type ListKey = "cats" | "cities" | "sectors" | "sizes" | "contracts" | "statuses";
+type ListKey = "cats" | "cities" | "sectors" | "contracts";
 
 /** Valeurs répétées dans l'adresse (?lieu=Paris&lieu=Lyon) ; toute valeur inconnue est ignorée. */
 const allOf = <T extends string>(p: URLSearchParams, name: string, allowed: readonly T[]): T[] =>
   [...new Set(p.getAll(name))].filter((v): v is T => (allowed as readonly string[]).includes(v));
 
 function fromParams(p: URLSearchParams): ExplorerQuery {
-  const periode = p.get("periode");
   return {
     query: p.get("q") ?? "",
     where: p.get("ou") ?? "",
     cats: p.getAll("motif").filter(isCategoryCode),
     cities: allOf(p, "lieu", CITIES),
     sectors: allOf(p, "secteur", SECTORS),
-    sizes: allOf<CompanySize>(p, "taille", SIZE_CODES),
     contracts: allOf<ContractType>(p, "contrat", CONTRACTS),
-    statuses: allOf<StatusFilter>(p, "statut", STATUSES),
-    period: PERIOD_OPTIONS.some((o) => o.value === periode) ? (periode as Period) : null,
-    doc: p.get("justificatifs") === "1",
-    repub: p.get("republication") === "1",
-    multi: p.get("observations") === "5",
     sort: p.get("tri") === "obs" ? "obs" : "date",
   };
 }
@@ -68,15 +54,9 @@ function toParams(q: ExplorerQuery): string {
     ["motif", q.cats],
     ["lieu", q.cities],
     ["secteur", q.sectors],
-    ["taille", q.sizes],
     ["contrat", q.contracts],
-    ["statut", q.statuses],
   ];
   for (const [name, values] of lists) for (const v of values) p.append(name, v);
-  if (q.period) p.set("periode", q.period);
-  if (q.doc) p.set("justificatifs", "1");
-  if (q.repub) p.set("republication", "1");
-  if (q.multi) p.set("observations", "5");
   if (q.sort === "obs") p.set("tri", "obs");
   return p.toString();
 }
@@ -176,14 +156,14 @@ export function Explorer() {
       >
         <div className="relative border-b border-border sm:border-r sm:border-b-0">
           <label htmlFor="q" className="sr-only">
-            Poste, entreprise ou plateforme
+            Offre, entreprise ou plateforme
           </label>
           <SearchIcon className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           <input
             id="q"
             type="search"
             autoComplete="off"
-            placeholder="Poste, entreprise ou plateforme"
+            placeholder="Rechercher une offre, une entreprise ou une plateforme…"
             value={draft.query}
             onChange={(e) => setDraft((d) => ({ ...d, query: e.target.value }))}
             className="h-14 w-full bg-transparent pr-4 pl-12 text-base placeholder:text-subtle focus-visible:outline-offset-[-2px]"
@@ -246,31 +226,6 @@ export function Explorer() {
             </Section>
             <Section title="Secteur" selected={q.sectors.length}>
               {SECTORS.map((c) => option("sectors", c, c))}
-            </Section>
-            <Section title="Taille de l'entreprise" selected={q.sizes.length}>
-              {SIZE_CODES.map((c) => option("sizes", c, `${c}, ${sizeLabel(c).toLowerCase()}`))}
-            </Section>
-            <Section title="Statut" selected={q.statuses.length}>
-              {STATUS_OPTIONS.map((o) => option("statuses", o.value, o.label))}
-            </Section>
-            <Section title="Signalé depuis" selected={q.period ? 1 : 0}>
-              {[{ value: null, label: "Toute période" }, ...PERIOD_OPTIONS].map((o) => (
-                <label key={o.label} className="flex min-h-10 cursor-pointer items-center gap-3 text-[15px] text-[#c8c8c8]">
-                  <input
-                    type="radio"
-                    name="periode"
-                    checked={q.period === o.value}
-                    onChange={() => update({ period: o.value as Period | null })}
-                    className="size-4 accent-[#8fcfa3]"
-                  />
-                  {o.label}
-                </label>
-              ))}
-            </Section>
-            <Section title="Autres critères" selected={[q.doc, q.repub, q.multi].filter(Boolean).length}>
-              <Option label="Avec justificatifs publiés" count={facetCount(REPORTS, q, { doc: true })} checked={q.doc} onChange={(v) => update({ doc: v })} />
-              <Option label="Republication constatée" count={facetCount(REPORTS, q, { repub: true })} checked={q.repub} onChange={(v) => update({ repub: v })} />
-              <Option label="5 observations ou plus" count={facetCount(REPORTS, q, { multi: true })} checked={q.multi} onChange={(v) => update({ multi: v })} />
             </Section>
           </aside>
         </div>

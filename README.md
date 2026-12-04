@@ -1,6 +1,8 @@
-# GhostJob
+# LensUp Work
 
-Prototype de la plateforme communautaire de signalement des offres d'emploi suspectes (« jobs fantômes »), zone de lancement France. Les entreprises et signalements sont fictifs ; rien n'est enregistré.
+*See beyond the job.* Voyez au-delà des offres d'emploi.
+
+Prototype de LensUp Work, plateforme collaborative permettant de signaler, documenter et consulter les offres d'emploi suspectes (jobs fantômes, annonces régulièrement republiées, offres trompeuses ou frauduleuses), zone de lancement France. Les entreprises et signalements sont fictifs ; rien n'est enregistré.
 
 ## Pile technique
 

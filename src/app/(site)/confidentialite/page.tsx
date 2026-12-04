@@ -5,7 +5,7 @@ import { LEGAL } from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité",
-  description: "Données personnelles traitées par GhostJob, durées de conservation et droits des personnes (RGPD).",
+  description: "Données personnelles traitées par LensUp Work, durées de conservation et droits des personnes (RGPD).",
 };
 
 const PLANNED = [
@@ -57,7 +57,7 @@ export default function ConfidentialitePage() {
 
       <LegalSection id="aujourdhui" title="Ce que fait le site aujourd'hui">
         <p>
-          GhostJob est actuellement un <strong>prototype</strong>. Les formulaires vérifient les champs dans votre navigateur
+          LensUp Work est actuellement un <strong>prototype</strong>. Les formulaires vérifient les champs dans votre navigateur
           mais <strong>n&apos;envoient ni n&apos;enregistrent aucune donnée</strong>. Le site :
         </p>
         <ul>

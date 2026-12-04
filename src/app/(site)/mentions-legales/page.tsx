@@ -6,7 +6,7 @@ import { LEGAL } from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
-  description: "Éditeur, directeur de la publication et hébergeur du site GhostJob.",
+  description: "Éditeur, directeur de la publication et hébergeur du site LensUp Work.",
 };
 
 export default function MentionsLegalesPage() {
@@ -35,7 +35,7 @@ export default function MentionsLegalesPage() {
         </dl>
         <p className="text-sm text-muted-foreground">
           Une personne physique qui édite un site à titre non professionnel peut ne publier que les coordonnées de son
-          hébergeur, à condition de lui avoir communiqué ses informations d&apos;identification. GhostJob mettant en cause
+          hébergeur, à condition de lui avoir communiqué ses informations d&apos;identification. LensUp Work mettant en cause
           des entreprises nommément, l&apos;identification complète de l&apos;éditeur est recommandée.
         </p>
       </LegalSection>

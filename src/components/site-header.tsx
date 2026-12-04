@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 export function Brand({ tag, admin = false }: { tag?: string; admin?: boolean }) {
   return (
     <Link href="/" className="inline-flex min-h-11 items-baseline gap-2.5 pt-2 hover:text-foreground">
-      <span className="font-serif text-2xl font-semibold text-foreground">GhostJob</span>
+      <span className="font-serif text-2xl font-semibold text-foreground">LensUp Work</span>
       {tag && <span className={cn("hidden text-sm sm:inline", admin ? "text-contested" : "text-muted-foreground")}>{tag}</span>}
     </Link>
   );

@@ -12,7 +12,6 @@ import {
   normalize,
   sectorOptions,
   selectReports,
-  sizeOptions,
 } from "./reports";
 
 const base = EMPTY_QUERY;
@@ -37,29 +36,17 @@ describe("filtres", () => {
     expect(dates).toEqual([...dates].sort().reverse());
   });
 
-  it("filtre par motif et par statut", () => {
+  it("filtre par motif", () => {
     expect(selectReports(REPORTS, { ...base, cats: ["GHOST"] }).every((r) => r.cat === "GHOST")).toBe(true);
-    expect(ids({ statuses: ["CONTESTED"] })).toEqual(["GJ-01830"]);
   });
 
-  it("cumule les critères au lieu de les remplacer", () => {
-    expect(ids({ doc: true, multi: true })).toEqual(["GJ-01842", "GJ-01827", "GJ-01809"]);
-    expect(ids({ doc: true, repub: true })).toEqual(["GJ-01842"]);
-    expect(ids({ doc: true, repub: true, cats: ["FRAUD"] })).toEqual([]);
-  });
 
-  it("mesure la période à partir du signalement le plus récent", () => {
-    expect(ids({ period: "10" })).toContain("GJ-01815"); // 19/11, 5 jours avant le 24/11
-    expect(ids({ period: "10" })).not.toContain("GJ-01744"); // 02/11
-    expect(ids({ period: "30" })).toContain("GJ-01744");
-  });
 
-  it("filtre par lieu, secteur, taille et type de contrat", () => {
+  it("filtre par lieu, secteur et type de contrat", () => {
     expect(ids({ cities: ["Paris"] })).toEqual(["GJ-01815", "GJ-01790"]);
     expect(ids({ sectors: ["Transport et logistique"] })).toEqual(["GJ-01830", "GJ-01744"]);
-    expect(ids({ sizes: ["TPE"] })).toEqual(["GJ-01815", "GJ-01809"]);
     expect(ids({ contracts: ["CDD"] })).toEqual(["GJ-01744"]);
-    expect(ids({ cities: ["Paris"], sizes: ["PME"] })).toEqual(["GJ-01790"]);
+    expect(ids({ cities: ["Paris"], contracts: ["CDI"] })).toEqual(["GJ-01815", "GJ-01790"]);
   });
 
   it("additionne les valeurs cochées dans une même rubrique", () => {
@@ -75,21 +62,20 @@ describe("filtres", () => {
 
   it("compte les offres de chaque option à critères constants", () => {
     expect(facetCount(REPORTS, base, { cities: ["Paris"] })).toBe(2);
-    expect(facetCount(REPORTS, { ...base, sizes: ["PME"] }, { cities: ["Paris"] })).toBe(1);
+    expect(facetCount(REPORTS, { ...base, contracts: ["CDD"] }, { cities: ["Paris"] })).toBe(0);
   });
 
   it("ne propose que les options présentes dans les données", () => {
     expect(cityOptions(REPORTS)).toEqual(["À distance", "Lyon", "Nantes", "Orléans", "Paris", "Tours"]);
     expect(sectorOptions(REPORTS)).toContain("Numérique");
-    expect(sizeOptions(REPORTS)).toEqual(["TPE", "PME", "ETI"]);
     expect(contractOptions(REPORTS)).toEqual(["CDD", "CDI", "Non précisé"]);
   });
 
   it("compte les filtres actifs sans la recherche ni le tri", () => {
     expect(activeFilterCount(base)).toBe(0);
     expect(activeFilterCount({ ...base, query: "lyon", where: "paris", sort: "obs" })).toBe(0);
-    expect(activeFilterCount({ ...base, cats: ["GHOST"], doc: true, period: "10" })).toBe(3);
-    expect(activeFilterCount({ ...base, cities: ["Lyon", "Paris"], sectors: ["Numérique"], sizes: ["PME"], contracts: ["CDI"] })).toBe(5);
+    expect(activeFilterCount({ ...base, cats: ["GHOST"], contracts: ["CDI"] })).toBe(2);
+    expect(activeFilterCount({ ...base, cities: ["Lyon", "Paris"], sectors: ["Numérique"], contracts: ["CDI"] })).toBe(4);
   });
 
   it("trie par nombre d'observations", () => {
