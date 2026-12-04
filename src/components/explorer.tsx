@@ -10,18 +10,31 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
-import { CATEGORIES, REPORTS, isCategoryCode } from "@/lib/data";
+import { CATEGORIES, REPORTS, SIZES, isCategoryCode, sizeLabel, type CompanySize, type ContractType } from "@/lib/data";
 import {
   EMPTY_QUERY,
   PERIOD_OPTIONS,
   STATUS_OPTIONS,
   activeFilterCount,
+  cityOptions,
+  contractOptions,
+  sectorOptions,
   selectReports,
+  sizeOptions,
   type ExplorerQuery,
   type Period,
   type SortKey,
   type StatusFilter,
 } from "@/lib/reports";
+
+// Options proposées : uniquement les valeurs présentes dans les signalements publiés.
+const CITIES = cityOptions(REPORTS);
+const SECTORS = sectorOptions(REPORTS);
+const SIZE_CODES = sizeOptions(REPORTS);
+const CONTRACTS = contractOptions(REPORTS);
+
+const oneOf = <T extends string>(value: string | null, allowed: readonly T[]): T | null =>
+  value !== null && (allowed as readonly string[]).includes(value) ? (value as T) : null;
 
 /** Lit l'état des filtres depuis l'adresse ; toute valeur inconnue est ignorée. */
 function fromParams(p: URLSearchParams): ExplorerQuery {
@@ -31,6 +44,10 @@ function fromParams(p: URLSearchParams): ExplorerQuery {
   return {
     query: p.get("q") ?? "",
     cat: isCategoryCode(motif) ? motif : null,
+    city: oneOf(p.get("lieu"), CITIES),
+    sector: oneOf(p.get("secteur"), SECTORS),
+    size: oneOf<CompanySize>(p.get("taille"), SIZE_CODES),
+    contract: oneOf<ContractType>(p.get("contrat"), CONTRACTS),
     status: STATUS_OPTIONS.some((o) => o.value === statut) ? (statut as StatusFilter) : null,
     period: PERIOD_OPTIONS.some((o) => o.value === periode) ? (periode as Period) : null,
     doc: p.get("justificatifs") === "1",
@@ -44,6 +61,10 @@ function toParams(q: ExplorerQuery): string {
   const p = new URLSearchParams();
   if (q.query.trim()) p.set("q", q.query.trim());
   if (q.cat) p.set("motif", q.cat);
+  if (q.city) p.set("lieu", q.city);
+  if (q.sector) p.set("secteur", q.sector);
+  if (q.size) p.set("taille", q.size);
+  if (q.contract) p.set("contrat", q.contract);
   if (q.status) p.set("statut", q.status);
   if (q.period) p.set("periode", q.period);
   if (q.doc) p.set("justificatifs", "1");
@@ -51,6 +72,39 @@ function toParams(q: ExplorerQuery): string {
   if (q.multi) p.set("observations", "5");
   if (q.sort === "obs") p.set("tri", "obs");
   return p.toString();
+}
+
+/** Liste déroulante de filtre, avec libellé visible et option « tous ». */
+function FilterSelect({
+  id,
+  label,
+  allLabel,
+  value,
+  options,
+  onChange,
+  className,
+}: {
+  id: string;
+  label: string;
+  allLabel: string;
+  value: string | null;
+  options: { value: string; label: string }[];
+  onChange: (value: string | null) => void;
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      <Label htmlFor={id}>{label}</Label>
+      <NativeSelect id={id} value={value ?? ""} onChange={(e) => onChange(e.target.value || null)}>
+        <option value="">{allLabel}</option>
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </NativeSelect>
+    </div>
+  );
 }
 
 const CHECKS: { key: "doc" | "repub" | "multi"; label: string }[] = [
@@ -102,52 +156,64 @@ export function Explorer() {
 
       <fieldset className="mt-5 min-w-0">
         <legend className="sr-only">Filtres</legend>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <div className="col-span-2 sm:col-span-1">
-            <Label htmlFor="f-motif">Motif</Label>
-            <NativeSelect
-              id="f-motif"
-              value={q.cat ?? ""}
-              onChange={(e) => update({ cat: isCategoryCode(e.target.value) ? e.target.value : null })}
-            >
-              <option value="">Tous les motifs</option>
-              {CATEGORIES.map((c) => (
-                <option key={c.code} value={c.code}>
-                  {c.label}
-                </option>
-              ))}
-            </NativeSelect>
-          </div>
-          <div>
-            <Label htmlFor="f-statut">Statut</Label>
-            <NativeSelect
-              id="f-statut"
-              value={q.status ?? ""}
-              onChange={(e) => update({ status: (e.target.value || null) as StatusFilter | null })}
-            >
-              <option value="">Tous les statuts</option>
-              {STATUS_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>
-                  {o.label}
-                </option>
-              ))}
-            </NativeSelect>
-          </div>
-          <div>
-            <Label htmlFor="f-periode">Signalé depuis</Label>
-            <NativeSelect
-              id="f-periode"
-              value={q.period ?? ""}
-              onChange={(e) => update({ period: (e.target.value || null) as Period | null })}
-            >
-              <option value="">Toute période</option>
-              {PERIOD_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>
-                  {o.label}
-                </option>
-              ))}
-            </NativeSelect>
-          </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <FilterSelect
+            id="f-motif"
+            label="Motif"
+            allLabel="Tous les motifs"
+            className="col-span-2 sm:col-span-1"
+            value={q.cat}
+            options={CATEGORIES.map((c) => ({ value: c.code, label: c.label }))}
+            onChange={(v) => update({ cat: isCategoryCode(v) ? v : null })}
+          />
+          <FilterSelect
+            id="f-lieu"
+            label="Lieu"
+            allLabel="Tous les lieux"
+            value={q.city}
+            options={CITIES.map((c) => ({ value: c, label: c }))}
+            onChange={(v) => update({ city: v })}
+          />
+          <FilterSelect
+            id="f-secteur"
+            label="Secteur"
+            allLabel="Tous les secteurs"
+            value={q.sector}
+            options={SECTORS.map((c) => ({ value: c, label: c }))}
+            onChange={(v) => update({ sector: v })}
+          />
+          <FilterSelect
+            id="f-contrat"
+            label="Type de contrat"
+            allLabel="Tous les contrats"
+            value={q.contract}
+            options={CONTRACTS.map((c) => ({ value: c, label: c }))}
+            onChange={(v) => update({ contract: oneOf<ContractType>(v, CONTRACTS) })}
+          />
+          <FilterSelect
+            id="f-taille"
+            label="Taille de l'entreprise"
+            allLabel="Toutes les tailles"
+            value={q.size}
+            options={SIZES.filter((s) => SIZE_CODES.includes(s.code)).map((s) => ({ value: s.code, label: `${s.code} : ${sizeLabel(s.code).toLowerCase()}` }))}
+            onChange={(v) => update({ size: oneOf<CompanySize>(v, SIZE_CODES) })}
+          />
+          <FilterSelect
+            id="f-statut"
+            label="Statut"
+            allLabel="Tous les statuts"
+            value={q.status}
+            options={STATUS_OPTIONS}
+            onChange={(v) => update({ status: oneOf<StatusFilter>(v, STATUS_OPTIONS.map((o) => o.value)) })}
+          />
+          <FilterSelect
+            id="f-periode"
+            label="Signalé depuis"
+            allLabel="Toute période"
+            value={q.period}
+            options={PERIOD_OPTIONS}
+            onChange={(v) => update({ period: oneOf<Period>(v, PERIOD_OPTIONS.map((o) => o.value)) })}
+          />
         </div>
 
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">

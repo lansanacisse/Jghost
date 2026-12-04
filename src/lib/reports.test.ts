@@ -1,7 +1,19 @@
 import { describe, expect, it } from "vitest";
 
 import { REPORTS, findReport } from "./data";
-import { EMPTY_QUERY, activeFilterCount, frDate, matches, normalize, selectReports, summarize } from "./reports";
+import {
+  EMPTY_QUERY,
+  activeFilterCount,
+  cityOptions,
+  contractOptions,
+  frDate,
+  matches,
+  normalize,
+  sectorOptions,
+  selectReports,
+  sizeOptions,
+  summarize,
+} from "./reports";
 
 const base = EMPTY_QUERY;
 const ids = (q: Partial<typeof base>) => selectReports(REPORTS, { ...base, ...q }).map((r) => r.id);
@@ -42,10 +54,26 @@ describe("filtres", () => {
     expect(ids({ period: "30" })).toContain("GJ-01744");
   });
 
+  it("filtre par lieu, secteur, taille et type de contrat", () => {
+    expect(ids({ city: "Paris" })).toEqual(["GJ-01815", "GJ-01790"]);
+    expect(ids({ sector: "Transport et logistique" })).toEqual(["GJ-01830", "GJ-01744"]);
+    expect(ids({ size: "TPE" })).toEqual(["GJ-01815", "GJ-01809"]);
+    expect(ids({ contract: "CDD" })).toEqual(["GJ-01744"]);
+    expect(ids({ city: "Paris", size: "PME" })).toEqual(["GJ-01790"]);
+  });
+
+  it("ne propose que les options présentes dans les données", () => {
+    expect(cityOptions(REPORTS)).toEqual(["À distance", "Lyon", "Nantes", "Orléans", "Paris", "Tours"]);
+    expect(sectorOptions(REPORTS)).toContain("Numérique");
+    expect(sizeOptions(REPORTS)).toEqual(["TPE", "PME", "ETI"]);
+    expect(contractOptions(REPORTS)).toEqual(["CDD", "CDI", "Non précisé"]);
+  });
+
   it("compte les filtres actifs sans la recherche ni le tri", () => {
     expect(activeFilterCount(base)).toBe(0);
     expect(activeFilterCount({ ...base, query: "lyon", sort: "obs" })).toBe(0);
     expect(activeFilterCount({ ...base, cat: "GHOST", doc: true, period: "10" })).toBe(3);
+    expect(activeFilterCount({ ...base, city: "Lyon", sector: "Numérique", size: "PME", contract: "CDI" })).toBe(4);
   });
 
   it("trie par nombre d'observations", () => {

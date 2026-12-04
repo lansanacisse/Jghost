@@ -1,4 +1,4 @@
-import type { CategoryCode, Report } from "./data";
+import { SIZES, type CategoryCode, type CompanySize, type ContractType, type Report } from "./data";
 
 /** Minuscules sans accents, pour une recherche tolérante. */
 export const normalize = (s: string): string =>
@@ -28,9 +28,22 @@ export const PERIOD_OPTIONS: { value: Period; label: string }[] = [
   { value: "30", label: "30 derniers jours" },
 ];
 
+/** Valeurs distinctes présentes dans les données, triées : seules les options qui donnent des résultats sont proposées. */
+const distinct = <T extends string>(values: T[]): T[] => [...new Set(values)].sort((a, b) => a.localeCompare(b, "fr"));
+
+export const cityOptions = (reports: Report[]): string[] => distinct(reports.map((r) => r.city));
+export const sectorOptions = (reports: Report[]): string[] => distinct(reports.map((r) => r.sector));
+export const contractOptions = (reports: Report[]): ContractType[] => distinct(reports.map((r) => r.contractType));
+export const sizeOptions = (reports: Report[]): CompanySize[] =>
+  SIZES.map((s) => s.code).filter((code) => reports.some((r) => r.size === code));
+
 export interface ExplorerQuery {
   query: string;
   cat: CategoryCode | null;
+  city: string | null;
+  sector: string | null;
+  size: CompanySize | null;
+  contract: ContractType | null;
   status: StatusFilter | null;
   period: Period | null;
   /** Justificatifs publiés. */
@@ -45,6 +58,10 @@ export interface ExplorerQuery {
 export const EMPTY_QUERY: ExplorerQuery = {
   query: "",
   cat: null,
+  city: null,
+  sector: null,
+  size: null,
+  contract: null,
   status: null,
   period: null,
   doc: false,
@@ -55,7 +72,8 @@ export const EMPTY_QUERY: ExplorerQuery = {
 
 /** Nombre de filtres actifs (hors recherche texte et tri). */
 export const activeFilterCount = (q: ExplorerQuery): number =>
-  [q.cat, q.status, q.period, q.doc || null, q.repub || null, q.multi || null].filter(Boolean).length;
+  [q.cat, q.city, q.sector, q.size, q.contract, q.status, q.period, q.doc || null, q.repub || null, q.multi || null].filter(Boolean)
+    .length;
 
 export function selectReports(reports: Report[], q: ExplorerQuery): Report[] {
   // Les données de démonstration datent de fin novembre 2026 : la période se mesure
@@ -67,6 +85,10 @@ export function selectReports(reports: Report[], q: ExplorerQuery): Report[] {
     .filter(
       (r) =>
         (!q.cat || r.cat === q.cat) &&
+        (!q.city || r.city === q.city) &&
+        (!q.sector || r.sector === q.sector) &&
+        (!q.size || r.size === q.size) &&
+        (!q.contract || r.contractType === q.contract) &&
         (!q.status || r.status === q.status) &&
         withinPeriod(r) &&
         (!q.doc || r.doc) &&

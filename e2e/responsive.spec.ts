@@ -33,7 +33,7 @@ for (const width of WIDTHS) {
 
     test("explorateur : contrôles de filtre utilisables au doigt", async ({ page }) => {
       await page.goto("explorer/");
-      for (const label of ["Motif", "Statut", "Signalé depuis", "Trier par"]) {
+      for (const label of ["Motif", "Lieu", "Secteur", "Type de contrat", "Taille de l'entreprise", "Statut", "Signalé depuis", "Trier par"]) {
         const box = await page.getByLabel(label).boundingBox();
         expect(box?.height ?? 0, label).toBeGreaterThanOrEqual(40);
         expect((box?.x ?? 0) + (box?.width ?? 0), `${label} dans l'écran`).toBeLessThanOrEqual(width);

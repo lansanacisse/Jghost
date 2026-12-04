@@ -9,7 +9,7 @@ test.describe("Explorateur : filtres", () => {
     await expect(page.getByLabel("Statut")).toBeVisible();
     await expect(page.getByLabel("Signalé depuis")).toBeVisible();
     await expect(page.getByLabel("Trier par")).toBeVisible();
-    await expect(page.locator("button[aria-pressed]")).toHaveCount(0);
+    await expect(page.locator("main button[aria-pressed]")).toHaveCount(0);
     await expect(count(page)).toContainText("7 signalements");
   });
 
@@ -42,10 +42,33 @@ test.describe("Explorateur : filtres", () => {
     await expect(page.getByRole("link", { name: /Comptable fournisseurs/ })).toHaveCount(1);
   });
 
+  test("filtre par lieu, secteur, type de contrat et taille d'entreprise", async ({ page }) => {
+    await page.goto("explorer/");
+    await page.getByLabel("Lieu").selectOption("Paris");
+    await expect(count(page)).toContainText("2 signalements");
+    await page.getByLabel("Taille de l'entreprise").selectOption("PME");
+    await expect(count(page)).toContainText("1 signalement");
+    await expect(page.locator("ol li")).toContainText("Ingénieur·e IA");
+    await expect(page).toHaveURL(/lieu=Paris/);
+    await expect(page).toHaveURL(/taille=PME/);
+    await page.getByRole("button", { name: "Effacer les filtres (2)" }).click();
+
+    await page.getByLabel("Secteur").selectOption("Transport et logistique");
+    await page.getByLabel("Type de contrat").selectOption("CDD");
+    await expect(count(page)).toContainText("1 signalement");
+    await expect(page.locator("ol li")).toContainText("Comptable fournisseurs");
+
+    await page.reload();
+    await expect(page.getByLabel("Secteur")).toHaveValue("Transport et logistique");
+    await expect(page.getByLabel("Type de contrat")).toHaveValue("CDD");
+  });
+
   test("lit les filtres depuis l'adresse et ignore les valeurs inconnues", async ({ page }) => {
-    await page.goto("explorer/?motif=GHOST&statut=INCONNU");
+    await page.goto("explorer/?motif=GHOST&statut=INCONNU&lieu=Marseille&taille=XXL");
     await expect(page.getByLabel("Motif")).toHaveValue("GHOST");
     await expect(page.getByLabel("Statut")).toHaveValue("");
+    await expect(page.getByLabel("Lieu")).toHaveValue("");
+    await expect(page.getByLabel("Taille de l'entreprise")).toHaveValue("");
     await expect(count(page)).toContainText("2 signalements");
   });
 
@@ -67,7 +90,7 @@ test.describe("Explorateur : filtres", () => {
 test.describe("Accueil : filtres", () => {
   test("filtre les 5 derniers par motif et transmet la recherche", async ({ page }) => {
     await page.goto("./");
-    await expect(page.locator("button[aria-pressed]")).toHaveCount(0);
+    await expect(page.locator("main button[aria-pressed]")).toHaveCount(0);
     await page.getByLabel("Motif").selectOption("FRAUD");
     await expect(page.getByText(/Parmi les 5 derniers : 1 signalement/)).toBeVisible();
     await expect(page.getByRole("link", { name: "Tous les signalements" })).toHaveAttribute("href", /motif=FRAUD/);

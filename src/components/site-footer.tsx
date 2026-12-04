@@ -27,7 +27,6 @@ export function SiteFooter() {
             </Link>
           ))}
         </nav>
-        <p>GhostJob, prototype 2026. Les entreprises et signalements présentés sont fictifs.</p>
       </div>
     </footer>
   );
