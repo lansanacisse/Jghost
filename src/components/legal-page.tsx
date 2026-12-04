@@ -52,10 +52,6 @@ export function LegalPage({
           <h1 className="mb-3 text-[clamp(32px,5vw,42px)] leading-tight">{title}</h1>
           <p className="mb-2 text-sm text-muted-foreground">Dernière mise à jour : {frDate(LEGAL.updatedAt)}</p>
           <p className="mb-6 text-[17px] text-muted-foreground">{intro}</p>
-          <p role="note" className="mb-2 rounded-md border border-contested/60 px-4 py-3 text-sm text-contested">
-            Document provisoire, rédigé pour le prototype. Il doit être complété et validé par un juriste (droit de la
-            presse, du numérique et des données personnelles) avant l&apos;ouverture publique du service.
-          </p>
           {children}
         </div>
 

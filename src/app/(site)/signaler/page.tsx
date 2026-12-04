@@ -16,7 +16,6 @@ export default function ReportPage() {
         jamais publiées.
       </p>
       <ReportForm />
-      <p className="mt-8 text-[13px] text-subtle">Prototype : aucune donnée n&apos;est envoyée ni enregistrée.</p>
     </main>
   );
 }

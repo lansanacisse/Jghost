@@ -19,10 +19,10 @@ test("le pied de page mène à chaque document légal", async ({ page }) => {
 });
 
 for (const p of PAGES) {
-  test(`${p.path} : titre, avertissement provisoire et liens internes valides`, async ({ page, request }) => {
+  test(`${p.path} : titre et liens internes valides`, async ({ page, request }) => {
     await page.goto(p.path);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(p.h1);
-    await expect(page.getByRole("note")).toContainText("Document provisoire");
+    await expect(page.getByRole("note")).toHaveCount(0);
     await expect(page.getByRole("navigation", { name: "Documents légaux" }).locator("[aria-current=page]")).toHaveCount(1);
 
     // Aucun lien interne cassé, ancres comprises.

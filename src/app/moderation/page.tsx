@@ -23,7 +23,6 @@ export default function ModerationPage() {
       <main id="contenu" className="mx-auto max-w-[1240px] px-4 pt-12 pb-20 sm:px-6">
         <h1 className="mb-2 text-[clamp(32px,5vw,42px)] leading-tight">File de modération</h1>
         <ModerationQueue />
-        <p className="mt-8 text-[13px] text-subtle">Prototype : dossiers fictifs. Les décisions ne sont pas enregistrées.</p>
       </main>
     </>
   );

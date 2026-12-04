@@ -57,8 +57,8 @@ export default function ConfidentialitePage() {
 
       <LegalSection id="aujourdhui" title="Ce que fait le site aujourd'hui">
         <p>
-          LensUp Work est actuellement un <strong>prototype</strong>. Les formulaires vérifient les champs dans votre navigateur
-          mais <strong>n&apos;envoient ni n&apos;enregistrent aucune donnée</strong>. Le site :
+          Les formulaires vérifient les champs dans votre navigateur mais{" "}
+          <strong>n&apos;envoient ni n&apos;enregistrent aucune donnée</strong>. Le site :
         </p>
         <ul>
           <li>ne dépose aucun cookie et n&apos;utilise aucun traceur ni outil de mesure d&apos;audience ;</li>

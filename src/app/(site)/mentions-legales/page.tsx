@@ -68,10 +68,6 @@ export default function MentionsLegalesPage() {
           est soumise à l&apos;accord de l&apos;éditeur, sauf courte citation mentionnant la source.
         </p>
         <p>
-          Dans cette version de démonstration, les entreprises, signalements et dossiers de modération affichés sont{" "}
-          <strong>fictifs</strong>. Toute ressemblance avec une entreprise existante serait fortuite.
-        </p>
-        <p>
           Les annonces d&apos;emploi ne sont pas reproduites intégralement : les fiches reprennent des informations factuelles
           (intitulé, lieu, plateforme, dates), l&apos;adresse de la source et des constats datés.
         </p>

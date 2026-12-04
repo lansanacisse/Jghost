@@ -44,10 +44,10 @@ export const EMPTY_QUERY: ExplorerQuery = {
   sort: "date",
 };
 
-/** La ville ou la région contient le lieu saisi. */
+/** La ville contient le lieu saisi. */
 export function matchesWhere(report: Report, where: string): boolean {
   if (!where.trim()) return true;
-  return normalize(`${report.city} ${report.region}`).includes(normalize(where));
+  return normalize(report.city).includes(normalize(where));
 }
 
 /** Nombre de critères cochés dans le panneau « Affiner » (hors barre de recherche et tri). */

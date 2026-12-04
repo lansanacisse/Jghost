@@ -276,7 +276,7 @@ export function Explorer() {
             </div>
           )}
           <p className="mt-6 text-[13px] text-subtle">
-            Seuls les signalements relus par la modération apparaissent ici. Prototype : entreprises et signalements fictifs.
+            Seuls les signalements relus par la modération apparaissent ici.
           </p>
         </section>
       </div>
