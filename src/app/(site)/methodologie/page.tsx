@@ -36,7 +36,7 @@ export default function MethodologiePage() {
       </ol>
       <p className="mt-8 text-[#b5b5b5]">
         <strong className="font-semibold text-foreground">Un signalement n&apos;est pas une preuve d&apos;irrégularité.</strong>{" "}
-        GhostJob documente des observations, il ne se prononce pas sur les intentions des employeurs.
+        LensUp Work documente des observations, il ne se prononce pas sur les intentions des employeurs.
       </p>
       <p className="mt-4 text-[#b5b5b5]">
         Les motifs possibles sont décrits dans{" "}

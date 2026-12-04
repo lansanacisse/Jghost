@@ -8,9 +8,14 @@ test.describe("Accueil : recherche", () => {
   test("présente l'introduction, la barre de recherche et tous les signalements", async ({ page }) => {
     await page.goto("./");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Signalez les offres d'emploi suspectes. Consultez ce que d'autres candidats ont observé.",
+      "See beyond the job.",
     );
-    await expect(page.getByLabel("Poste, entreprise ou plateforme")).toBeVisible();
+    await expect(page.getByLabel("Offre, entreprise ou plateforme")).toHaveAttribute(
+      "placeholder",
+      "Rechercher une offre, une entreprise ou une plateforme…",
+    );
+    await expect(page.locator("main")).toContainText("Toutes les offres ne disent pas tout.");
+    await expect(page).toHaveTitle("LensUp Work : voyez au-delà des offres d'emploi");
     await expect(page.getByLabel("Ville ou région")).toBeVisible();
     await expect(page.getByRole("button", { name: "Rechercher" })).toBeVisible();
     await expect(count(page)).toContainText("7 offres signalées au total");
@@ -20,7 +25,7 @@ test.describe("Accueil : recherche", () => {
 
   test("applique la recherche à l'envoi, par poste et par lieu", async ({ page }) => {
     await page.goto("./");
-    await page.getByLabel("Poste, entreprise ou plateforme").fill("altamira");
+    await page.getByLabel("Offre, entreprise ou plateforme").fill("altamira");
     await expect(count(page)).toContainText("7 offres");
     await page.getByLabel("Ville ou région").fill("paris");
     await page.getByRole("button", { name: "Rechercher" }).click();

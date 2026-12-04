@@ -34,7 +34,7 @@ for (const width of WIDTHS) {
 
     test("accueil : champs de recherche utilisables au doigt", async ({ page }) => {
       await page.goto("./");
-      for (const label of ["Poste, entreprise ou plateforme", "Ville ou région", "Trier par"]) {
+      for (const label of ["Offre, entreprise ou plateforme", "Ville ou région", "Trier par"]) {
         const box = await page.getByLabel(label).boundingBox();
         expect(box?.height ?? 0, label).toBeGreaterThanOrEqual(40);
         expect((box?.x ?? 0) + (box?.width ?? 0), `${label} dans l'écran`).toBeLessThanOrEqual(width);

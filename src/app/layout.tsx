@@ -10,9 +10,9 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const sourceSerif = Source_Serif_4({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-source-serif", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "GhostJob : signaler et consulter les offres d'emploi suspectes", template: "%s | GhostJob" },
+  title: { default: "LensUp Work : voyez au-delà des offres d'emploi", template: "%s | LensUp Work" },
   description:
-    "Observatoire communautaire des offres d'emploi suspectes : signalements modérés, historique des annonces et droit de réponse des entreprises.",
+    "Plateforme collaborative pour signaler, documenter et consulter les offres d'emploi suspectes : jobs fantômes, annonces republiées, offres trompeuses ou frauduleuses.",
 };
 
 export const viewport: Viewport = { themeColor: "#0a0a0a" };

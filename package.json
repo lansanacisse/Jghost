@@ -2,7 +2,7 @@
   "name": "ghostjob",
   "version": "0.1.0",
   "private": true,
-  "description": "GhostJob — plateforme communautaire de signalement des offres d'emploi suspectes (prototype).",
+  "description": "LensUp Work, plateforme collaborative de signalement des offres d'emploi suspectes (prototype).",
   "engines": {
     "node": ">=20.9"
   },

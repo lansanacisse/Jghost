@@ -156,14 +156,14 @@ export function Explorer() {
       >
         <div className="relative border-b border-border sm:border-r sm:border-b-0">
           <label htmlFor="q" className="sr-only">
-            Poste, entreprise ou plateforme
+            Offre, entreprise ou plateforme
           </label>
           <SearchIcon className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           <input
             id="q"
             type="search"
             autoComplete="off"
-            placeholder="Poste, entreprise ou plateforme"
+            placeholder="Rechercher une offre, une entreprise ou une plateforme…"
             value={draft.query}
             onChange={(e) => setDraft((d) => ({ ...d, query: e.target.value }))}
             className="h-14 w-full bg-transparent pr-4 pl-12 text-base placeholder:text-subtle focus-visible:outline-offset-[-2px]"
