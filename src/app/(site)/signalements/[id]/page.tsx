@@ -44,7 +44,7 @@ export default async function ReportPage({ params }: Params) {
   return (
     <main id="contenu" className="mx-auto max-w-[1120px] px-4 pb-20 sm:px-6">
       <nav aria-label="Fil d'Ariane" className="pt-6 text-sm text-muted-foreground">
-        <Link href="/explorer/" className="inline-flex min-h-11 items-center underline underline-offset-4">
+        <Link href="/" className="inline-flex min-h-11 items-center underline underline-offset-4">
           Signalements
         </Link>{" "}
         / {r.company}
