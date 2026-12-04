@@ -67,6 +67,7 @@ test.describe("Accueil : recherche avancée", () => {
     await expect(box(page, /^PME/)).toHaveAccessibleName(/\(2\)/);
     await box(page, /^PME/).click();
     await expect(count(page)).toContainText("2 offres sur 7");
+    await expect(page).toHaveURL(/taille=PME/);
 
     await page.reload();
     await expect(box(page, /^Paris/)).toHaveAttribute("data-state", "checked");

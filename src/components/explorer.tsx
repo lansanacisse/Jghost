@@ -90,7 +90,7 @@ function Section({ title, selected = 0, defaultOpen = false, children }: { title
       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-medium [&::-webkit-details-marker]:hidden">
         <span>
           {title}
-          {selected > 0 && <span className="ml-1.5 font-normal text-brand">({selected})</span>}
+          {selected > 0 && <span className="font-normal text-brand"> ({selected})</span>}
         </span>
         <ChevronDownIcon className="size-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
       </summary>
@@ -111,7 +111,7 @@ function Option({ label, count, checked, onChange }: { label: string; count?: nu
       <Checkbox id={id} checked={checked} onCheckedChange={(v) => onChange(v === true)} className="mt-0" />
       <label htmlFor={id} className="flex-1 cursor-pointer text-[15px] text-[#c8c8c8]">
         {label}
-        {count !== undefined && <span className="ml-1 text-subtle">({count})</span>}
+        {count !== undefined && <span className="text-subtle"> ({count})</span>}
       </label>
     </div>
   );
