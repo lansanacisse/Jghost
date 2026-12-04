@@ -1,7 +1,17 @@
 import { expect, test } from "@playwright/test";
 
 const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
-const PAGES = ["./", "explorer/", "signalements/GJ-01842/", "signaler/", "moderation/"];
+const PAGES = [
+  "./",
+  "explorer/",
+  "signalements/GJ-01842/",
+  "signaler/",
+  "moderation/",
+  "mentions-legales/",
+  "cgu/",
+  "confidentialite/",
+  "politique-de-moderation/",
+];
 
 for (const width of WIDTHS) {
   test.describe(`largeur ${width} px`, () => {
