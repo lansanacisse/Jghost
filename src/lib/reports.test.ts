@@ -54,9 +54,8 @@ describe("filtres", () => {
     expect(ids({ contracts: ["CDD", "Non précisé"] })).toEqual(["GJ-01809", "GJ-01744"]);
   });
 
-  it("cherche un lieu dans la ville ou la région", () => {
+  it("cherche un lieu dans la ville", () => {
     expect(ids({ where: "orleans" })).toEqual(["GJ-01830"]);
-    expect(ids({ where: "69" })).toEqual(["GJ-01842"]);
     expect(ids({ query: "data", where: "paris" })).toEqual([]);
   });
 

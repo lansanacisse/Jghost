@@ -26,9 +26,6 @@ export default function CguPage() {
           juger les intentions des entreprises. Un signalement documente une observation ; il ne constitue pas une preuve
           d&apos;irrégularité.
         </p>
-        <p className="text-sm text-muted-foreground">
-          Prototype : aucun compte n&apos;est créé et aucun signalement n&apos;est réellement transmis ni enregistré.
-        </p>
       </LegalSection>
 
       <LegalSection id="acces" title="2. Accès">

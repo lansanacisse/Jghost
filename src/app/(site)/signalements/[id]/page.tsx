@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!r) return { title: "Signalement introuvable" };
   return {
     title: `${r.title}, ${r.company}`,
-    description: `Signalement modéré (${catLabel(r.cat).toLowerCase()}) : ${r.title} chez ${r.company}, ${r.region}. Observations, historique et réponse de l'entreprise.`,
+    description: `Signalement modéré (${catLabel(r.cat).toLowerCase()}) : ${r.title} chez ${r.company}, ${r.city}. Observations, historique et réponse de l'entreprise.`,
   };
 }
 
@@ -58,7 +58,7 @@ export default async function ReportPage({ params }: Params) {
         </p>
         <h1 className="mb-2 text-[clamp(32px,5vw,44px)] leading-tight">{r.title}</h1>
         <p className="mb-10 text-[17px] text-muted-foreground">
-          {[r.company, r.region, r.contract, `diffusée sur ${r.platforms}`].join(", ")}
+          {[r.company, r.city, r.contract, `diffusée sur ${r.platforms}`].join(", ")}
         </p>
 
         <div className="flex flex-wrap gap-x-14 gap-y-10">
@@ -134,7 +134,7 @@ export default async function ReportPage({ params }: Params) {
           </aside>
         </div>
         <p className="mt-14 text-[13px] text-subtle">
-          Un signalement n&apos;est pas une preuve d&apos;irrégularité. Prototype : entreprise fictive.
+          Un signalement n&apos;est pas une preuve d&apos;irrégularité.
         </p>
       </article>
     </main>

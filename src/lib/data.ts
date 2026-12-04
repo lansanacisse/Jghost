@@ -19,7 +19,6 @@ export interface Report {
   title: string;
   company: string;
   city: string;
-  region: string;
   /** Contrat tel qu'il est annoncé (ex. « CDI annoncé »). */
   contract: string;
   /** Type de contrat normalisé, utilisé par les filtres. */
@@ -98,7 +97,7 @@ export const OBS_KIND: Record<ObservationKind, { label: string; tone: Tone }> = 
 
 const RAW_REPORTS: Omit<Report, "sector" | "size">[] = [
   {
-    id: "GJ-01842", title: "Data Analyst confirmé (H/F)", company: "Altamira Conseil", city: "Lyon", region: "Lyon (69)", contract: "CDI", contractType: "CDI",
+    id: "GJ-01842", title: "Data Analyst confirmé (H/F)", company: "Altamira Conseil", city: "Lyon", contract: "CDI", contractType: "CDI",
     platform: "LinkedIn", platforms: "LinkedIn et Indeed", cat: "REPOST", status: "PUBLISHED", date: "2026-11-24",
     obs: 14, reports: 3, evidence: "4 captures, dont 2 publiées", source: "linkedin.com/jobs/view/…", doc: true, repub: true,
     observations: [
@@ -116,7 +115,7 @@ const RAW_REPORTS: Omit<Report, "sector" | "size">[] = [
     reply: { date: "2026-11-26", text: "« Ce poste correspond à un besoin récurrent : nous recrutons plusieurs analystes par an et republions l’offre à chaque ouverture. »" },
   },
   {
-    id: "GJ-01830", title: "Chargé·e de recrutement", company: "Brivane Logistique", city: "Orléans", region: "Orléans (45)", contract: "CDI", contractType: "CDI",
+    id: "GJ-01830", title: "Chargé·e de recrutement", company: "Brivane Logistique", city: "Orléans", contract: "CDI", contractType: "CDI",
     platform: "Indeed", platforms: "Indeed", cat: "GHOST", status: "CONTESTED", date: "2026-11-22",
     obs: 9, reports: 2, evidence: "Aucun justificatif publié", source: "fr.indeed.com/viewjob?…", doc: false, repub: false,
     observations: [
@@ -131,7 +130,7 @@ const RAW_REPORTS: Omit<Report, "sector" | "size">[] = [
     reply: { date: "2026-11-25", text: "« Le poste est toujours ouvert ; plusieurs candidats ont été reçus en entretien en octobre. »" },
   },
   {
-    id: "GJ-01827", title: "Développeur Full-Stack", company: "Kerlis Digital", city: "Nantes", region: "Nantes (44)", contract: "CDI", contractType: "CDI",
+    id: "GJ-01827", title: "Développeur Full-Stack", company: "Kerlis Digital", city: "Nantes", contract: "CDI", contractType: "CDI",
     platform: "Welcome to the Jungle", platforms: "Welcome to the Jungle", cat: "GHOST", status: "PUBLISHED", date: "2026-11-21",
     obs: 6, reports: 1, evidence: "2 captures publiées", source: "welcometothejungle.com/…", doc: true, repub: false,
     observations: [
@@ -144,7 +143,7 @@ const RAW_REPORTS: Omit<Report, "sector" | "size">[] = [
     reply: null,
   },
   {
-    id: "GJ-01815", title: "Assistant·e commercial·e", company: "Maison Ondine", city: "Paris", region: "Paris (75)", contract: "CDI annoncé", contractType: "CDI",
+    id: "GJ-01815", title: "Assistant·e commercial·e", company: "Maison Ondine", city: "Paris", contract: "CDI annoncé", contractType: "CDI",
     platform: "HelloWork", platforms: "HelloWork", cat: "BAIT", status: "PUBLISHED", date: "2026-11-19",
     obs: 2, reports: 1, evidence: "Aucun justificatif publié", source: "hellowork.com/…", doc: false, repub: false,
     observations: [{ kind: "user", text: "« L'annonce parle d'un CDI ; en entretien, on m'a proposé un statut d'auto-entrepreneur. »" }],
@@ -152,7 +151,7 @@ const RAW_REPORTS: Omit<Report, "sector" | "size">[] = [
     reply: null,
   },
   {
-    id: "GJ-01809", title: "Télétravail – saisie de données", company: "Solvane Services", city: "À distance", region: "À distance", contract: "Non précisé", contractType: "Non précisé",
+    id: "GJ-01809", title: "Télétravail – saisie de données", company: "Solvane Services", city: "À distance", contract: "Non précisé", contractType: "Non précisé",
     platform: "Leboncoin", platforms: "Leboncoin", cat: "FRAUD", status: "PUBLISHED", date: "2026-11-18",
     obs: 11, reports: 4, evidence: "3 captures et 1 échange d’e-mails, dont 2 publiés", source: "leboncoin.fr/…", doc: true, repub: false,
     observations: [
@@ -165,7 +164,7 @@ const RAW_REPORTS: Omit<Report, "sector" | "size">[] = [
     reply: null,
   },
   {
-    id: "GJ-01790", title: "Ingénieur·e IA – NLP", company: "Altamira Conseil", city: "Paris", region: "Paris (75)", contract: "CDI", contractType: "CDI",
+    id: "GJ-01790", title: "Ingénieur·e IA – NLP", company: "Altamira Conseil", city: "Paris", contract: "CDI", contractType: "CDI",
     platform: "LinkedIn", platforms: "LinkedIn", cat: "REPOST", status: "PUBLISHED", date: "2026-11-15",
     obs: 7, reports: 2, evidence: "Aucun justificatif publié", source: "linkedin.com/jobs/view/…", doc: false, repub: true,
     observations: [{ kind: "user", text: "« Même intitulé et même descriptif republiés trois fois depuis juillet. »" }],
@@ -177,7 +176,7 @@ const RAW_REPORTS: Omit<Report, "sector" | "size">[] = [
     reply: null,
   },
   {
-    id: "GJ-01744", title: "Comptable fournisseurs", company: "Brivane Logistique", city: "Tours", region: "Tours (37)", contract: "CDD", contractType: "CDD",
+    id: "GJ-01744", title: "Comptable fournisseurs", company: "Brivane Logistique", city: "Tours", contract: "CDD", contractType: "CDD",
     platform: "APEC", platforms: "APEC", cat: "GHOST", status: "PUBLISHED", date: "2026-11-02",
     obs: 3, reports: 1, evidence: "Aucun justificatif publié", source: "apec.fr/…", doc: false, repub: true,
     observations: [{ kind: "user", text: "« Offre republiée chaque mois depuis mai, sans changement de contenu. »" }],

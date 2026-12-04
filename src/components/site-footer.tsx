@@ -7,7 +7,7 @@ const LINKS = [
   { href: "/motifs/", label: "Ce que l'on peut signaler" },
   { href: "/", label: "Signalements" },
   { href: "/signaler/", label: "Signaler une offre" },
-  { href: "/moderation/", label: "Espace modération (démo)" },
+  { href: "/moderation/", label: "Espace modération" },
 ];
 
 export function SiteFooter() {

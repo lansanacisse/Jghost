@@ -17,7 +17,7 @@ export interface LegalInfo {
 
 export const LEGAL: LegalInfo = {
   editorName: null,
-  editorStatus: "Personne physique, à titre non professionnel (projet en phase de prototype)",
+  editorStatus: "Personne physique, à titre non professionnel",
   editorAddress: null,
   contactEmail: null,
   publicationDirector: null,
