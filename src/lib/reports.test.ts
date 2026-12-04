@@ -54,7 +54,9 @@ describe("filtres", () => {
   });
 
   it("résume la sélection", () => {
-    expect(summarize(REPORTS.slice(0, 2))).toBe("2 signalement(s) · 23 observations · 1 contesté(s)");
+    expect(summarize(REPORTS.slice(0, 2))).toBe("2 signalements, 23 observations, dont 1 contesté");
+    expect(summarize(REPORTS.slice(2, 3))).toBe("1 signalement, 6 observations");
+    expect(summarize([])).toBe("0 signalement, 0 observation");
   });
 });
 

@@ -58,7 +58,7 @@ export default async function ReportPage({ params }: Params) {
         </p>
         <h1 className="mb-2 text-[clamp(32px,5vw,44px)] leading-tight">{r.title}</h1>
         <p className="mb-10 text-[17px] text-[#b5b5b5]">
-          {[r.company, r.region, r.contract, `diffusée sur ${r.platforms}`].join(" · ")}
+          {[r.company, r.region, r.contract, `diffusée sur ${r.platforms}`].join(", ")}
         </p>
 
         <div className="flex flex-wrap gap-x-14 gap-y-10">

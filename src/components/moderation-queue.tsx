@@ -55,19 +55,19 @@ export function ModerationQueue() {
     }
     const { patch, label } = apply(current);
     setItems((all) =>
-      all.map((i) => (i.id === current.id ? { ...i, ...patch, log: [...i.log, `${stamp()} · ${label}${text ? ` : ${text}` : ""}`] } : i)),
+      all.map((i) => (i.id === current.id ? { ...i, ...patch, log: [...i.log, `${stamp()} : ${label}${text ? `. Motif : ${text}` : ""}`] } : i)),
     );
     setSelId(current.id);
     setNote("");
     setNoteError(false);
   };
 
-  const statusText = (i: Item) => STATUS[i.status].label + (i.hidden ? " · masqué" : "");
+  const statusText = (i: Item) => STATUS[i.status].label + (i.hidden ? " (masqué)" : "");
 
   return (
     <>
       <p aria-live="polite" className="mb-6 text-[15px] text-[#b5b5b5]">
-        {count("PENDING")} en attente · {count("NEEDS_INFO")} en attente de justificatifs · {count("CONTESTED")} contestation(s)
+        {count("PENDING")} en attente, {count("NEEDS_INFO")} en attente de justificatifs, {count("CONTESTED")} contestation(s)
       </p>
       <div role="group" aria-label="Filtrer la file" className="mb-6 flex flex-wrap gap-2">
         {TABS.map((t) => (
@@ -90,14 +90,15 @@ export function ModerationQueue() {
                     className="w-full px-3 py-3.5 text-left hover:bg-card aria-[current=true]:bg-[#16211b]"
                   >
                     <span className="flex flex-wrap justify-between gap-2 font-mono text-xs text-muted-foreground">
-                      <span>
-                        {i.id} · {i.cat}
+                      <span className="flex gap-3">
+                        <span>{i.id}</span>
+                        <span>{i.cat}</span>
                       </span>
                       <span className={toneText[STATUS[i.status].tone]}>{statusText(i)}</span>
                     </span>
                     <span className="mt-0.5 block text-[15px]">{i.title}</span>
                     <span className="block text-[13px] text-muted-foreground">
-                      {i.company} · reçu {i.age}
+                      {i.company}, reçu {i.age}
                     </span>
                   </button>
                 </li>
@@ -111,8 +112,9 @@ export function ModerationQueue() {
         {current && (
           <section aria-labelledby="d-title" className="min-w-0 flex-[999_1_560px] rounded-lg border border-border bg-[#101010] p-4 sm:p-6">
             <p className="flex flex-wrap justify-between gap-2 font-mono text-xs text-muted-foreground">
-              <span>
-                {current.id} · {current.cat}
+              <span className="flex gap-3">
+                <span>{current.id}</span>
+                <span>{current.cat}</span>
               </span>
               <StatusText status={current.status} />
             </p>
@@ -120,7 +122,7 @@ export function ModerationQueue() {
               {current.title}
             </h2>
             <p className="text-muted-foreground">
-              {current.company} · {current.platform}
+              {current.company}, {current.platform}
             </p>
 
             <dl className="my-5 grid gap-x-4 gap-y-2 text-sm sm:grid-cols-[minmax(140px,auto)_1fr]">
@@ -156,14 +158,14 @@ export function ModerationQueue() {
             </p>
 
             <div className="mt-4 flex flex-wrap gap-2">
-              <Button size="sm" disabled={current.status === "PUBLISHED"} onClick={() => decide(() => ({ patch: { status: "PUBLISHED" }, label: "PUBLISHED · publié" }))}>
+              <Button size="sm" disabled={current.status === "PUBLISHED"} onClick={() => decide(() => ({ patch: { status: "PUBLISHED" }, label: "publié" }))}>
                 Publier
               </Button>
               <Button
                 size="sm"
                 variant="outline"
                 disabled={current.status === "NEEDS_INFO"}
-                onClick={() => decide(() => ({ patch: { status: "NEEDS_INFO" }, label: "NEEDS_INFO · justificatifs demandés" }))}
+                onClick={() => decide(() => ({ patch: { status: "NEEDS_INFO" }, label: "justificatifs demandés" }))}
               >
                 Demander des justificatifs
               </Button>
@@ -178,7 +180,7 @@ export function ModerationQueue() {
                 size="sm"
                 variant="warning"
                 disabled={current.status === "REJECTED"}
-                onClick={() => decide(() => ({ patch: { status: "REJECTED" }, label: "REJECTED · rejeté" }), true)}
+                onClick={() => decide(() => ({ patch: { status: "REJECTED" }, label: "rejeté" }), true)}
               >
                 Rejeter
               </Button>
