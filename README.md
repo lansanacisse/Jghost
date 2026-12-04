@@ -6,7 +6,7 @@ Prototype de la plateforme communautaire de signalement des offres d'emploi susp
 
 - **Next.js 15** (App Router) en **TypeScript** strict, exporté en site statique (`output: "export"`)
 - **Tailwind CSS 4** et composants **shadcn/ui** (Radix UI) dans `src/components/ui`
-- **Vitest** pour la logique métier, **ESLint** (configuration Next.js)
+- **Vitest** pour la logique métier, **Playwright** pour les tests navigateur, **ESLint** (configuration Next.js)
 - Déploiement sur **GitHub Pages** par GitHub Actions ; polices auto-hébergées par `next/font`
 
 ## Démarrer
@@ -18,6 +18,16 @@ npm test           # tests unitaires
 npm run lint
 npm run build      # export statique dans out/
 ```
+
+Tests navigateur (Playwright), sur l'export statique servi sous `/Jghost` :
+
+```sh
+GITHUB_PAGES=true npm run build
+npm install --no-save @playwright/test && npx playwright install chromium
+npx playwright test
+```
+
+Ils vérifient les filtres (cumul, adresse, états vides) et l'absence de débordement et d'erreur JavaScript sur 5 pages à 6 largeurs (320 à 1920 px). La CI les exécute à chaque PR.
 
 Pour reproduire le build de production (servi sous `/Jghost`) : `GITHUB_PAGES=true npm run build`.
 

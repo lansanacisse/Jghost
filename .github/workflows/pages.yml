@@ -43,6 +43,14 @@ jobs:
       - name: Vérification des types
         run: npm run typecheck
 
+      # Tests dans un vrai navigateur, sur l'export statique tel qu'il sera publié.
+      # Playwright est installé ici sans modifier package-lock.json.
+      - name: Tests navigateur (Playwright)
+        run: |
+          npm install --no-save --no-audit --no-fund @playwright/test@^1.49.0
+          npx playwright install --with-deps chromium
+          npx playwright test
+
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:
