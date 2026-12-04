@@ -80,5 +80,7 @@ export function selectReports(reports: Report[], q: ExplorerQuery): Report[] {
 export function summarize(reports: Report[]): string {
   const obs = reports.reduce((sum, r) => sum + r.obs, 0);
   const contested = reports.filter((r) => r.status === "CONTESTED").length;
-  return `${reports.length} signalement(s) · ${obs} observations · ${contested} contesté(s)`;
+  const n = reports.length;
+  const base = `${n} signalement${n > 1 ? "s" : ""}, ${obs} observation${obs > 1 ? "s" : ""}`;
+  return contested ? `${base}, dont ${contested} contesté${contested > 1 ? "s" : ""}` : base;
 }
