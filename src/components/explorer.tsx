@@ -6,41 +6,83 @@ import { useEffect, useMemo, useState } from "react";
 
 import { ReportRow } from "@/components/report-row";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
-import { CATEGORIES, REPORTS, isCategoryCode, type CategoryCode } from "@/lib/data";
-import { FILTERS, selectReports, type ExplorerFilter, type SortKey } from "@/lib/reports";
+import { CATEGORIES, REPORTS, isCategoryCode } from "@/lib/data";
+import {
+  EMPTY_QUERY,
+  PERIOD_OPTIONS,
+  STATUS_OPTIONS,
+  activeFilterCount,
+  selectReports,
+  type ExplorerQuery,
+  type Period,
+  type SortKey,
+  type StatusFilter,
+} from "@/lib/reports";
+
+/** Lit l'état des filtres depuis l'adresse ; toute valeur inconnue est ignorée. */
+function fromParams(p: URLSearchParams): ExplorerQuery {
+  const motif = p.get("motif");
+  const statut = p.get("statut");
+  const periode = p.get("periode");
+  return {
+    query: p.get("q") ?? "",
+    cat: isCategoryCode(motif) ? motif : null,
+    status: STATUS_OPTIONS.some((o) => o.value === statut) ? (statut as StatusFilter) : null,
+    period: PERIOD_OPTIONS.some((o) => o.value === periode) ? (periode as Period) : null,
+    doc: p.get("justificatifs") === "1",
+    repub: p.get("republication") === "1",
+    multi: p.get("observations") === "5",
+    sort: p.get("tri") === "obs" ? "obs" : "date",
+  };
+}
+
+function toParams(q: ExplorerQuery): string {
+  const p = new URLSearchParams();
+  if (q.query.trim()) p.set("q", q.query.trim());
+  if (q.cat) p.set("motif", q.cat);
+  if (q.status) p.set("statut", q.status);
+  if (q.period) p.set("periode", q.period);
+  if (q.doc) p.set("justificatifs", "1");
+  if (q.repub) p.set("republication", "1");
+  if (q.multi) p.set("observations", "5");
+  if (q.sort === "obs") p.set("tri", "obs");
+  return p.toString();
+}
+
+const CHECKS: { key: "doc" | "repub" | "multi"; label: string }[] = [
+  { key: "doc", label: "Avec justificatifs publiés" },
+  { key: "repub", label: "Republication constatée" },
+  { key: "multi", label: "5 observations ou plus" },
+];
 
 export function Explorer() {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
+  const [q, setQ] = useState<ExplorerQuery>(() => fromParams(params));
 
-  const [query, setQuery] = useState(() => params.get("q") ?? "");
-  const [cat, setCat] = useState<CategoryCode | null>(() => {
-    const m = params.get("motif");
-    return isCategoryCode(m) ? m : null;
-  });
-  const [filter, setFilter] = useState<ExplorerFilter | null>(null);
-  const [sort, setSort] = useState<SortKey>("date");
+  const rows = useMemo(() => selectReports(REPORTS, q), [q]);
+  const active = activeFilterCount(q);
+  const update = (patch: Partial<ExplorerQuery>) => setQ((s) => ({ ...s, ...patch }));
+  const toggle = (key: "doc" | "repub" | "multi", value: boolean) =>
+    setQ((s) => {
+      const next = { ...s };
+      next[key] = value;
+      return next;
+    });
 
-  const rows = useMemo(() => selectReports(REPORTS, { query, cat, filter, sort }), [query, cat, filter, sort]);
-  const hasFilters = Boolean(query.trim() || cat || filter);
-
-  // La recherche et le motif sont conservés dans l'adresse (lien partageable).
+  // Les filtres sont conservés dans l'adresse : la page peut être partagée ou rechargée.
   useEffect(() => {
-    const p = new URLSearchParams();
-    if (query.trim()) p.set("q", query.trim());
-    if (cat) p.set("motif", cat);
-    const qs = p.toString();
+    const qs = toParams(q);
     router.replace(pathname + (qs ? `?${qs}` : ""), { scroll: false });
-  }, [query, cat, pathname, router]);
+  }, [q, pathname, router]);
 
-  const reset = () => {
-    setQuery("");
-    setCat(null);
-    setFilter(null);
+  const clear = () => {
+    setQ((s) => ({ ...EMPTY_QUERY, sort: s.sort }));
     document.getElementById("q")?.focus();
   };
 
@@ -53,48 +95,93 @@ export function Explorer() {
           type="search"
           autoComplete="off"
           placeholder="ex. Data Analyst, Lyon, Indeed"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          value={q.query}
+          onChange={(e) => update({ query: e.target.value })}
         />
       </form>
 
-      <div className="mt-4 mb-6 space-y-2">
-        <div role="group" aria-label="Motif" className="flex flex-wrap gap-2">
-          {[{ code: null, label: "Tous les motifs" }, ...CATEGORIES].map((c) => (
-            <Button key={c.code ?? "all"} type="button" variant="chip" aria-pressed={cat === c.code} onClick={() => setCat(c.code)}>
-              {c.label}
-            </Button>
-          ))}
-        </div>
-        <div role="group" aria-label="Critères" className="flex flex-wrap gap-2">
-          {FILTERS.map((f) => (
-            <Button
-              key={f.id}
-              type="button"
-              variant="chipAlt"
-              aria-pressed={filter === f.id}
-              onClick={() => setFilter(filter === f.id ? null : f.id)}
+      <fieldset className="mt-5 min-w-0">
+        <legend className="sr-only">Filtres</legend>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="col-span-2 sm:col-span-1">
+            <Label htmlFor="f-motif">Motif</Label>
+            <NativeSelect
+              id="f-motif"
+              value={q.cat ?? ""}
+              onChange={(e) => update({ cat: isCategoryCode(e.target.value) ? e.target.value : null })}
             >
-              {f.label}
-            </Button>
+              <option value="">Tous les motifs</option>
+              {CATEGORIES.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.label}
+                </option>
+              ))}
+            </NativeSelect>
+          </div>
+          <div>
+            <Label htmlFor="f-statut">Statut</Label>
+            <NativeSelect
+              id="f-statut"
+              value={q.status ?? ""}
+              onChange={(e) => update({ status: (e.target.value || null) as StatusFilter | null })}
+            >
+              <option value="">Tous les statuts</option>
+              {STATUS_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </NativeSelect>
+          </div>
+          <div>
+            <Label htmlFor="f-periode">Signalé depuis</Label>
+            <NativeSelect
+              id="f-periode"
+              value={q.period ?? ""}
+              onChange={(e) => update({ period: (e.target.value || null) as Period | null })}
+            >
+              <option value="">Toute période</option>
+              {PERIOD_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </NativeSelect>
+          </div>
+        </div>
+
+        <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+          {CHECKS.map((c) => (
+            <div key={c.key} className="flex items-center gap-2.5">
+              <Checkbox id={`f-${c.key}`} checked={q[c.key]} onCheckedChange={(v) => toggle(c.key, v === true)} className="mt-0" />
+              <label htmlFor={`f-${c.key}`} className="cursor-pointer text-[15px] text-[#c8c8c8]">
+                {c.label}
+              </label>
+            </div>
           ))}
         </div>
-      </div>
+      </fieldset>
 
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border pb-3 text-sm text-muted-foreground">
-        <span aria-live="polite">{rows.length} résultat(s)</span>
-        <span className="flex max-w-full flex-wrap items-center gap-x-4 gap-y-2">
-          {hasFilters && (
-            <Button type="button" variant="link" className="min-h-10 text-sm" onClick={reset}>
-              Réinitialiser les filtres
+      <div className="mt-7 flex flex-wrap items-end justify-between gap-x-4 gap-y-3 border-b border-border pb-3">
+        <p aria-live="polite" className="flex min-h-11 flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
+          <span className="text-foreground">
+            {rows.length} signalement{rows.length > 1 ? "s" : ""}
+          </span>
+          {active > 0 && (
+            <Button type="button" variant="link" className="min-h-11 text-sm" onClick={clear}>
+              Effacer les filtres ({active})
             </Button>
           )}
-          <label htmlFor="sort">Trier par</label>
-          <NativeSelect id="sort" value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
+        </p>
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <label htmlFor="sort" className="whitespace-nowrap">
+            Trier par
+          </label>
+          <NativeSelect id="sort" value={q.sort} onChange={(e) => update({ sort: e.target.value as SortKey })}>
             <option value="date">Plus récents</option>
             <option value="obs">Plus d&apos;observations</option>
           </NativeSelect>
-        </span>
+        </div>
       </div>
 
       <ol>
@@ -105,10 +192,20 @@ export function Explorer() {
 
       {rows.length === 0 && (
         <div className="py-8 text-[#b5b5b5]">
-          <p className="mb-3">Aucun signalement ne correspond. Si vous avez repéré cette offre, vous pouvez la signaler.</p>
-          <Button asChild size="sm">
-            <Link href="/signaler/">Signaler une offre</Link>
-          </Button>
+          <p className="mb-3">
+            Aucun signalement ne correspond à ces critères.
+            {active > 0 ? " Essayez d'élargir les filtres." : " Si vous avez repéré cette offre, vous pouvez la signaler."}
+          </p>
+          <div className="flex flex-wrap gap-3">
+            {active > 0 && (
+              <Button type="button" variant="outline" size="sm" onClick={clear}>
+                Effacer les filtres
+              </Button>
+            )}
+            <Button asChild size="sm">
+              <Link href="/signaler/">Signaler une offre</Link>
+            </Button>
+          </div>
         </div>
       )}
       <p className="mt-6 text-[13px] text-subtle">Prototype : entreprises et signalements fictifs.</p>

@@ -1,15 +1,22 @@
 import * as React from "react";
+import { ChevronDownIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-/** Liste déroulante native, stylée comme les autres champs (accessibilité et mobile natifs). */
+/** Liste déroulante native (clavier, lecteurs d'écran et mobile gérés par le navigateur), au style des autres champs. */
 function NativeSelect({ className, ...props }: React.ComponentProps<"select">) {
   return (
-    <select
-      data-slot="native-select"
-      className={cn("h-10 max-w-full min-w-0 rounded-md border border-input bg-card px-2.5 text-sm text-foreground", className)}
-      {...props}
-    />
+    <div className={cn("relative min-w-0", className)}>
+      <select
+        data-slot="native-select"
+        className="h-11 w-full min-w-0 appearance-none rounded-md border border-input bg-card pr-9 pl-3 text-[15px] text-foreground"
+        {...props}
+      />
+      <ChevronDownIcon
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground"
+      />
+    </div>
   );
 }
 

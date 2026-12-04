@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import { REPORTS, findReport } from "./data";
-import { frDate, matches, normalize, selectReports, summarize } from "./reports";
+import { EMPTY_QUERY, activeFilterCount, frDate, matches, normalize, selectReports, summarize } from "./reports";
 
-const base = { query: "", cat: null, filter: null, sort: "date" as const };
+const base = EMPTY_QUERY;
+const ids = (q: Partial<typeof base>) => selectReports(REPORTS, { ...base, ...q }).map((r) => r.id);
 
 describe("recherche", () => {
   it("ignore les accents et la casse", () => {
@@ -18,22 +19,33 @@ describe("recherche", () => {
   });
 });
 
-describe("sélection des signalements", () => {
+describe("filtres", () => {
   it("trie par date décroissante par défaut", () => {
     const dates = selectReports(REPORTS, base).map((r) => r.date);
     expect(dates).toEqual([...dates].sort().reverse());
   });
 
-  it("filtre par motif et par critère", () => {
+  it("filtre par motif et par statut", () => {
     expect(selectReports(REPORTS, { ...base, cat: "GHOST" }).every((r) => r.cat === "GHOST")).toBe(true);
-    expect(selectReports(REPORTS, { ...base, filter: "cont" }).map((r) => r.id)).toEqual(["GJ-01830"]);
-    expect(selectReports(REPORTS, { ...base, filter: "multi" }).every((r) => r.obs >= 5)).toBe(true);
+    expect(ids({ status: "CONTESTED" })).toEqual(["GJ-01830"]);
   });
 
-  it("mesure « moins de 10 jours » à partir du signalement le plus récent", () => {
-    const ids = selectReports(REPORTS, { ...base, filter: "recent" }).map((r) => r.id);
-    expect(ids).toContain("GJ-01815"); // 19/11, 5 jours avant le 24/11
-    expect(ids).not.toContain("GJ-01744"); // 02/11
+  it("cumule les critères au lieu de les remplacer", () => {
+    expect(ids({ doc: true, multi: true })).toEqual(["GJ-01842", "GJ-01827", "GJ-01809"]);
+    expect(ids({ doc: true, repub: true })).toEqual(["GJ-01842"]);
+    expect(ids({ doc: true, repub: true, cat: "FRAUD" })).toEqual([]);
+  });
+
+  it("mesure la période à partir du signalement le plus récent", () => {
+    expect(ids({ period: "10" })).toContain("GJ-01815"); // 19/11, 5 jours avant le 24/11
+    expect(ids({ period: "10" })).not.toContain("GJ-01744"); // 02/11
+    expect(ids({ period: "30" })).toContain("GJ-01744");
+  });
+
+  it("compte les filtres actifs sans la recherche ni le tri", () => {
+    expect(activeFilterCount(base)).toBe(0);
+    expect(activeFilterCount({ ...base, query: "lyon", sort: "obs" })).toBe(0);
+    expect(activeFilterCount({ ...base, cat: "GHOST", doc: true, period: "10" })).toBe(3);
   });
 
   it("trie par nombre d'observations", () => {
