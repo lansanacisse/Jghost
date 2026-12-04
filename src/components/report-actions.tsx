@@ -9,25 +9,21 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { isValidEmail } from "@/lib/validation";
 
-/** Confirmations communautaires (compteurs de démonstration dérivés du nombre d'observations). */
+/** Confirmations communautaires (compteurs dérivés du nombre d'observations). */
 export function ReportConfirmations({ obs, repub }: { obs: number; repub: boolean }) {
   const base = Math.max(1, Math.round(obs * 0.7));
   const items: [string, number][] = [
     ["J'ai aussi observé cette annonce", base],
     ["J'ai candidaté", Math.round(base / 2)],
     ["J'ai constaté une republication", repub ? Math.max(1, Math.round(base / 3)) : 0],
-    ["J'ai des informations complémentaires", 1],
   ];
   const [on, setOn] = useState<Record<string, boolean>>({});
 
   return (
     <section aria-labelledby="h-conf">
-      <h2 id="h-conf" className="mb-1 text-[28px]">
+      <h2 id="h-conf" className="mb-4 text-xl">
         Vous avez vu cette annonce ?
       </h2>
-      <p className="mb-4 text-sm text-muted-foreground">
-        Ces confirmations documentent des observations. Ce n&apos;est pas un vote sur l&apos;entreprise.
-      </p>
       <div className="flex flex-wrap gap-2">
         {items.map(([label, n]) => {
           const pressed = Boolean(on[label]);
@@ -55,15 +51,29 @@ export function ReportConfirmations({ obs, repub }: { obs: number; repub: boolea
   );
 }
 
+/** Actions principales, en tête de fiche. */
+export function ReportActions() {
+  const [following, setFollowing] = useState(false);
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Button type="button" size="sm" aria-pressed={following} onClick={() => setFollowing((f) => !f)}>
+        {following ? "Annonce suivie" : "Suivre cette annonce"}
+      </Button>
+      <Button asChild variant="outline" size="sm">
+        <Link href="/signaler/">Ajouter une observation</Link>
+      </Button>
+    </div>
+  );
+}
+
 type Mode = "claim" | "contest";
 const TITLES: Record<Mode, string> = {
   claim: "Répondre au nom de l'entreprise",
-  contest: "Contester ou demander une rectification",
+  contest: "Demander une rectification",
 };
 
-/** Suivi, ajout d'observation, droit de réponse et contestation. */
-export function ReportPanel() {
-  const [following, setFollowing] = useState(false);
+/** Droit de réponse et demande de rectification, en pied de fiche. */
+export function CompanyResponse() {
   const [mode, setMode] = useState<Mode | null>(null);
   const [done, setDone] = useState(false);
   const [email, setEmail] = useState("");
@@ -102,14 +112,8 @@ export function ReportPanel() {
   };
 
   return (
-    <>
-      <Button type="button" aria-pressed={following} onClick={() => setFollowing((f) => !f)}>
-        {following ? "Annonce suivie" : "Suivre cette annonce"}
-      </Button>
-      <Button asChild variant="outline">
-        <Link href="/signaler/">Ajouter une observation</Link>
-      </Button>
-      <div className="mt-2 flex flex-col">
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap gap-x-6">
         {(["claim", "contest"] as const).map((m) => (
           <Button
             key={m}
@@ -120,13 +124,13 @@ export function ReportPanel() {
             aria-expanded={mode === m}
             onClick={() => open(m)}
           >
-            {m === "claim" ? "Vous représentez cette entreprise ? Répondre" : "Contester ou demander une rectification"}
+            {m === "claim" ? "Vous représentez cette entreprise ? Répondre" : "Demander une rectification"}
           </Button>
         ))}
       </div>
 
       {mode && (
-        <form id={formId} noValidate onSubmit={submit} className="flex flex-col gap-3 rounded-lg bg-card p-5">
+        <form id={formId} noValidate onSubmit={submit} className="flex max-w-[560px] flex-col gap-3 rounded-lg bg-card p-5">
           <h3 className="font-semibold">{TITLES[mode]}</h3>
           <div>
             <Label htmlFor="r-email">E-mail de contact</Label>
@@ -169,11 +173,10 @@ export function ReportPanel() {
         </form>
       )}
       {done && (
-        <p role="status" className="rounded-md bg-card px-3.5 py-3 text-sm text-zinc-300">
-          Demande enregistrée. La modération vous répondra par e-mail ; le signalement reste visible pendant l&apos;examen.
+        <p role="status" className="max-w-[560px] rounded-md bg-card px-3.5 py-3 text-sm text-zinc-300">
+          Demande envoyée. La modération vous répondra par e-mail.
         </p>
       )}
-    </>
+    </div>
   );
 }
-

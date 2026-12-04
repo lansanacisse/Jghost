@@ -90,9 +90,9 @@ export const STATUS: Record<ReportStatus, { label: string; tone: Tone }> = {
 };
 
 export const OBS_KIND: Record<ObservationKind, { label: string; tone: Tone }> = {
-  verified: { label: "Vérifié par la modération", tone: "published" },
-  user: { label: "Déclaration d'un utilisateur", tone: "info" },
-  contested: { label: "Information contestée", tone: "contested" },
+  verified: { label: "Vérifié", tone: "published" },
+  user: { label: "Témoignage", tone: "info" },
+  contested: { label: "Contestation", tone: "contested" },
 };
 
 const RAW_REPORTS: Omit<Report, "sector" | "size">[] = [
