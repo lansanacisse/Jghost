@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { ReportConfirmations, ReportPanel } from "@/components/report-actions";
 import { StatusText, toneText } from "@/components/report-row";
-import { OBS_KIND, REPORTS, catLabel, findReport } from "@/lib/data";
+import { OBS_KIND, REPORTS, catLabel, findReport, sizeLabel } from "@/lib/data";
 import { frDate } from "@/lib/reports";
 import { cn } from "@/lib/utils";
 
@@ -116,6 +116,11 @@ export default async function ReportPage({ params }: Params) {
 
           <aside aria-label="Synthèse et actions" className="flex min-w-0 flex-[1_1_280px] flex-col gap-3">
             <dl className="m-0 mb-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+              <Fact term="Secteur">{r.sector}</Fact>
+              <Fact term="Taille">
+                {r.size} ({sizeLabel(r.size).toLowerCase()})
+              </Fact>
+              <Fact term="Contrat">{r.contractType}</Fact>
               <Fact term="Signalements">{r.reports}</Fact>
               <Fact term="Observations">{r.obs}</Fact>
               <Fact term="1re observation">{frDate(first)}</Fact>

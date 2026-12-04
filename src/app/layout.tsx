@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Source_Serif_4 } from "next/font/google";
 
+import { DemoBanner } from "@/components/demo-banner";
+
 import "./globals.css";
 
 // Polices auto-hébergées par Next.js au moment du build : aucun appel à Google à l'exécution.
@@ -25,6 +27,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Aller au contenu
         </a>
+        <DemoBanner />
         {children}
       </body>
     </html>

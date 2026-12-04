@@ -30,7 +30,7 @@ export function ReportRow({ report: r, index }: { report: Report; index?: number
         <span className="min-w-0 flex-[1_1_340px]">
           <span className="block font-serif text-xl">{r.title}</span>
           <span className="block text-sm text-muted-foreground">
-            {[r.company, r.city, r.platform].join(", ")}
+            {[r.company, r.city, r.contractType, r.platform].join(", ")}
             {index === undefined && `, signalé le ${frDate(r.date)}`}
           </span>
         </span>

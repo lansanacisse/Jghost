@@ -65,6 +65,8 @@
   --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
+  --animate-marquee: marquee 40s linear infinite;
+
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 2px);
@@ -91,5 +93,16 @@
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
+  }
+}
+
+/* Bande défilante : la piste contient le message répété ; elle se décale d'une demi-longueur
+   puis recommence, sans saut visible (les deux moitiés sont identiques). */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }
