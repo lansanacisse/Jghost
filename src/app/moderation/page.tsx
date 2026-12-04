@@ -15,7 +15,7 @@ export default function ModerationPage() {
       <header className="border-b border-border">
         <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Brand tag="modération" admin />
-          <Link href="/" className="inline-flex min-h-11 items-center text-[15px] text-[#b5b5b5]">
+          <Link href="/" className="inline-flex min-h-11 items-center text-[15px] text-muted-foreground">
             Retour au site public
           </Link>
         </div>

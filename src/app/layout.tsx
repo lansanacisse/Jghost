@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 
 import { DemoBanner } from "@/components/demo-banner";
 
 import "./globals.css";
 
 // Polices auto-hébergées par Next.js au moment du build : aucun appel à Google à l'exécution.
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const sourceSerif = Source_Serif_4({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-source-serif", display: "swap" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "LensUp Work : voyez au-delà des offres d'emploi", template: "%s | LensUp Work" },
@@ -15,11 +15,11 @@ export const metadata: Metadata = {
     "Plateforme collaborative pour signaler, documenter et consulter les offres d'emploi suspectes : jobs fantômes, annonces republiées, offres trompeuses ou frauduleuses.",
 };
 
-export const viewport: Viewport = { themeColor: "#0a0a0a" };
+export const viewport: Viewport = { themeColor: "#09090b" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${inter.variable} ${sourceSerif.variable}`}>
+    <html lang="fr" className={`${geist.variable} ${geistMono.variable}`}>
       <body>
         <a
           href="#contenu"

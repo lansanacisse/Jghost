@@ -16,7 +16,7 @@ export function DemoBanner() {
   const [paused, setPaused] = useState(false);
 
   return (
-    <div role="region" aria-label="Avertissement" className="relative flex items-center border-b border-border bg-card text-sm text-[#c8c8c8]">
+    <div role="region" aria-label="Avertissement" className="relative flex items-center border-b border-border bg-card text-sm text-zinc-300">
       <p className="sr-only">{MESSAGE}</p>
       <div aria-hidden="true" className="min-w-0 flex-1 overflow-hidden">
         <div

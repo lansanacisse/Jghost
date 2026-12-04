@@ -57,7 +57,7 @@ export default function PolitiqueModerationPage() {
           {CATEGORIES.map((c) => (
             <div key={c.code} className="border-b border-border py-2.5">
               <dt className="font-medium text-foreground">{c.label}</dt>
-              <dd className="m-0 text-[15px] text-[#b5b5b5]">{c.desc}</dd>
+              <dd className="m-0 text-[15px] text-muted-foreground">{c.desc}</dd>
             </div>
           ))}
         </dl>
@@ -89,7 +89,7 @@ export default function PolitiqueModerationPage() {
           {(Object.keys(STATUS) as (keyof typeof STATUS)[]).map((k) => (
             <div key={k} className="grid gap-x-6 border-b border-border py-2.5 sm:grid-cols-[200px_1fr]">
               <dt className="font-medium text-foreground">{STATUS[k].label}</dt>
-              <dd className="m-0 text-[15px] text-[#b5b5b5]">{STATUS_HELP[k]}</dd>
+              <dd className="m-0 text-[15px] text-muted-foreground">{STATUS_HELP[k]}</dd>
             </div>
           ))}
         </dl>

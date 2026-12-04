@@ -27,7 +27,7 @@ export function LegalSection({ id, title, children }: { id: string; title: strin
       <h2 id={`h-${id}`} className="mb-4 text-[26px]">
         {title}
       </h2>
-      <div className="space-y-4 text-[#d6d6d6] [&_a]:underline [&_a]:underline-offset-4 [&_li]:mt-1.5 [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:pl-5">
+      <div className="space-y-4 text-zinc-200 [&_a]:underline [&_a]:underline-offset-4 [&_li]:mt-1.5 [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:pl-5">
         {children}
       </div>
     </section>
@@ -51,7 +51,7 @@ export function LegalPage({
         <div className="min-w-0 max-w-[760px] flex-[999_1_560px]">
           <h1 className="mb-3 text-[clamp(32px,5vw,42px)] leading-tight">{title}</h1>
           <p className="mb-2 text-sm text-muted-foreground">Dernière mise à jour : {frDate(LEGAL.updatedAt)}</p>
-          <p className="mb-6 text-[17px] text-[#b5b5b5]">{intro}</p>
+          <p className="mb-6 text-[17px] text-muted-foreground">{intro}</p>
           <p role="note" className="mb-2 rounded-md border border-contested/60 px-4 py-3 text-sm text-contested">
             Document provisoire, rédigé pour le prototype. Il doit être complété et validé par un juriste (droit de la
             presse, du numérique et des données personnelles) avant l&apos;ouverture publique du service.
@@ -67,7 +67,7 @@ export function LegalPage({
                 <Link
                   href={p.href}
                   aria-current={p.href === current ? "page" : undefined}
-                  className={cn("inline-flex min-h-11 items-center", p.href === current ? "text-brand" : "text-[#c8c8c8]")}
+                  className={cn("inline-flex min-h-11 items-center", p.href === current ? "text-brand" : "text-zinc-300")}
                 >
                   {p.label}
                 </Link>
