@@ -7,7 +7,9 @@ import { useMemo, useState } from "react";
 import { ReportRow } from "@/components/report-row";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { CATEGORIES, REPORTS, type CategoryCode } from "@/lib/data";
+import { Label } from "@/components/ui/label";
+import { NativeSelect } from "@/components/ui/native-select";
+import { CATEGORIES, REPORTS, isCategoryCode, type CategoryCode } from "@/lib/data";
 import { matches, summarize } from "@/lib/reports";
 
 const LATEST = REPORTS.slice(0, 5);
@@ -19,8 +21,8 @@ export function LatestReports() {
 
   const rows = useMemo(() => LATEST.filter((r) => (!cat || r.cat === cat) && matches(r, query)), [cat, query]);
 
-  // La recherche avancée reprend la recherche en cours.
-  const advancedHref = useMemo(() => {
+  // L'explorateur reprend la recherche en cours, sur l'ensemble des signalements.
+  const explorerHref = useMemo(() => {
     const p = new URLSearchParams();
     if (query.trim()) p.set("q", query.trim());
     if (cat) p.set("motif", cat);
@@ -34,41 +36,50 @@ export function LatestReports() {
         <h2 id="h-derniers" className="text-[clamp(26px,4vw,32px)]">
           Derniers signalements
         </h2>
-        <Link href={advancedHref} className="inline-flex min-h-11 items-center text-[15px] text-brand">
-          Recherche avancée
+        <Link href={explorerHref} className="inline-flex min-h-11 items-center text-[15px] text-brand">
+          Tous les signalements
         </Link>
       </div>
 
       <form
         role="search"
+        className="grid gap-3 sm:grid-cols-[1fr_240px]"
         onSubmit={(e) => {
           e.preventDefault();
-          router.push(advancedHref);
+          router.push(explorerHref);
         }}
       >
-        <label htmlFor="q" className="sr-only">
-          Rechercher une entreprise, un poste, une ville ou une plateforme
-        </label>
-        <Input
-          id="q"
-          type="search"
-          autoComplete="off"
-          placeholder="Entreprise, poste, ville, plateforme"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
+        <div className="min-w-0">
+          <Label htmlFor="q">Rechercher</Label>
+          <Input
+            id="q"
+            type="search"
+            autoComplete="off"
+            placeholder="Entreprise, poste, ville, plateforme"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
+        <div className="min-w-0">
+          <Label htmlFor="motif">Motif</Label>
+          <NativeSelect
+            id="motif"
+            className="[&_select]:h-12"
+            value={cat ?? ""}
+            onChange={(e) => setCat(isCategoryCode(e.target.value) ? e.target.value : null)}
+          >
+            <option value="">Tous les motifs</option>
+            {CATEGORIES.map((c) => (
+              <option key={c.code} value={c.code}>
+                {c.label}
+              </option>
+            ))}
+          </NativeSelect>
+        </div>
       </form>
 
-      <div role="group" aria-label="Filtrer par motif" className="mt-3.5 mb-5 flex flex-wrap gap-2">
-        {[{ code: null, label: "Tous les motifs" }, ...CATEGORIES].map((c) => (
-          <Button key={c.code ?? "all"} type="button" variant="chip" aria-pressed={cat === c.code} onClick={() => setCat(c.code)}>
-            {c.label}
-          </Button>
-        ))}
-      </div>
-
-      <p aria-live="polite" className="mb-2 text-sm text-muted-foreground">
-        {summarize(rows)}
+      <p aria-live="polite" className="mt-5 mb-2 text-sm text-muted-foreground">
+        {query.trim() || cat ? `Parmi les 5 derniers : ${summarize(rows)}` : summarize(rows)}
       </p>
       <ol className="border-t border-border">
         {rows.map((r, i) => (
@@ -78,18 +89,23 @@ export function LatestReports() {
 
       {rows.length === 0 && (
         <div className="py-8 text-[#b5b5b5]">
-          <p className="mb-3">Aucun signalement publié ne correspond à cette recherche.</p>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setQuery("");
-              setCat(null);
-            }}
-          >
-            Effacer la recherche
-          </Button>
+          <p className="mb-3">Aucun des 5 derniers signalements ne correspond. La recherche peut porter sur tous les signalements.</p>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild size="sm">
+              <Link href={explorerHref}>Chercher dans tous les signalements</Link>
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setQuery("");
+                setCat(null);
+              }}
+            >
+              Effacer
+            </Button>
+          </div>
         </div>
       )}
       <p className="mt-6 text-[13px] text-subtle">Prototype : entreprises et signalements fictifs.</p>

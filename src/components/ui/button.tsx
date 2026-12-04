@@ -14,8 +14,7 @@ const buttonVariants = cva(
         warning: "border border-contested/80 bg-transparent text-contested hover:bg-contested/10 hover:text-contested",
         ghost: "text-foreground hover:bg-accent hover:text-foreground",
         link: "h-auto min-h-11 px-0 text-muted-foreground underline underline-offset-4 hover:text-brand",
-        // Pastille de filtre : l'état actif est porté par aria-pressed.
-        chip: "h-10 border border-input bg-transparent px-3 text-sm text-[#c8c8c8] hover:bg-accent hover:text-foreground aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-primary-foreground",
+        // Onglet à bascule (modération) : l'état actif est porté par aria-pressed.
         chipAlt: "h-10 border border-input bg-transparent px-3 text-sm text-[#c8c8c8] hover:bg-accent hover:text-foreground aria-pressed:border-foreground aria-pressed:text-foreground",
       },
       size: {
@@ -25,7 +24,6 @@ const buttonVariants = cva(
       },
     },
     compoundVariants: [
-      { variant: "chip", size: "default", class: "h-10 px-3" },
       { variant: "chipAlt", size: "default", class: "h-10 px-3" },
       { variant: "link", size: "default", class: "h-auto px-0" },
     ],

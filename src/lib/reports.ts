@@ -14,45 +14,66 @@ export function matches(report: Report, query: string): boolean {
 /** 2026-11-24 → 24/11/2026 */
 export const frDate = (iso: string): string => iso.split("-").reverse().join("/");
 
-export type ExplorerFilter = "recent" | "doc" | "cont" | "multi" | "repub";
 export type SortKey = "date" | "obs";
+export type StatusFilter = "PUBLISHED" | "CONTESTED";
+export type Period = "10" | "30";
 
-export const FILTERS: { id: ExplorerFilter; label: string }[] = [
-  { id: "recent", label: "Moins de 10 jours" },
-  { id: "doc", label: "Avec justificatifs" },
-  { id: "cont", label: "Contestés" },
-  { id: "multi", label: "5 observations ou plus" },
-  { id: "repub", label: "Republication constatée" },
+export const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
+  { value: "PUBLISHED", label: "Publiés" },
+  { value: "CONTESTED", label: "Contestés" },
 ];
 
-/** Les données de démonstration datent de fin novembre 2026 : l'ancienneté se mesure à partir du signalement le plus récent. */
-export function filterTest(filter: ExplorerFilter, reports: Report[]): (r: Report) => boolean {
-  const ref = Math.max(...reports.map((r) => Date.parse(r.date)));
-  switch (filter) {
-    case "recent":
-      return (r) => (ref - Date.parse(r.date)) / 86_400_000 <= 10;
-    case "doc":
-      return (r) => r.doc;
-    case "cont":
-      return (r) => r.status === "CONTESTED";
-    case "multi":
-      return (r) => r.obs >= 5;
-    case "repub":
-      return (r) => r.repub;
-  }
-}
+export const PERIOD_OPTIONS: { value: Period; label: string }[] = [
+  { value: "10", label: "10 derniers jours" },
+  { value: "30", label: "30 derniers jours" },
+];
 
 export interface ExplorerQuery {
   query: string;
   cat: CategoryCode | null;
-  filter: ExplorerFilter | null;
+  status: StatusFilter | null;
+  period: Period | null;
+  /** Justificatifs publiés. */
+  doc: boolean;
+  /** Republication constatée. */
+  repub: boolean;
+  /** Au moins 5 observations. */
+  multi: boolean;
   sort: SortKey;
 }
 
+export const EMPTY_QUERY: ExplorerQuery = {
+  query: "",
+  cat: null,
+  status: null,
+  period: null,
+  doc: false,
+  repub: false,
+  multi: false,
+  sort: "date",
+};
+
+/** Nombre de filtres actifs (hors recherche texte et tri). */
+export const activeFilterCount = (q: ExplorerQuery): number =>
+  [q.cat, q.status, q.period, q.doc || null, q.repub || null, q.multi || null].filter(Boolean).length;
+
 export function selectReports(reports: Report[], q: ExplorerQuery): Report[] {
-  const test = q.filter ? filterTest(q.filter, reports) : () => true;
+  // Les données de démonstration datent de fin novembre 2026 : la période se mesure
+  // à partir du signalement le plus récent plutôt que de la date du jour.
+  const ref = Math.max(...reports.map((r) => Date.parse(r.date)));
+  const withinPeriod = (r: Report) => !q.period || (ref - Date.parse(r.date)) / 86_400_000 <= Number(q.period);
+
   return reports
-    .filter((r) => (!q.cat || r.cat === q.cat) && test(r) && matches(r, q.query))
+    .filter(
+      (r) =>
+        (!q.cat || r.cat === q.cat) &&
+        (!q.status || r.status === q.status) &&
+        withinPeriod(r) &&
+        (!q.doc || r.doc) &&
+        (!q.repub || r.repub) &&
+        (!q.multi || r.obs >= 5) &&
+        matches(r, q.query),
+    )
     .sort((a, b) => (q.sort === "obs" ? b.obs - a.obs : b.date.localeCompare(a.date)));
 }
 

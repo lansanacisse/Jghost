@@ -55,7 +55,7 @@ export function ModerationQueue() {
     }
     const { patch, label } = apply(current);
     setItems((all) =>
-      all.map((i) => (i.id === current.id ? { ...i, ...patch, log: [...i.log, `${stamp()} · ${label}${text ? ` — ${text}` : ""}`] } : i)),
+      all.map((i) => (i.id === current.id ? { ...i, ...patch, log: [...i.log, `${stamp()} · ${label}${text ? ` : ${text}` : ""}`] } : i)),
     );
     setSelId(current.id);
     setNote("");
