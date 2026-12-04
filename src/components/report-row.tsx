@@ -20,11 +20,11 @@ export function StatusText({ status, className }: { status: Report["status"]; cl
 export function ReportCard({ report: r }: { report: Report }) {
   const excerpt = (r.observations.find((o) => o.kind === "verified") ?? r.observations[0])?.text;
   return (
-    <li className="relative rounded-xl border border-border bg-card px-5 py-4 transition-colors hover:border-zinc-700 hover:bg-zinc-900">
+    <li className="relative rounded-xl border border-border bg-card px-5 py-4">
       <h3 className="text-lg font-semibold leading-snug tracking-tight">
         <Link
           href={`/signalements/${r.id}/`}
-          className="after:absolute after:inset-0 after:rounded-xl hover:text-foreground"
+          className="after:absolute after:inset-0 after:rounded-xl hover:text-foreground focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-ring"
         >
           {r.title}
         </Link>
@@ -36,7 +36,6 @@ export function ReportCard({ report: r }: { report: Report }) {
       <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
         <span className="text-zinc-300">{catLabel(r.cat)}</span>
         <span className="text-muted-foreground">{r.obs} observations</span>
-        <StatusText status={r.status} />
       </p>
     </li>
   );

@@ -275,9 +275,6 @@ export function Explorer() {
               </div>
             </div>
           )}
-          <p className="mt-6 text-[13px] text-subtle">
-            Seuls les signalements relus par la modération apparaissent ici.
-          </p>
         </section>
       </div>
     </>
