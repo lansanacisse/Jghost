@@ -97,7 +97,10 @@ function Option({ label, count, checked, onChange }: { label: string; count?: nu
   );
 }
 
-export function Explorer() {
+/**
+ * Recherche et résultats. `intro` (titre) et `media` (photo) forment le haut de page avec la barre de recherche.
+ */
+export function Explorer({ intro, media }: { intro?: React.ReactNode; media?: React.ReactNode }) {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -144,54 +147,62 @@ export function Explorer() {
 
   return (
     <>
-      <form
-        role="search"
-        aria-label="Rechercher une offre signalée"
-        className="mx-auto grid max-w-[860px] overflow-hidden rounded-xl border border-border bg-card shadow-sm sm:grid-cols-[1fr_1fr_auto]"
-        onSubmit={(e) => {
-          e.preventDefault();
-          update({ query: draft.query, where: draft.where });
-          document.getElementById("resultats")?.focus({ preventScroll: true });
-        }}
-      >
-        <div className="relative border-b border-border sm:border-r sm:border-b-0">
-          <label htmlFor="q" className="sr-only">
-            Offre, entreprise ou plateforme
-          </label>
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <input
-            id="q"
-            type="search"
-            autoComplete="off"
-            placeholder="Rechercher une offre, une entreprise ou une plateforme…"
-            value={draft.query}
-            onChange={(e) => setDraft((d) => ({ ...d, query: e.target.value }))}
-            className="h-14 w-full bg-transparent pr-4 pl-12 text-base placeholder:text-subtle focus-visible:outline-offset-[-2px]"
-          />
+      <div className="bg-gradient-to-b from-hero-from from-60% to-hero-to">
+        <div className="mx-auto grid max-w-[1240px] items-center gap-x-12 gap-y-14 px-4 pt-8 pb-16 sm:px-6 lg:grid-cols-2 lg:pt-20 lg:pb-28">
+          <div className="relative z-10 min-w-0">
+            {intro}
+            <form
+              role="search"
+              aria-label="Rechercher une offre signalée"
+              className="grid rounded-xl bg-card shadow-[0_12px_40px_-12px_rgba(58,61,59,0.25)] sm:grid-cols-[1.2fr_1fr_auto] sm:items-center lg:-mr-24"
+              onSubmit={(e) => {
+                e.preventDefault();
+                update({ query: draft.query, where: draft.where });
+                document.getElementById("resultats")?.focus({ preventScroll: true });
+              }}
+            >
+              <div className="relative">
+                <label htmlFor="q" className="sr-only">
+                  Offre, entreprise ou plateforme
+                </label>
+                <SearchIcon className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-brand" aria-hidden="true" />
+                <input
+                  id="q"
+                  type="search"
+                  autoComplete="off"
+                  placeholder="Poste, entreprise ou plateforme"
+                  value={draft.query}
+                  onChange={(e) => setDraft((d) => ({ ...d, query: e.target.value }))}
+                  className="h-14 w-full bg-transparent pr-4 pl-12 text-base placeholder:text-subtle focus-visible:outline-offset-[-2px]"
+                />
+              </div>
+              <div className="relative sm:border-l sm:border-input">
+                <label htmlFor="ou" className="sr-only">
+                  Ville ou région
+                </label>
+                <MapPinIcon className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-brand" aria-hidden="true" />
+                <input
+                  id="ou"
+                  type="search"
+                  autoComplete="off"
+                  placeholder="Ville ou région"
+                  value={draft.where}
+                  onChange={(e) => setDraft((d) => ({ ...d, where: e.target.value }))}
+                  className="h-14 w-full bg-transparent pr-4 pl-12 text-base placeholder:text-subtle focus-visible:outline-offset-[-2px]"
+                />
+              </div>
+              <div className="p-2.5">
+                <Button type="submit" className="h-12 w-full px-7 text-[15px] sm:w-auto">
+                  Rechercher
+                </Button>
+              </div>
+            </form>
+          </div>
+          {media}
         </div>
-        <div className="relative border-b border-border sm:border-b-0">
-          <label htmlFor="ou" className="sr-only">
-            Ville ou région
-          </label>
-          <MapPinIcon className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <input
-            id="ou"
-            type="search"
-            autoComplete="off"
-            placeholder="Ville ou région"
-            value={draft.where}
-            onChange={(e) => setDraft((d) => ({ ...d, where: e.target.value }))}
-            className="h-14 w-full bg-transparent pr-4 pl-12 text-base placeholder:text-subtle focus-visible:outline-offset-[-2px]"
-          />
-        </div>
-        <div className="p-2">
-          <Button type="submit" className="h-12 w-full rounded-lg px-6 sm:w-auto">
-            Rechercher
-          </Button>
-        </div>
-      </form>
+      </div>
 
-      <div className="mt-14 grid gap-x-10 gap-y-4 lg:grid-cols-[260px_minmax(0,1fr)]">
+      <div className="mx-auto mt-4 grid max-w-[1240px] gap-x-10 gap-y-4 px-4 pb-20 sm:px-6 lg:grid-cols-[260px_minmax(0,1fr)]">
         <div>
           <Button
             type="button"
