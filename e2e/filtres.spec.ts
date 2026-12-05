@@ -10,7 +10,7 @@ test.describe("Accueil : recherche", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ne postulez pas dans le vide.");
     await expect(page.getByLabel("Offre, entreprise ou plateforme")).toHaveAttribute(
       "placeholder",
-      "Poste, entreprise ou plateforme",
+      "Poste ou entreprise",
     );
     await expect(page.locator("main")).toContainText("Toutes les offres ne disent pas tout.");
     await expect(page).toHaveTitle("LensUp Work : voyez au-delà des offres d'emploi");
