@@ -96,7 +96,7 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    line-height: 1.6;
+    line-height: 1.4;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
   h1,
@@ -121,4 +121,19 @@
   to {
     transform: translateX(-50%);
   }
+}
+
+/* Style épuré sur tout le site : ni lignes de séparation horizontales, ni liens soulignés.
+   Règles hors couche pour primer sur les utilitaires Tailwind (border-t, border-b, underline…)
+   encore présents dans les composants. */
+.border-t,
+.border-b {
+  border-top-width: 0;
+  border-bottom-width: 0;
+}
+a,
+a:hover,
+.underline,
+.hover\:underline:hover {
+  text-decoration-line: none;
 }
