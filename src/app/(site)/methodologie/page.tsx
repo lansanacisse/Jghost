@@ -30,7 +30,7 @@ export default function MethodologiePage() {
       <h1 className="mb-4 text-[clamp(32px,5vw,42px)] leading-tight">Méthodologie</h1>
       <p className="text-muted-foreground">Un signalement passe par trois étapes avant et après sa publication.</p>
       <div className="relative mt-8 sm:pt-6 sm:pl-6">
-        <div aria-hidden="true" className="absolute top-0 right-10 bottom-10 left-0 hidden rounded-[2.25rem] border-2 border-brand-bright/45 sm:block" />
+        <div aria-hidden="true" className="absolute top-0 right-10 bottom-10 left-0 hidden rounded-[2.25rem] border border-foreground/15 sm:block" />
         <Image
           src={teamImage}
           alt="Deux femmes travaillent ensemble devant un ordinateur portable"

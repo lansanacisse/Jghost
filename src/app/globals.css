@@ -1,43 +1,44 @@
 @import "tailwindcss";
 
-/* Thème LensUp Work : fond clair, accent vert, coins arrondis, police Lato.
+/* Thème LensUp Work : noir sur blanc, minimaliste, police Lato.
    Variables au format shadcn/ui pour que les composants s'y branchent directement.
-   Les verts sont assez foncés pour rester lisibles (contraste WCAG AA sur fond blanc). */
+   Seule couleur conservée : l'orange des alertes et des erreurs. Gris assez foncés
+   pour rester lisibles (contraste WCAG AA sur fond blanc). */
 :root {
   --radius: 0.875rem;
 
   --background: #ffffff;
-  --foreground: #3a3d3b;
+  --foreground: #111111;
   --card: #ffffff;
-  --card-foreground: #3a3d3b;
+  --card-foreground: #111111;
   --popover: #ffffff;
-  --popover-foreground: #3a3d3b;
-  --primary: #467a22;
-  --primary-hover: #3f7020;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-hover: #333333;
   --primary-foreground: #ffffff;
-  --secondary: #f3f6ee;
-  --secondary-foreground: #2f5a14;
-  --muted: #f3f5ef;
-  --muted-foreground: #6b706c;
-  --accent: #eef4e6;
-  --accent-foreground: #2f5a14;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #111111;
+  --muted: #f5f5f5;
+  --muted-foreground: #666666;
+  --accent: #f2f2f2;
+  --accent-foreground: #111111;
   --destructive: #b45309;
-  --border: #e6e9e1;
-  --input: #dde2d6;
-  --ring: #467a22;
+  --border: #e5e5e5;
+  --input: #d4d4d4;
+  --ring: #111111;
 
-  /* Vert de marque : foncé pour les liens et boutons, plus clair pour les grands titres. */
-  --brand: #467a22;
-  --brand-bright: #5f9a2c;
-  --brand-muted: #eef4e6;
-  --published: #15803d;
+  /* « Marque » : noir pour les liens, boutons et titres. */
+  --brand: #111111;
+  --brand-bright: #111111;
+  --brand-muted: #f2f2f2;
+  --published: #111111;
   --contested: #b45309;
-  --info: #2563eb;
-  --pending: #52525b;
-  --subtle: #6b706c;
+  --info: #444444;
+  --pending: #666666;
+  --subtle: #666666;
 
-  /* Dégradé crème et vert pâle du haut de page. */
-  --hero-from: #f5f6ee;
+  /* Haut de page : blanc uni. */
+  --hero-from: #ffffff;
   --hero-to: #ffffff;
 }
 
@@ -115,7 +116,7 @@
     @apply font-semibold tracking-tight;
   }
   a:hover {
-    @apply text-brand;
+    @apply text-muted-foreground;
   }
   :focus-visible {
     outline: 2px solid var(--ring);

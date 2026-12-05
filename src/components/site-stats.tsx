@@ -31,7 +31,7 @@ export function SiteStats() {
           <div
             key={item.label}
             className={cn(
-              "flex flex-col rounded-2xl bg-card px-5 py-4 shadow-[0_4px_20px_-8px_rgba(58,61,59,0.18)] ring-1 ring-border",
+              "flex flex-col rounded-2xl bg-card px-5 py-4 ring-1 ring-border",
               i === 0 && "col-span-2 sm:col-span-1",
             )}
           >

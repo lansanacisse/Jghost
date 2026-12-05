@@ -3,6 +3,10 @@ import { expect, test, type Page } from "@playwright/test";
 const count = (page: Page) => page.locator("#resultats");
 const results = (page: Page) => page.getByRole("list", { name: "Offres signalées" }).locator("> li");
 const box = (page: Page, name: string | RegExp) => page.getByRole("checkbox", { name });
+/** Les rubriques du panneau « Affiner la recherche » sont repliées au chargement. */
+const open = async (page: Page, ...titles: string[]) => {
+  for (const title of titles) await page.locator("summary", { hasText: title }).click();
+};
 
 test.describe("Accueil : recherche", () => {
   test("présente l'introduction, la barre de recherche et tous les signalements", async ({ page }) => {
@@ -53,6 +57,9 @@ test.describe("Accueil : recherche avancée", () => {
     for (const title of ["Motif", "Lieu", "Type de contrat", "Secteur"]) {
       await expect(panel.locator("summary", { hasText: title })).toBeVisible();
     }
+    await expect(panel.locator("details[open]")).toHaveCount(0);
+    await expect(box(page, "Paris (2)")).toBeHidden();
+    await open(page, "Motif", "Lieu");
     await expect(box(page, "Paris (2)")).toBeVisible();
     await expect(box(page, "Job fantôme (3)")).toBeVisible();
     for (const removed of ["Taille de l'entreprise", "Statut", "Signalé depuis", "Autres critères"]) {
@@ -66,6 +73,7 @@ test.describe("Accueil : recherche avancée", () => {
   test("propose tous les types de contrat, dans l'ordre", async ({ page }) => {
     await page.goto("./");
     await expect(page.locator("main")).not.toContainText("Non précisé");
+    await open(page, "Type de contrat");
     const contracts = page.locator("details", { has: page.locator("summary", { hasText: "Type de contrat" }) }).getByRole("checkbox");
     await expect(contracts).toHaveCount(6);
     for (const [i, name] of ["CDI (5)", "CDD (1)", "Intérim (0)", "Alternance (0)", "Stage (0)", "Freelance (0)"].entries()) {
@@ -78,6 +86,7 @@ test.describe("Accueil : recherche avancée", () => {
 
   test("additionne les valeurs d'une rubrique et croise les rubriques", async ({ page }) => {
     await page.goto("./");
+    await open(page, "Lieu", "Type de contrat");
     await box(page, /^Paris/).click();
     await box(page, /^Lyon/).click();
     await expect(count(page)).toContainText("3 offres sur 7");
@@ -102,12 +111,13 @@ test.describe("Accueil : recherche avancée", () => {
 
   test("filtre par contrat et par secteur", async ({ page }) => {
     await page.goto("./");
+    await open(page, "Type de contrat");
     await box(page, /^CDD/).click();
     await expect(results(page)).toHaveCount(1);
     await expect(results(page)).toContainText("Comptable fournisseurs");
     await box(page, /^CDD/).click();
 
-    await page.locator("summary", { hasText: "Secteur" }).click();
+    await open(page, "Secteur");
     await box(page, /^Transport et logistique/).click();
     await expect(count(page)).toContainText("2 offres sur 7");
   });
@@ -150,6 +160,7 @@ test.describe("Accueil : petit écran", () => {
     await expect(page.getByRole("complementary", { name: "Affiner la recherche" })).toBeHidden();
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await open(page, "Lieu");
     await box(page, /^Paris/).click();
     await expect(count(page)).toContainText("2 offres sur 7");
     await expect(page.getByRole("button", { name: "Affiner la recherche (1)" })).toBeVisible();

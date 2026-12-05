@@ -65,7 +65,7 @@ function toParams(q: ExplorerQuery): string {
 
 /** Rubrique dépliable du panneau « Affiner la recherche ». */
 function Section({ title, selected = 0, defaultOpen = false, children }: { title: string; selected?: number; defaultOpen?: boolean; children: React.ReactNode }) {
-  // Ouverte au chargement si elle est utile ; ensuite, seul l'utilisateur la plie ou la déplie.
+  // Repliée au chargement, sauf si un critère y est coché ; ensuite, seul l'utilisateur la plie ou la déplie.
   const [initiallyOpen] = useState(defaultOpen || selected > 0);
   return (
     <details open={initiallyOpen || undefined} className="group border-b border-border">
@@ -174,7 +174,7 @@ export function Explorer({ intro, media, afterHero }: { intro?: React.ReactNode;
             <form
               role="search"
               aria-label="Rechercher une offre signalée"
-              className="grid rounded-xl bg-card shadow-[0_12px_40px_-12px_rgba(58,61,59,0.25)] sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto] sm:items-center md:grid-cols-1 xl:-mr-24 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_auto]"
+              className="grid rounded-xl bg-card ring-1 ring-input sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto] sm:items-center md:grid-cols-1 xl:-mr-24 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_auto]"
               onSubmit={(e) => {
                 e.preventDefault();
                 update({ query: draft.query, where: draft.where });
@@ -248,13 +248,13 @@ export function Explorer({ intro, media, afterHero }: { intro?: React.ReactNode;
               )}
             </div>
 
-            <Section title="Motif" selected={q.cats.length} defaultOpen>
+            <Section title="Motif" selected={q.cats.length}>
               {CATEGORIES.map((c) => option("cats", c.code, c.label))}
             </Section>
-            <Section title="Lieu" selected={q.cities.length} defaultOpen>
+            <Section title="Lieu" selected={q.cities.length}>
               {cities.map((c) => option("cities", c, c))}
             </Section>
-            <Section title="Type de contrat" selected={q.contracts.length} defaultOpen>
+            <Section title="Type de contrat" selected={q.contracts.length}>
               {CONTRACTS.map((c) => option("contracts", c, c))}
             </Section>
             <Section title="Secteur" selected={q.sectors.length}>

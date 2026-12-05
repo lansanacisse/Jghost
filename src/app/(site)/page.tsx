@@ -19,7 +19,7 @@ const intro = (
 /** Photo du haut de page, décalée sur un cadre vert comme sur la maquette. Masquée sur mobile et petite tablette. */
 const media = (
   <div className="relative hidden w-full pt-6 pl-6 md:block lg:pt-8 lg:pl-8">
-    <div aria-hidden="true" className="absolute top-0 right-8 bottom-16 left-0 rounded-[2.25rem] border-2 border-brand-bright/45 lg:right-12 lg:bottom-24 lg:rounded-[2.75rem]" />
+    <div aria-hidden="true" className="absolute top-0 right-8 bottom-16 left-0 rounded-[2.25rem] border border-foreground/15 lg:right-12 lg:bottom-24 lg:rounded-[2.75rem]" />
     <Image
       src={heroImage}
       alt="Deux collègues se tapent dans la main devant un ordinateur portable"

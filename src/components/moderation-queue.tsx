@@ -90,7 +90,7 @@ export function ModerationQueue() {
       .catch(() => setSession(null));
   }, [store]);
 
-  if (session === undefined) return <p className="text-muted-foreground">Chargement…</p>;
+  if (session === undefined) return <p className="py-20 text-center text-muted-foreground">Chargement…</p>;
   if (!session) return <SignIn onSignedIn={setSession} />;
   return (
     <Dashboard
@@ -130,45 +130,47 @@ function SignIn({ onSignedIn }: { onSignedIn: (s: { email: string }) => void }) 
   };
 
   return (
-    <section aria-labelledby="login-title" className="max-w-[420px] rounded-2xl bg-card p-6 ring-1 ring-border sm:p-8">
-      <h2 id="login-title" className="mb-2 text-xl font-bold">
-        Connexion modérateur
-      </h2>
-      <p className="mb-6 text-muted-foreground">Accès réservé aux comptes autorisés.</p>
-      <form noValidate onSubmit={submit} className="flex flex-col gap-4">
-        <div>
-          <Label htmlFor="login-email">E-mail</Label>
-          <Input ref={emailRef} id="login-email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />
-        </div>
-        <div>
-          <Label htmlFor="login-password">Mot de passe</Label>
-          <Input
-            id="login-password"
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-        </div>
-        {error && (
-          <p role="alert" className="text-[15px] text-contested">
-            {error}
-          </p>
+    <div className="flex min-h-[calc(100svh-14rem)] items-center justify-center">
+      <section aria-labelledby="login-title" className="w-full max-w-[420px] rounded-2xl bg-card p-6 ring-1 ring-border sm:p-8">
+        <h1 id="login-title" className="mb-2 font-sans text-2xl font-bold">
+          Connexion modérateur
+        </h1>
+        <p className="mb-6 text-muted-foreground">Accès réservé aux comptes autorisés.</p>
+        <form noValidate onSubmit={submit} className="flex flex-col gap-4">
+          <div>
+            <Label htmlFor="login-email">E-mail</Label>
+            <Input ref={emailRef} id="login-email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />
+          </div>
+          <div>
+            <Label htmlFor="login-password">Mot de passe</Label>
+            <Input
+              id="login-password"
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </div>
+          {error && (
+            <p role="alert" className="text-[15px] text-contested">
+              {error}
+            </p>
+          )}
+          <Button type="submit" disabled={busy} className="w-full">
+            {busy ? "Connexion…" : "Se connecter"}
+          </Button>
+        </form>
+        {store.mode === "demo" && (
+          <Alert className="mt-8">
+            <p className="mb-1 font-semibold text-foreground">Base de données non branchée</p>
+            <p>
+              Les données restent pour l&apos;instant dans ce navigateur. Compte d&apos;essai :{" "}
+              <span className="font-mono">{DEMO_MODERATOR.email}</span>, mot de passe <span className="font-mono">{DEMO_MODERATOR.password}</span>.
+            </p>
+          </Alert>
         )}
-        <Button type="submit" disabled={busy} className="self-start">
-          {busy ? "Connexion…" : "Se connecter"}
-        </Button>
-      </form>
-      {store.mode === "demo" && (
-        <Alert className="mt-8">
-          <p className="mb-1 font-semibold text-foreground">Base de données non branchée</p>
-          <p>
-            Les données restent pour l&apos;instant dans ce navigateur. Compte d&apos;essai :{" "}
-            <span className="font-mono">{DEMO_MODERATOR.email}</span>, mot de passe <span className="font-mono">{DEMO_MODERATOR.password}</span>.
-          </p>
-        </Alert>
-      )}
-    </section>
+      </section>
+    </div>
   );
 }
 
@@ -216,6 +218,7 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
 
   return (
     <>
+      <h1 className="mb-4 text-[clamp(32px,5vw,42px)] leading-tight">Espace modération</h1>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-b border-border">
         <div role="group" aria-label="Filtrer la file" className="-mb-px flex flex-wrap gap-x-1">
           {TABS.map((t) => (
