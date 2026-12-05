@@ -41,6 +41,11 @@ describe("étape Détails", () => {
     expect(fields).toEqual(["title", "motif", "desc", "accepted"]);
   });
 
+  it("accepte un e-mail vide mais refuse un e-mail mal formé", () => {
+    expect(validateDetails({ ...valid, email: "" }, TODAY)).toEqual([]);
+    expect(validateDetails({ ...valid, email: "pas-un-mail" }, TODAY).map((e) => e.field)).toEqual(["email"]);
+  });
+
   it("demande le type de contrat", () => {
     expect(validateDetails({ ...valid, contract: "" }, TODAY).map((e) => e.field)).toEqual(["contract"]);
   });

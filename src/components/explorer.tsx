@@ -9,7 +9,7 @@ import { ReportCard } from "@/components/report-row";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { NativeSelect } from "@/components/ui/native-select";
-import { CATEGORIES, CONTRACT_TYPES, REPORTS, isCategoryCode, type ContractType } from "@/lib/data";
+import { CATEGORIES, CONTRACT_TYPES, REPORTS, isCategoryCode, type ContractType, type Report } from "@/lib/data";
 import {
   EMPTY_QUERY,
   activeFilterCount,
@@ -20,10 +20,12 @@ import {
   type ExplorerQuery,
   type SortKey,
 } from "@/lib/reports";
+import { getStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
-// Lieux et secteurs : uniquement les valeurs présentes dans les signalements publiés.
+// Lieux et secteurs : uniquement les valeurs présentes dans les signalements publiés (calculées plus bas).
 // Types de contrat : liste complète, pour que chacun soit visible même sans offre correspondante.
+// Les adresses partagées sont lues avec les valeurs des signalements de démonstration, connues au chargement.
 const CITIES = cityOptions(REPORTS);
 const SECTORS = sectorOptions(REPORTS);
 const CONTRACTS = CONTRACT_TYPES;
@@ -109,8 +111,25 @@ export function Explorer({ intro, media, afterHero }: { intro?: React.ReactNode;
   // La barre de recherche n'est appliquée qu'à l'envoi du formulaire.
   const [draft, setDraft] = useState({ query: q.query, where: q.where });
   const [panelOpen, setPanelOpen] = useState(false);
+  // Signalements de démonstration à l'export, puis liste à jour lue dans la couche de données.
+  const [all, setAll] = useState<Report[]>(REPORTS);
 
-  const rows = useMemo(() => selectReports(REPORTS, q), [q]);
+  useEffect(() => {
+    let alive = true;
+    getStore()
+      .listPublished()
+      .then((list) => alive && setAll(list))
+      .catch(() => {
+        /* en cas d'échec, on garde les signalements affichés */
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const cities = useMemo(() => cityOptions(all), [all]);
+  const sectors = useMemo(() => sectorOptions(all), [all]);
+  const rows = useMemo(() => selectReports(all, q), [all, q]);
   const active = activeFilterCount(q);
   const update = (patch: Partial<ExplorerQuery>) => setQ((s) => ({ ...s, ...patch }));
 
@@ -126,7 +145,7 @@ export function Explorer({ intro, media, afterHero }: { intro?: React.ReactNode;
     <Option
       key={value}
       label={label}
-      count={facetCount(REPORTS, q, { [key]: [value] })}
+      count={facetCount(all, q, { [key]: [value] })}
       checked={(q[key] as string[]).includes(value)}
       onChange={(on) => toggleIn(key, value, on)}
     />
@@ -233,13 +252,13 @@ export function Explorer({ intro, media, afterHero }: { intro?: React.ReactNode;
               {CATEGORIES.map((c) => option("cats", c.code, c.label))}
             </Section>
             <Section title="Lieu" selected={q.cities.length} defaultOpen>
-              {CITIES.map((c) => option("cities", c, c))}
+              {cities.map((c) => option("cities", c, c))}
             </Section>
             <Section title="Type de contrat" selected={q.contracts.length} defaultOpen>
               {CONTRACTS.map((c) => option("contracts", c, c))}
             </Section>
             <Section title="Secteur" selected={q.sectors.length}>
-              {SECTORS.map((c) => option("sectors", c, c))}
+              {sectors.map((c) => option("sectors", c, c))}
             </Section>
           </aside>
         </div>
@@ -252,7 +271,7 @@ export function Explorer({ intro, media, afterHero }: { intro?: React.ReactNode;
             <p id="resultats" tabIndex={-1} aria-live="polite" className="min-h-11 content-center text-sm text-muted-foreground outline-none">
               <span className="text-foreground">
                 {rows.length} {rows.length > 1 ? "offres" : "offre"}
-                {rows.length === REPORTS.length ? " signalées au total" : ` sur ${REPORTS.length} au total`}
+                {rows.length === all.length ? " signalées au total" : ` sur ${all.length} au total`}
               </span>
               {searched && <> pour « {searched} »</>}
             </p>

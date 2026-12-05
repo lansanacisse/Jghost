@@ -1,5 +1,5 @@
 // Données de démonstration : entreprises et signalements fictifs.
-// À remplacer par les appels à l'API (Supabase) lors du développement du MVP.
+// Signalements publiés de démonstration ; les dossiers de modération sont dans src/lib/store/demo-seed.ts.
 
 export type CategoryCode = "GHOST" | "REPOST" | "BAIT" | "FRAUD";
 export type ReportStatus = "PUBLISHED" | "CONTESTED" | "NEEDS_INFO" | "PENDING" | "REJECTED";
@@ -30,7 +30,8 @@ export interface Report {
   /** Type de contrat normalisé, utilisé par les filtres. */
   contractType: ContractType;
   sector: string;
-  size: CompanySize;
+  /** Taille de l'entreprise, inconnue tant que la modération ne l'a pas renseignée. */
+  size: CompanySize | null;
   platform: string;
   platforms: string;
   cat: CategoryCode;
@@ -46,21 +47,6 @@ export interface Report {
   observations: { kind: ObservationKind; text: string }[];
   history: { date: string; event: string }[];
   reply: { date: string; text: string } | null;
-}
-
-export interface QueueItem {
-  id: string;
-  cat: CategoryCode;
-  status: ReportStatus;
-  title: string;
-  company: string;
-  platform: string;
-  age: string;
-  dupes: string;
-  evidence: string;
-  desc: string;
-  ai: string;
-  log: string[];
 }
 
 export const CATEGORIES: Category[] = [
@@ -200,15 +186,12 @@ export const REPORTS: Report[] = RAW_REPORTS.map((r) => {
   return { ...r, ...company };
 });
 
-export const QUEUE: QueueItem[] = [
-  { id: "GJ-01907", cat: "REPOST", status: "PENDING", title: "Data Analyst confirmé (H/F)", company: "Altamira Conseil", platform: "LinkedIn", age: "il y a 12 min", dupes: "GJ-01842 (similarité 0,94), GJ-01611 (0,81, à vérifier)", evidence: "1 capture d’écran", desc: "Annonce vue en janvier, mars et juin. Candidature en mars sans réponse ; même descriptif republié sous une nouvelle URL.", ai: "Rapprochement probable avec GJ-01842 : même entreprise, titre identique, descriptif similaire à 94 %.", log: ["28/11 06:42 : reçu, soumission utilisateur", "28/11 06:42 : contrôle automatique conforme"] },
-  { id: "GJ-01903", cat: "FRAUD", status: "PENDING", title: "Télétravail – saisie de données", company: "Solvane Services", platform: "Leboncoin", age: "il y a 1 h", dupes: "GJ-01809 (0,88, à vérifier)", evidence: "2 captures, 1 échange d’e-mails", desc: "Le recruteur demande un paiement pour un « kit de démarrage » avant tout entretien.", ai: "Le motif FRAUD est cohérent avec la demande de paiement préalable décrite.", log: ["28/11 05:51 : reçu, soumission utilisateur"] },
-  { id: "GJ-01899", cat: "GHOST", status: "NEEDS_INFO", title: "Chargé·e de recrutement", company: "Brivane Logistique", platform: "Indeed", age: "il y a 1 j", dupes: "GJ-01830 (0,77, à vérifier)", evidence: "Aucun", desc: "Offre en ligne depuis plus de 6 mois selon l’utilisateur.", ai: "Date de première observation non justifiée.", log: ["27/11 : reçu", "27/11 : justificatif demandé"] },
-  { id: "GJ-01894", cat: "BAIT", status: "CONTESTED", title: "Assistant·e commercial·e", company: "Maison Ondine", platform: "HelloWork", age: "il y a 3 j", dupes: "Aucun", evidence: "1 capture", desc: "Poste présenté comme un CDI ; l’entretien portait sur un statut d’auto-entrepreneur.", ai: "Contestation reçue d’un représentant, identité en cours de vérification.", log: ["25/11 : publié", "27/11 : contesté, demande de rectification"] },
-];
-
 export const sizeLabel = (code: CompanySize): string => SIZES.find((s) => s.code === code)?.label ?? code;
 export const catLabel = (code: CategoryCode): string => CATEGORIES.find((c) => c.code === code)?.label ?? code;
 export const findReport = (id: string): Report | undefined => REPORTS.find((r) => r.id === id);
+
+/** Adresse de la fiche : page statique pour les signalements de démonstration, page dynamique pour les autres. */
+export const reportHref = (id: string): string =>
+  REPORTS.some((r) => r.id === id) ? `/signalements/${id}/` : `/signalement/?id=${encodeURIComponent(id)}`;
 export const isCategoryCode = (value: string | null): value is CategoryCode =>
   value !== null && CATEGORIES.some((c) => c.code === value);

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { getStore } from "@/lib/store";
 import { isValidEmail } from "@/lib/validation";
 
 /** Confirmations communautaires (compteurs dérivés du nombre d'observations). */
@@ -73,9 +74,11 @@ const TITLES: Record<Mode, string> = {
 };
 
 /** Droit de réponse et demande de rectification, en pied de fiche. */
-export function CompanyResponse() {
+export function CompanyResponse({ reportId }: { reportId: string }) {
   const [mode, setMode] = useState<Mode | null>(null);
   const [done, setDone] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState("");
   const [email, setEmail] = useState("");
   const [msg, setMsg] = useState("");
   const [error, setError] = useState<{ field: "email" | "msg"; text: string } | null>(null);
@@ -95,8 +98,9 @@ export function CompanyResponse() {
     setError(null);
   };
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSendError("");
     if (!isValidEmail(email)) {
       setError({ field: "email", text: "Indiquez une adresse e-mail valide." });
       emailRef.current?.focus();
@@ -107,8 +111,16 @@ export function CompanyResponse() {
       msgRef.current?.focus();
       return;
     }
-    close();
-    setDone(true);
+    setSending(true);
+    try {
+      await getStore().submitCompanyRequest({ reportId, kind: mode ?? "claim", email, message: msg });
+      close();
+      setDone(true);
+    } catch (err) {
+      setSendError(err instanceof Error ? err.message : "L'envoi a échoué.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -160,11 +172,11 @@ export function CompanyResponse() {
             />
           </div>
           <p id="r-error" role="alert" className="text-[13px] text-contested">
-            {error?.text}
+            {error?.text || sendError}
           </p>
           <div className="flex flex-wrap gap-2">
-            <Button type="submit" size="sm">
-              Envoyer
+            <Button type="submit" size="sm" disabled={sending}>
+              {sending ? "Envoi…" : "Envoyer"}
             </Button>
             <Button type="button" variant="outline" size="sm" onClick={close}>
               Annuler

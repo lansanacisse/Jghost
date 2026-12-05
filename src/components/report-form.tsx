@@ -11,26 +11,19 @@ import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
-import { CATEGORIES, CONTRACT_TYPES } from "@/lib/data";
+import { CATEGORIES, CONTRACT_TYPES, reportHref, type CategoryCode, type ContractType } from "@/lib/data";
+import { getStore } from "@/lib/store";
+import { findDuplicates } from "@/lib/store/mapping";
 import { cn } from "@/lib/utils";
-import {
-  KNOWN_PLATFORMS,
-  MAX_FILE_SIZE,
-  MIN_DESC,
-  hostOf,
-  todayIso,
-  validateDetails,
-  type DetailsField,
-} from "@/lib/validation";
+import { KNOWN_PLATFORMS, MIN_DESC, hostOf, todayIso, validateDetails, type DetailsField } from "@/lib/validation";
 
 type Step = 1 | 2 | 3;
 const STEPS = ["Lien", "Détails", "Envoi"] as const;
 const EXTRACT_DELAY = 900; // simule l'appel au service d'extraction
 const URL_HELP =
   "Nous pré-remplissons le titre, l'entreprise et la plateforme quand la page le permet. Aucune protection d'accès n'est contournée.";
-const FILE_HELP = "PNG, JPG ou PDF, 5 Mo maximum. Seuls les éléments validés par la modération sont publiés.";
 
-const EMPTY = { title: "", company: "", contract: "", city: "", platform: "", pub: "", last: "", motif: "", desc: "", exp: "", accepted: false };
+const EMPTY = { title: "", company: "", contract: "", city: "", platform: "", pub: "", last: "", motif: "", desc: "", exp: "", email: "", accepted: false };
 
 export function ReportForm() {
   const [step, setStep] = useState<Step>(1);
@@ -40,7 +33,9 @@ export function ReportForm() {
   const [matched, setMatched] = useState(false);
   const [host, setHost] = useState("");
   const [d, setD] = useState(EMPTY);
-  const [fileHelp, setFileHelp] = useState({ text: FILE_HELP, error: false });
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState("");
+  const [result, setResult] = useState<{ id: string; duplicate: string | null } | null>(null);
   const [errors, setErrors] = useState<{ field: DetailsField; message: string }[]>([]);
   const [today, setToday] = useState("");
 
@@ -48,7 +43,6 @@ export function ReportForm() {
   const titleRef = useRef<HTMLInputElement>(null);
   const errorsRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef<HTMLHeadingElement>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -88,16 +82,43 @@ export function ReportForm() {
     }, EXTRACT_DELAY);
   };
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSendError("");
     const found = validateDetails(d, today || todayIso());
     setErrors(found);
     if (found.length) {
       setTimeout(() => errorsRef.current?.focus(), 0);
       return;
     }
-    setStep(3);
-    setTimeout(() => doneRef.current?.focus(), 0);
+    setSending(true);
+    try {
+      const store = getStore();
+      const { id } = await store.submitReport({
+        url,
+        title: d.title,
+        company: d.company,
+        contract: d.contract as ContractType,
+        city: d.city,
+        platform: d.platform,
+        pub: d.pub,
+        last: d.last,
+        motif: d.motif as CategoryCode,
+        desc: d.desc,
+        exp: d.exp,
+        email: d.email,
+      });
+      // Une annonce déjà publiée qui semble correspondre : la modération vérifiera le rapprochement.
+      const published = await store.listPublished().catch(() => []);
+      const duplicate = findDuplicates({ id, company: d.company, title: d.title }, published)[0]?.id ?? null;
+      setResult({ id, duplicate });
+      setStep(3);
+      setTimeout(() => doneRef.current?.focus(), 0);
+    } catch (err) {
+      setSendError(err instanceof Error ? err.message : "L'envoi a échoué. Réessayez dans quelques instants.");
+    } finally {
+      setSending(false);
+    }
   };
 
   const restart = () => {
@@ -105,7 +126,7 @@ export function ReportForm() {
     setD(EMPTY);
     setErrors([]);
     setMatched(false);
-    setFileHelp({ text: FILE_HELP, error: false });
+    setResult(null);
     setStep(1);
     setTimeout(() => urlRef.current?.focus(), 0);
   };
@@ -241,27 +262,18 @@ export function ReportForm() {
             <Textarea id="exp" rows={3} placeholder="Date de candidature, réponse reçue ou non" value={d.exp} onChange={(e) => set("exp", e.target.value)} />
           </Field>
 
-          <Field id="file" label="Capture d'écran ou justificatif" optional="facultatif, stockage privé">
+          <Field id="email" label="E-mail pour vous recontacter" optional="facultatif, jamais publié">
             <Input
-              ref={fileRef}
-              id="file"
-              type="file"
-              accept="image/png,image/jpeg,application/pdf"
-              aria-describedby="file-help"
-              aria-invalid={fileHelp.error || undefined}
-              className="h-auto py-2.5"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                if (!f) return setFileHelp({ text: FILE_HELP, error: false });
-                if (f.size > MAX_FILE_SIZE) {
-                  e.target.value = "";
-                  return setFileHelp({ text: "Fichier trop lourd : 5 Mo maximum.", error: true });
-                }
-                setFileHelp({ text: `Fichier joint : ${f.name}`, error: false });
-              }}
+              id="email"
+              type="email"
+              autoComplete="email"
+              aria-describedby="email-help"
+              aria-invalid={invalid("email")}
+              value={d.email}
+              onChange={(e) => set("email", e.target.value)}
             />
-            <p id="file-help" className={cn("mt-1.5 text-[13px]", fileHelp.error ? "text-contested" : "text-muted-foreground")}>
-              {fileHelp.text}
+            <p id="email-help" className="mt-1.5 text-[13px] text-muted-foreground">
+              Utile si la modération a besoin d&apos;un justificatif (capture datée, échange d&apos;e-mails).
             </p>
           </Field>
 
@@ -284,8 +296,15 @@ export function ReportForm() {
             </Alert>
           )}
 
+          {sendError && (
+            <p role="alert" className="text-[15px] text-contested">
+              {sendError}
+            </p>
+          )}
           <div className="flex flex-wrap gap-3">
-            <Button type="submit">Envoyer à la modération</Button>
+            <Button type="submit" disabled={sending}>
+              {sending ? "Envoi en cours…" : "Envoyer à la modération"}
+            </Button>
             <Button
               type="button"
               variant="outline"
@@ -307,17 +326,19 @@ export function ReportForm() {
             Signalement reçu
           </h2>
           <p className="mb-2 text-muted-foreground">
-            Référence <span className="font-mono text-foreground">GJ-01907</span>, statut : en attente de modération.
+            Référence <span className="font-mono text-foreground">{result?.id}</span>, statut : en attente de modération.
           </p>
           <p className="mb-6 text-muted-foreground">
-            {matched
-              ? "Une annonce déjà signalée semble correspondre (GJ-01842). La modération vérifiera le rapprochement."
-              : "Un modérateur peut vous demander des justificatifs par e-mail."}
+            {result?.duplicate
+              ? `Une annonce déjà signalée semble correspondre (${result.duplicate}). La modération vérifiera le rapprochement.`
+              : d.email.trim()
+                ? "Un modérateur peut vous demander des justificatifs par e-mail."
+                : "Il sera publié s'il est validé par la modération."}
           </p>
           <div className="flex flex-wrap gap-3">
-            {matched && (
+            {result?.duplicate && (
               <Button asChild>
-                <Link href="/signalements/GJ-01842/">Voir l&apos;annonce déjà signalée</Link>
+                <Link href={reportHref(result.duplicate)}>Voir l&apos;annonce déjà signalée</Link>
               </Button>
             )}
             <Button type="button" variant="outline" onClick={restart}>

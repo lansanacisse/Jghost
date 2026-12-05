@@ -16,7 +16,8 @@ export const frDate = (iso: string): string => iso.split("-").reverse().join("/"
 
 export type SortKey = "date" | "obs";
 /** Valeurs distinctes présentes dans les données, triées : seules les options qui donnent des résultats sont proposées. */
-const distinct = <T extends string>(values: T[]): T[] => [...new Set(values)].sort((a, b) => a.localeCompare(b, "fr"));
+/** Valeurs distinctes non vides, triées (une ville ou un secteur non renseigné n'est pas proposé). */
+const distinct = <T extends string>(values: T[]): T[] => [...new Set(values)].filter(Boolean).sort((a, b) => a.localeCompare(b, "fr"));
 
 export const cityOptions = (reports: Report[]): string[] => distinct(reports.map((r) => r.city));
 export const sectorOptions = (reports: Report[]): string[] => distinct(reports.map((r) => r.sector));

@@ -1,5 +1,4 @@
 export const MIN_DESC = 30;
-export const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 export const isValidEmail = (value: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 
@@ -33,9 +32,11 @@ export interface ReportDetails {
   motif: string;
   desc: string;
   accepted: boolean;
+  /** Contact facultatif ; s'il est rempli, il doit être valide. */
+  email?: string;
 }
 
-export type DetailsField = "title" | "company" | "contract" | "pub" | "last" | "motif" | "desc" | "accepted";
+export type DetailsField = "title" | "company" | "contract" | "pub" | "last" | "motif" | "desc" | "email" | "accepted";
 
 /** Erreurs de l'étape « Détails », dans l'ordre d'affichage. `today` au format AAAA-MM-JJ. */
 export function validateDetails(d: ReportDetails, today: string): { field: DetailsField; message: string }[] {
@@ -48,6 +49,7 @@ export function validateDetails(d: ReportDetails, today: string): { field: Detai
     errors.push({ field: "last", message: "La dernière observation doit être postérieure à la publication et non future." });
   if (!d.motif) errors.push({ field: "motif", message: "Choisissez le motif du signalement." });
   if (d.desc.trim().length < MIN_DESC) errors.push({ field: "desc", message: `Décrivez les faits en ${MIN_DESC} caractères minimum.` });
+  if (d.email?.trim() && !isValidEmail(d.email)) errors.push({ field: "email", message: "Indiquez une adresse e-mail valide, ou laissez le champ vide." });
   if (!d.accepted) errors.push({ field: "accepted", message: "Cochez l'attestation et l'acceptation des conditions." });
   return errors;
 }

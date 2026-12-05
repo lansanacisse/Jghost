@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 
 import { ContactEmail, LegalPage, LegalSection, Value } from "@/components/legal-page";
 import { LEGAL } from "@/lib/legal";
+import { SUPABASE_URL } from "@/lib/store";
+
+/** Le texte suit la configuration du site publié : base Supabase branchée ou non (lue au build). */
+const DATABASE = Boolean(SUPABASE_URL);
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité",
@@ -56,10 +60,20 @@ export default function ConfidentialitePage() {
       </LegalSection>
 
       <LegalSection id="aujourdhui" title="Ce que fait le site aujourd'hui">
-        <p>
-          Les formulaires vérifient les champs dans votre navigateur mais{" "}
-          <strong>n&apos;envoient ni n&apos;enregistrent aucune donnée</strong>. Le site :
-        </p>
+        {DATABASE ? (
+          <p>
+            Les signalements et les demandes des entreprises envoyés depuis le site sont enregistrés dans une base de données
+            hébergée par Supabase, Inc. (sous-traitant), dans la région <Value value={LEGAL.databaseRegion} />. Seules les
+            informations sur l&apos;annonce publiées après modération sont visibles ; l&apos;adresse électronique et
+            l&apos;expérience de candidature ne sont accessibles qu&apos;à la modération. Le site :
+          </p>
+        ) : (
+          <p>
+            Les formulaires <strong>n&apos;envoient aucune donnée</strong> : vos saisies sont conservées uniquement dans le
+            stockage local de votre navigateur, pour faire fonctionner le parcours, et s&apos;effacent quand vous supprimez les
+            données du site dans votre navigateur. Le site :
+          </p>
+        )}
         <ul>
           <li>ne dépose aucun cookie et n&apos;utilise aucun traceur ni outil de mesure d&apos;audience ;</li>
           <li>sert ses polices de caractères lui-même, sans appel à un service tiers ;</li>

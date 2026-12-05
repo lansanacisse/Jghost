@@ -13,6 +13,8 @@ export interface LegalInfo {
   host: { name: string; address: string; phone: string; website: string };
   /** Date de dernière mise à jour des documents (ISO). */
   updatedAt: string;
+  /** Région d'hébergement de la base Supabase (ex. « Union européenne (Francfort) »), à renseigner au branchement. */
+  databaseRegion: string | null;
 }
 
 export const LEGAL: LegalInfo = {
@@ -28,6 +30,7 @@ export const LEGAL: LegalInfo = {
     website: "https://pages.github.com",
   },
   updatedAt: "2026-12-04",
+  databaseRegion: "Union européenne (Irlande)",
 };
 
 export const LEGAL_PAGES = [
