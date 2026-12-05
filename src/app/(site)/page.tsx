@@ -10,8 +10,8 @@ const intro = (
       <span className="block">Ne postulez pas</span> <span className="block text-brand-bright">dans le vide.</span>
     </h1>
     <p className="mb-6 max-w-[520px] text-[17px] text-muted-foreground">
-      Toutes les offres ne disent pas tout. Consultez les signalements, découvrez les observations d&apos;autres candidats et
-      identifiez les annonces qui méritent une attention particulière.
+      Consultez les observations de candidats, repérez les annonces qui interrogent et contribuez à rendre le marché de
+      l&apos;emploi plus transparent.
     </p>
   </>
 );
