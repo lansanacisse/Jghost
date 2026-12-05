@@ -9,12 +9,11 @@ import { ReportCard } from "@/components/report-row";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { NativeSelect } from "@/components/ui/native-select";
-import { CATEGORIES, REPORTS, isCategoryCode, type ContractType } from "@/lib/data";
+import { CATEGORIES, CONTRACT_TYPES, REPORTS, isCategoryCode, type ContractType } from "@/lib/data";
 import {
   EMPTY_QUERY,
   activeFilterCount,
   cityOptions,
-  contractOptions,
   facetCount,
   sectorOptions,
   selectReports,
@@ -23,10 +22,11 @@ import {
 } from "@/lib/reports";
 import { cn } from "@/lib/utils";
 
-// Options proposées : uniquement les valeurs présentes dans les signalements publiés.
+// Lieux et secteurs : uniquement les valeurs présentes dans les signalements publiés.
+// Types de contrat : liste complète, pour que chacun soit visible même sans offre correspondante.
 const CITIES = cityOptions(REPORTS);
 const SECTORS = sectorOptions(REPORTS);
-const CONTRACTS = contractOptions(REPORTS);
+const CONTRACTS = CONTRACT_TYPES;
 
 type ListKey = "cats" | "cities" | "sectors" | "contracts";
 
