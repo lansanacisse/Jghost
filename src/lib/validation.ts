@@ -26,6 +26,8 @@ export const KNOWN_PLATFORMS: Record<string, string> = {
 export interface ReportDetails {
   title: string;
   company: string;
+  /** Type de contrat annoncé (une valeur de CONTRACT_TYPES). */
+  contract: string;
   pub: string;
   last: string;
   motif: string;
@@ -33,13 +35,14 @@ export interface ReportDetails {
   accepted: boolean;
 }
 
-export type DetailsField = "title" | "company" | "pub" | "last" | "motif" | "desc" | "accepted";
+export type DetailsField = "title" | "company" | "contract" | "pub" | "last" | "motif" | "desc" | "accepted";
 
 /** Erreurs de l'étape « Détails », dans l'ordre d'affichage. `today` au format AAAA-MM-JJ. */
 export function validateDetails(d: ReportDetails, today: string): { field: DetailsField; message: string }[] {
   const errors: { field: DetailsField; message: string }[] = [];
   if (!d.title.trim()) errors.push({ field: "title", message: "Indiquez l'intitulé du poste." });
   if (!d.company.trim()) errors.push({ field: "company", message: "Indiquez le nom de l'entreprise." });
+  if (!d.contract) errors.push({ field: "contract", message: "Choisissez le type de contrat." });
   if (d.pub && d.pub > today) errors.push({ field: "pub", message: "La date de publication ne peut pas être dans le futur." });
   if (d.last && (d.last > today || (d.pub && d.last < d.pub)))
     errors.push({ field: "last", message: "La dernière observation doit être postérieure à la publication et non future." });
