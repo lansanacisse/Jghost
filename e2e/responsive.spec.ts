@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
+// Petits et grands mobiles, tablettes portrait et paysage, portables et grands écrans.
+const WIDTHS = [320, 360, 390, 430, 768, 820, 1024, 1280, 1366, 1440, 1920];
 const PAGES = [
   "./",
   "signalements/GJ-01842/",
@@ -38,6 +39,28 @@ for (const width of WIDTHS) {
         const box = await page.getByLabel(label).boundingBox();
         expect(box?.height ?? 0, label).toBeGreaterThanOrEqual(40);
         expect((box?.x ?? 0) + (box?.width ?? 0), `${label} dans l'écran`).toBeLessThanOrEqual(width);
+      }
+    });
+
+    test("accueil : photo masquée sur mobile, affichée à partir de la tablette", async ({ page }) => {
+      await page.goto("./");
+      const photo = page.getByRole("img", { name: "Deux collègues se tapent dans la main devant un ordinateur portable" });
+      if (width < 768) await expect(photo).toBeHidden();
+      else await expect(photo).toBeVisible();
+    });
+
+    test("accueil : textes d'aide de la recherche lisibles en entier", async ({ page }) => {
+      await page.goto("./");
+      for (const label of ["Offre, entreprise ou plateforme", "Ville ou région"]) {
+        const field = page.getByLabel(label);
+        const cut = await field.evaluate((el: HTMLInputElement) => {
+          const c = document.createElement("canvas").getContext("2d")!;
+          const st = getComputedStyle(el);
+          c.font = `${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;
+          const room = el.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+          return c.measureText(el.placeholder).width > room;
+        });
+        expect(cut, `${label} : texte d'aide coupé`).toBe(false);
       }
     });
   });
