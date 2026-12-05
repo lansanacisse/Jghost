@@ -6,7 +6,13 @@ export type ReportStatus = "PUBLISHED" | "CONTESTED" | "NEEDS_INFO" | "PENDING" 
 export type Tone = "published" | "contested" | "info" | "pending";
 export type ObservationKind = "verified" | "user" | "contested";
 export type CompanySize = "TPE" | "PME" | "ETI" | "GE";
-export type ContractType = "CDI" | "CDD" | "Freelance" | "Stage" | "Alternance" | "Non précisé";
+export type ContractType = "CDI" | "CDD" | "Intérim" | "Alternance" | "Stage" | "Freelance" | "Non précisé";
+
+/** Types de contrat proposés dans les filtres, dans l'ordre d'affichage (« Non précisé » n'est pas proposé). */
+export const CONTRACT_TYPES: readonly ContractType[] = ["CDI", "CDD", "Intérim", "Alternance", "Stage", "Freelance"];
+
+/** Type de contrat à afficher, ou rien s'il n'est pas précisé. */
+export const shownContract = (c: ContractType): string | null => (c === "Non précisé" ? null : c);
 
 export interface Category {
   code: CategoryCode;
