@@ -19,3 +19,18 @@ test("le pied de page mène aux deux pages", async ({ page }) => {
   await expect(page.locator("main")).toContainText("Un signalement n'est pas une preuve d'irrégularité.");
 });
 
+
+test("le formulaire de signalement demande le type de contrat", async ({ page }) => {
+  await page.goto("signaler/");
+  await page.getByLabel("URL de l'annonce").fill("https://exemple.fr/offre/42");
+  await page.getByRole("button", { name: "Continuer" }).click();
+  const contract = page.getByLabel("Type de contrat");
+  await expect(contract).toHaveValue("");
+  await expect(contract.locator("option")).toHaveText(["Choisir…", "CDI", "CDD", "Intérim", "Alternance", "Stage", "Freelance"]);
+  const errors = page.getByRole("alert").filter({ hasText: "À compléter avant l'envoi" });
+  await page.getByRole("button", { name: "Envoyer à la modération" }).click();
+  await expect(errors).toContainText("Choisissez le type de contrat.");
+  await contract.selectOption("Intérim");
+  await page.getByRole("button", { name: "Envoyer à la modération" }).click();
+  await expect(errors).not.toContainText("Choisissez le type de contrat.");
+});
