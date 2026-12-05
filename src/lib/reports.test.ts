@@ -12,6 +12,7 @@ import {
   normalize,
   sectorOptions,
   selectReports,
+  siteStats,
 } from "./reports";
 
 const base = EMPTY_QUERY;
@@ -87,5 +88,14 @@ describe("filtres", () => {
 describe("dates", () => {
   it("formate une date ISO en date française", () => {
     expect(frDate("2026-11-24")).toBe("24/11/2026");
+  });
+});
+
+describe("chiffres clés", () => {
+  it("compte offres, entreprises, faits vérifiés, offres anciennes et réponses", () => {
+    expect(siteStats(REPORTS)).toEqual({ offers: 7, companies: 5, verified: 3, longRunning: 5, replies: 2 });
+  });
+  it("renvoie des zéros sans signalement", () => {
+    expect(siteStats([])).toEqual({ offers: 0, companies: 0, verified: 0, longRunning: 0, replies: 0 });
   });
 });
