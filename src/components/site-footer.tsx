@@ -18,7 +18,6 @@ const SECTIONS: { title: string; links: readonly FooterLink[] }[] = [
     links: [
       { href: "/signaler/", label: "Signaler une offre" },
       { href: "/motifs/", label: "Ce que l'on peut signaler" },
-      { href: "/moderation/", label: "Espace modération" },
     ],
   },
   {

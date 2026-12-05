@@ -36,6 +36,13 @@ async function signIn(page: Page) {
   await expect(page.getByText(`Connecté : ${MOD.email}`)).toBeVisible();
 }
 
+test("aucune page publique ne renvoie vers l'espace modération", async ({ page }) => {
+  for (const path of ["./", "signaler/", "methodologie/", "signalements/GJ-01842/", "mentions-legales/"]) {
+    await page.goto(path);
+    await expect(page.locator('a[href$="/moderation/"]')).toHaveCount(0);
+  }
+});
+
 test("l'espace modération demande une connexion", async ({ page }) => {
   await page.goto("moderation/");
   await expect(page.getByRole("heading", { name: "Connexion modérateur" })).toBeVisible();
