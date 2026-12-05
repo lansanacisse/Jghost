@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { CompanyResponse, ReportActions, ReportConfirmations } from "@/components/report-actions";
 import { toneText } from "@/components/report-row";
-import { OBS_KIND, REPORTS, catLabel, findReport } from "@/lib/data";
+import { OBS_KIND, REPORTS, catLabel, findReport, shownContract } from "@/lib/data";
 import { frDate } from "@/lib/reports";
 import { cn } from "@/lib/utils";
 
@@ -49,7 +49,7 @@ export default async function ReportPage({ params }: Params) {
       <article>
         <header className="mt-2 border-b border-border pb-8">
           <h1 className="mb-2 text-[clamp(30px,5vw,40px)] leading-tight">{r.title}</h1>
-          <p className="mb-6 text-lg text-muted-foreground">{[r.company, r.city, r.contractType].join(", ")}</p>
+          <p className="mb-6 text-lg text-muted-foreground">{[r.company, r.city, shownContract(r.contractType)].filter(Boolean).join(", ")}</p>
           <dl className="m-0 mb-6 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
             {facts.map(([term, value]) => (
               <div key={term}>
