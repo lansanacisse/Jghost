@@ -1,22 +1,42 @@
+import Image from "next/image";
 import { Suspense } from "react";
 
+import heroImage from "@/assets/hero-high-five.jpg";
 import { Explorer } from "@/components/explorer";
+
+const intro = (
+  <>
+    <h1 className="mb-6 text-[clamp(40px,6.4vw,68px)] leading-[1.08] font-black tracking-tight text-foreground">
+      <span className="block">Ne postulez pas</span> <span className="block text-brand-bright">dans le vide.</span>
+    </h1>
+    <p className="mb-6 max-w-[520px] text-[17px] text-muted-foreground">
+      Toutes les offres ne disent pas tout. Consultez les signalements, découvrez les observations d&apos;autres candidats et
+      identifiez les annonces qui méritent une attention particulière.
+    </p>
+  </>
+);
+
+/** Photo du haut de page, décalée sur un cadre vert comme sur la maquette. */
+const media = (
+  <div className="relative mx-auto w-full max-w-[600px] sm:pt-8 sm:pl-8 lg:max-w-none">
+    <div aria-hidden="true" className="absolute top-0 right-12 bottom-24 left-0 hidden rounded-[2.75rem] border-2 border-brand-bright/45 sm:block" />
+    <Image
+      src={heroImage}
+      alt="Deux collègues se tapent dans la main devant un ordinateur portable"
+      priority
+      placeholder="blur"
+      sizes="(min-width: 1024px) 600px, 100vw"
+      className="relative aspect-[16/10] w-full rounded-[2rem] object-cover sm:aspect-[5/4] sm:rounded-[2.5rem]"
+    />
+  </div>
+);
 
 export default function HomePage() {
   return (
-    <main id="contenu" className="mx-auto max-w-[1120px] px-4 pb-20 sm:px-6">
-      <section className="mx-auto max-w-[760px] pt-16 pb-10 text-center sm:pt-24">
-        <h1 lang="en" className="mb-5 text-[clamp(40px,8vw,72px)] leading-[1.05] tracking-tighter">
-          See beyond the job.
-        </h1>
-        <p className="mx-auto max-w-[620px] text-lg text-muted-foreground">
-          Toutes les offres ne disent pas tout. Consultez les signalements, découvrez les observations d&apos;autres
-          candidats et identifiez les annonces qui méritent une attention particulière.
-        </p>
-      </section>
+    <main id="contenu">
       {/* useSearchParams exige une frontière Suspense en export statique. */}
-      <Suspense fallback={<p className="text-muted-foreground">Chargement des signalements…</p>}>
-        <Explorer />
+      <Suspense fallback={<p className="mx-auto max-w-[1240px] px-4 py-16 text-muted-foreground sm:px-6">Chargement des signalements…</p>}>
+        <Explorer intro={intro} media={media} />
       </Suspense>
     </main>
   );
