@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { STATUS, catLabel, type Report, type Tone } from "@/lib/data";
+import { STATUS, catLabel, shownContract, type Report, type Tone } from "@/lib/data";
 import { frDate } from "@/lib/reports";
 import { cn } from "@/lib/utils";
 
@@ -30,7 +30,7 @@ export function ReportCard({ report: r }: { report: Report }) {
         </Link>
       </h3>
       <p className="mt-1 text-sm text-muted-foreground">
-        {[r.company, r.city, r.contractType, r.platform].join(", ")}, signalé le {frDate(r.date)}
+        {[r.company, r.city, shownContract(r.contractType), r.platform].filter(Boolean).join(", ")}, signalé le {frDate(r.date)}
       </p>
       {excerpt && <p className="mt-3 line-clamp-2 text-[15px] text-muted-foreground">{excerpt}</p>}
       <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
