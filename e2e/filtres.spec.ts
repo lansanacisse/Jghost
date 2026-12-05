@@ -7,12 +7,10 @@ const box = (page: Page, name: string | RegExp) => page.getByRole("checkbox", { 
 test.describe("Accueil : recherche", () => {
   test("présente l'introduction, la barre de recherche et tous les signalements", async ({ page }) => {
     await page.goto("./");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "See beyond the job.",
-    );
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ne postulez pas dans le vide.");
     await expect(page.getByLabel("Offre, entreprise ou plateforme")).toHaveAttribute(
       "placeholder",
-      "Rechercher une offre, une entreprise ou une plateforme…",
+      "Poste, entreprise ou plateforme",
     );
     await expect(page.locator("main")).toContainText("Toutes les offres ne disent pas tout.");
     await expect(page).toHaveTitle("LensUp Work : voyez au-delà des offres d'emploi");
