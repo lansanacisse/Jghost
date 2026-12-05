@@ -79,3 +79,36 @@ export function selectReports(reports: Report[], q: ExplorerQuery): Report[] {
  */
 export const facetCount = (reports: Report[], q: ExplorerQuery, patch: Partial<ExplorerQuery>): number =>
   selectReports(reports, { ...q, ...patch }).length;
+
+/** Délai à partir duquel une offre est considérée « toujours diffusée après plusieurs mois ». */
+export const LONG_RUNNING_DAYS = 90;
+
+const daysBetween = (from: string, to: string): number => (Date.parse(to) - Date.parse(from)) / 86_400_000;
+
+export interface SiteStats {
+  /** Offres signalées et publiées. */
+  offers: number;
+  /** Entreprises distinctes concernées. */
+  companies: number;
+  /** Signalements contenant au moins un fait vérifié par la modération. */
+  verified: number;
+  /** Offres encore observées en ligne au moins LONG_RUNNING_DAYS jours après leur première observation. */
+  longRunning: number;
+  /** Signalements ayant reçu une réponse de l'entreprise. */
+  replies: number;
+}
+
+/** Chiffres clés affichés sur l'accueil, calculés à partir des signalements publiés. */
+export function siteStats(reports: Report[]): SiteStats {
+  const longRunning = reports.filter((r) => {
+    const dates = [...r.history.map((h) => h.date), r.date].sort();
+    return daysBetween(dates[0] ?? r.date, dates[dates.length - 1] ?? r.date) >= LONG_RUNNING_DAYS;
+  });
+  return {
+    offers: reports.length,
+    companies: new Set(reports.map((r) => r.company)).size,
+    verified: reports.filter((r) => r.observations.some((o) => o.kind === "verified")).length,
+    longRunning: longRunning.length,
+    replies: reports.filter((r) => r.reply !== null).length,
+  };
+}
