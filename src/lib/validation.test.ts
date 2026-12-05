@@ -5,6 +5,7 @@ import { hostOf, isValidEmail, todayIso, validateDetails, type ReportDetails } f
 const valid: ReportDetails = {
   title: "Data Analyst",
   company: "Altamira Conseil",
+  contract: "CDI",
   pub: "2026-11-01",
   last: "2026-11-20",
   motif: "REPOST",
@@ -38,6 +39,10 @@ describe("étape Détails", () => {
   it("liste les champs manquants", () => {
     const fields = validateDetails({ ...valid, title: " ", motif: "", desc: "court", accepted: false }, TODAY).map((e) => e.field);
     expect(fields).toEqual(["title", "motif", "desc", "accepted"]);
+  });
+
+  it("demande le type de contrat", () => {
+    expect(validateDetails({ ...valid, contract: "" }, TODAY).map((e) => e.field)).toEqual(["contract"]);
   });
 
   it("refuse les dates futures ou inversées", () => {
