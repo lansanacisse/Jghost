@@ -115,7 +115,7 @@ export function ReportForm() {
           const n = (i + 1) as Step;
           return (
             <li key={label} aria-current={n === step ? "step" : undefined} className={cn(n < step && "text-brand", n === step && "text-foreground")}>
-              <span className="font-mono">{String(n).padStart(2, "0")}</span> {label}
+              {label}
             </li>
           );
         })}
