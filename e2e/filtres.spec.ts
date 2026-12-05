@@ -12,7 +12,7 @@ test.describe("Accueil : recherche", () => {
       "placeholder",
       "Poste ou entreprise",
     );
-    await expect(page.locator("main")).toContainText("Toutes les offres ne disent pas tout.");
+    await expect(page.locator("main")).toContainText("Consultez les observations de candidats, repérez les annonces qui interrogent");
     await expect(page).toHaveTitle("LensUp Work : voyez au-delà des offres d'emploi");
     await expect(page.getByLabel("Ville ou région")).toBeVisible();
     await expect(page.getByRole("button", { name: "Rechercher" })).toBeVisible();
