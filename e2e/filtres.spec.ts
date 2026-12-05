@@ -61,6 +61,19 @@ test.describe("Accueil : recherche avancée", () => {
     await expect(page.locator("main button[aria-pressed]")).toHaveCount(0);
   });
 
+  test("propose tous les types de contrat, dans l'ordre", async ({ page }) => {
+    await page.goto("./");
+    await expect(page.locator("main")).not.toContainText("Non précisé");
+    const contracts = page.locator("details", { has: page.locator("summary", { hasText: "Type de contrat" }) }).getByRole("checkbox");
+    await expect(contracts).toHaveCount(6);
+    for (const [i, name] of ["CDI (5)", "CDD (1)", "Intérim (0)", "Alternance (0)", "Stage (0)", "Freelance (0)"].entries()) {
+      await expect(contracts.nth(i)).toHaveAccessibleName(name);
+    }
+    await box(page, "Intérim (0)").click();
+    await expect(count(page)).toContainText("0 offre sur 7");
+    await expect(page).toHaveURL(/contrat=Int%C3%A9rim/);
+  });
+
   test("additionne les valeurs d'une rubrique et croise les rubriques", async ({ page }) => {
     await page.goto("./");
     await box(page, /^Paris/).click();
