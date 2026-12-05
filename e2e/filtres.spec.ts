@@ -61,6 +61,21 @@ test.describe("Accueil : recherche avancée", () => {
     await expect(page.locator("main button[aria-pressed]")).toHaveCount(0);
   });
 
+  test("affiche les chiffres clés", async ({ page }) => {
+    await page.goto("./");
+    const stats = page.getByRole("region", { name: "LensUp Work en chiffres" });
+    for (const [value, label] of [
+      ["7", "offres signalées"],
+      ["5", "entreprises concernées"],
+      ["3", "signalements vérifiés"],
+      ["5", "offres toujours diffusées après 3 mois"],
+      ["2", "réponses d'entreprises"],
+    ]) {
+      await expect(stats.getByRole("term").filter({ hasText: label })).toHaveCount(1);
+      await expect(stats.locator("div", { has: page.getByRole("term").filter({ hasText: label }) }).getByRole("definition")).toHaveText(value);
+    }
+  });
+
   test("propose tous les types de contrat, dans l'ordre", async ({ page }) => {
     await page.goto("./");
     await expect(page.locator("main")).not.toContainText("Non précisé");
