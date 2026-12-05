@@ -81,8 +81,8 @@ export default async function ReportPage({ params }: Params) {
           </h2>
           <ol>
             {r.history.map((h) => (
-              <li key={h.date + h.event} className="flex flex-wrap gap-x-6 py-1.5">
-                <time dateTime={h.date} className="font-mono text-sm text-muted-foreground sm:w-[100px]">
+              <li key={h.date + h.event} className="flex flex-col py-1.5 sm:flex-row sm:gap-x-6">
+                <time dateTime={h.date} className="shrink-0 font-mono text-sm text-muted-foreground sm:w-[100px]">
                   {frDate(h.date)}
                 </time>
                 <span>{h.event}</span>
