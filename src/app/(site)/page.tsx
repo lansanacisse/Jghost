@@ -3,6 +3,7 @@ import { Suspense } from "react";
 
 import heroImage from "@/assets/hero-high-five.jpg";
 import { Explorer } from "@/components/explorer";
+import { SiteStats } from "@/components/site-stats";
 
 const intro = (
   <>
@@ -36,7 +37,7 @@ export default function HomePage() {
     <main id="contenu">
       {/* useSearchParams exige une frontière Suspense en export statique. */}
       <Suspense fallback={<p className="mx-auto max-w-[1240px] px-4 py-16 text-muted-foreground sm:px-6">Chargement des signalements…</p>}>
-        <Explorer intro={intro} media={media} />
+        <Explorer intro={intro} media={media} afterHero={<SiteStats />} />
       </Suspense>
     </main>
   );
