@@ -8,9 +8,10 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NativeSelect } from "@/components/ui/native-select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
-import { CATEGORIES } from "@/lib/data";
+import { CATEGORIES, CONTRACT_TYPES } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import {
   KNOWN_PLATFORMS,
@@ -29,7 +30,7 @@ const URL_HELP =
   "Nous pré-remplissons le titre, l'entreprise et la plateforme quand la page le permet. Aucune protection d'accès n'est contournée.";
 const FILE_HELP = "PNG, JPG ou PDF, 5 Mo maximum. Seuls les éléments validés par la modération sont publiés.";
 
-const EMPTY = { title: "", company: "", city: "", platform: "", pub: "", last: "", motif: "", desc: "", exp: "", accepted: false };
+const EMPTY = { title: "", company: "", contract: "", city: "", platform: "", pub: "", last: "", motif: "", desc: "", exp: "", accepted: false };
 
 export function ReportForm() {
   const [step, setStep] = useState<Step>(1);
@@ -78,6 +79,7 @@ export function ReportForm() {
         ...s,
         title: platform ? "Data Analyst confirmé (H/F)" : "",
         company: platform ? "Altamira Conseil" : "",
+        contract: platform ? "CDI" : "",
         city: platform ? "Lyon (69)" : "",
         platform: platform ?? h,
       }));
@@ -162,11 +164,21 @@ export function ReportForm() {
           </Alert>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field id="title" label="Intitulé du poste">
+            <Field id="title" label="Intitulé du poste" className="sm:col-span-2">
               <Input ref={titleRef} id="title" aria-invalid={invalid("title")} value={d.title} onChange={(e) => set("title", e.target.value)} />
             </Field>
             <Field id="company" label="Entreprise">
               <Input id="company" aria-invalid={invalid("company")} value={d.company} onChange={(e) => set("company", e.target.value)} />
+            </Field>
+            <Field id="contract" label="Type de contrat">
+              <NativeSelect id="contract" aria-invalid={invalid("contract")} value={d.contract} onChange={(e) => set("contract", e.target.value)}>
+                <option value="">Choisir…</option>
+                {CONTRACT_TYPES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </NativeSelect>
             </Field>
             <Field id="city" label="Localisation" optional>
               <Input id="city" value={d.city} onChange={(e) => set("city", e.target.value)} />
@@ -318,9 +330,21 @@ export function ReportForm() {
   );
 }
 
-function Field({ id, label, optional, children }: { id: string; label: string; optional?: boolean | string; children: React.ReactNode }) {
+function Field({
+  id,
+  label,
+  optional,
+  className,
+  children,
+}: {
+  id: string;
+  label: string;
+  optional?: boolean | string;
+  className?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="min-w-0">
+    <div className={cn("min-w-0", className)}>
       <Label htmlFor={id}>
         {label}{" "}
         {optional && <span className="text-subtle">({optional === true ? "facultatif" : optional})</span>}
