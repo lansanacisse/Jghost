@@ -1,37 +1,44 @@
 @import "tailwindcss";
 
-/* Thème LensUp Work : palette zinc claire (fond blanc) et monochrome de shadcn/ui, police Geist.
-   Variables au format shadcn/ui pour que les composants s'y branchent directement. */
+/* Thème LensUp Work : fond clair, accent vert, coins arrondis, police Lato.
+   Variables au format shadcn/ui pour que les composants s'y branchent directement.
+   Les verts sont assez foncés pour rester lisibles (contraste WCAG AA sur fond blanc). */
 :root {
-  --radius: 0.625rem;
+  --radius: 0.875rem;
 
   --background: #ffffff;
-  --foreground: #09090b;
-  --card: #fafafa;
-  --card-foreground: #09090b;
+  --foreground: #3a3d3b;
+  --card: #ffffff;
+  --card-foreground: #3a3d3b;
   --popover: #ffffff;
-  --popover-foreground: #09090b;
-  --primary: #18181b;
-  --primary-foreground: #fafafa;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
+  --popover-foreground: #3a3d3b;
+  --primary: #467a22;
+  --primary-hover: #3f7020;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f6ee;
+  --secondary-foreground: #2f5a14;
+  --muted: #f3f5ef;
+  --muted-foreground: #6b706c;
+  --accent: #eef4e6;
+  --accent-foreground: #2f5a14;
   --destructive: #b45309;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
-  --ring: #71717a;
+  --border: #e6e9e1;
+  --input: #dde2d6;
+  --ring: #467a22;
 
-  /* Marque monochrome ; les statuts gardent leur couleur de sens. */
-  --brand: #09090b;
-  --brand-muted: #f4f4f5;
+  /* Vert de marque : foncé pour les liens et boutons, plus clair pour les grands titres. */
+  --brand: #467a22;
+  --brand-bright: #5f9a2c;
+  --brand-muted: #eef4e6;
   --published: #15803d;
   --contested: #b45309;
   --info: #2563eb;
   --pending: #52525b;
-  --subtle: #71717a;
+  --subtle: #6b706c;
+
+  /* Dégradé crème et vert pâle du haut de page. */
+  --hero-from: #f5f6ee;
+  --hero-to: #ffffff;
 }
 
 /* Thème clair : l'échelle zinc est inversée pour que les classes codées en dur dans les
@@ -58,6 +65,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -70,6 +78,9 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-brand: var(--brand);
+  --color-brand-bright: var(--brand-bright);
+  --color-hero-from: var(--hero-from);
+  --color-hero-to: var(--hero-to);
   --color-brand-muted: var(--brand-muted);
   --color-published: var(--published);
   --color-contested: var(--contested);
@@ -77,8 +88,8 @@
   --color-pending: var(--pending);
   --color-subtle: var(--subtle);
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --animate-marquee: marquee 40s linear infinite;
 
