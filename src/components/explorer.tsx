@@ -98,9 +98,10 @@ function Option({ label, count, checked, onChange }: { label: string; count?: nu
 }
 
 /**
- * Recherche et résultats. `intro` (titre) et `media` (photo) forment le haut de page avec la barre de recherche.
+ * Recherche et résultats. `intro` (titre) et `media` (photo) forment le haut de page avec la barre de recherche ;
+ * `afterHero` s'affiche entre le haut de page et les résultats.
  */
-export function Explorer({ intro, media }: { intro?: React.ReactNode; media?: React.ReactNode }) {
+export function Explorer({ intro, media, afterHero }: { intro?: React.ReactNode; media?: React.ReactNode; afterHero?: React.ReactNode }) {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -201,6 +202,8 @@ export function Explorer({ intro, media }: { intro?: React.ReactNode; media?: Re
           {media}
         </div>
       </div>
+
+      {afterHero}
 
       <div className="mx-auto mt-4 grid max-w-[1240px] gap-x-10 gap-y-4 px-4 pb-20 sm:px-6 lg:grid-cols-[260px_minmax(0,1fr)]">
         <div>
