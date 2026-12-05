@@ -73,6 +73,14 @@ export default function MentionsLegalesPage() {
         </p>
       </LegalSection>
 
+      <LegalSection id="credits" title="Crédits photos">
+        <p>
+          Photographies de Vitaly Gariev, publiées sur <a href="https://unsplash.com/@silverkblack">Unsplash</a> et utilisées
+          selon la <a href="https://unsplash.com/license">licence Unsplash</a>. Elles sont hébergées avec le site, sans appel à
+          un service tiers.
+        </p>
+      </LegalSection>
+
       <LegalSection id="contact" title="Signaler un contenu ou contacter l'éditeur">
         <p>
           Pour toute question, demande de rectification ou signalement d&apos;un contenu illicite : <ContactEmail />. La
