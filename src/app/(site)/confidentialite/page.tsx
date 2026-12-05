@@ -81,7 +81,29 @@ export default function ConfidentialitePage() {
           Ces traitements ne sont pas encore actifs. Les bases légales et durées indiquées sont des propositions, à
           valider avant la mise en service.
         </p>
-        <div className="overflow-x-auto">
+        {/* Sur mobile, chaque traitement devient une fiche lisible sans défilement horizontal. */}
+        <ul className="space-y-3 pl-0! list-none! sm:hidden">
+          {PLANNED.map((t) => (
+            <li key={t.purpose} className="rounded-xl bg-muted p-4">
+              <p className="mb-2 font-semibold text-foreground">{t.purpose}</p>
+              <dl className="m-0 space-y-2 text-[15px]">
+                {(
+                  [
+                    ["Données", t.data],
+                    ["Base légale", t.basis],
+                    ["Conservation", t.duration],
+                  ] as const
+                ).map(([term, value]) => (
+                  <div key={term}>
+                    <dt className="text-sm text-muted-foreground">{term}</dt>
+                    <dd className="m-0">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden overflow-x-auto sm:block">
           <table className="w-full min-w-[640px] border-collapse text-[15px]">
             <thead>
               <tr className="text-left text-sm text-muted-foreground">
