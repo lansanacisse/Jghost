@@ -6,7 +6,7 @@ import { Explorer } from "@/components/explorer";
 
 const intro = (
   <>
-    <h1 className="mb-6 text-[clamp(40px,6.4vw,68px)] leading-[1.08] font-black tracking-tight text-foreground">
+    <h1 className="mb-6 text-[clamp(38px,5.6vw,68px)] leading-[1.08] font-black tracking-tight text-foreground">
       <span className="block">Ne postulez pas</span> <span className="block text-brand-bright">dans le vide.</span>
     </h1>
     <p className="mb-6 max-w-[520px] text-[17px] text-muted-foreground">
@@ -16,17 +16,17 @@ const intro = (
   </>
 );
 
-/** Photo du haut de page, décalée sur un cadre vert comme sur la maquette. */
+/** Photo du haut de page, décalée sur un cadre vert comme sur la maquette. Masquée sur mobile et petite tablette. */
 const media = (
-  <div className="relative mx-auto w-full max-w-[600px] sm:pt-8 sm:pl-8 lg:max-w-none">
-    <div aria-hidden="true" className="absolute top-0 right-12 bottom-24 left-0 hidden rounded-[2.75rem] border-2 border-brand-bright/45 sm:block" />
+  <div className="relative hidden w-full pt-6 pl-6 md:block lg:pt-8 lg:pl-8">
+    <div aria-hidden="true" className="absolute top-0 right-8 bottom-16 left-0 rounded-[2.25rem] border-2 border-brand-bright/45 lg:right-12 lg:bottom-24 lg:rounded-[2.75rem]" />
     <Image
       src={heroImage}
       alt="Deux collègues se tapent dans la main devant un ordinateur portable"
       priority
       placeholder="blur"
-      sizes="(min-width: 1024px) 600px, 100vw"
-      className="relative aspect-[16/10] w-full rounded-[2rem] object-cover sm:aspect-[5/4] sm:rounded-[2.5rem]"
+      sizes="(min-width: 1280px) 600px, 50vw"
+      className="relative aspect-[4/5] w-full rounded-[2rem] object-cover lg:aspect-[5/4] lg:rounded-[2.5rem]"
     />
   </div>
 );
