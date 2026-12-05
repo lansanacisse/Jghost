@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+// Police Lato auto-hébergée (paquet @fontsource) : aucun appel à un service tiers, ni au build ni à l'exécution.
+import "@fontsource/lato/latin-400.css";
+import "@fontsource/lato/latin-700.css";
+import "@fontsource/lato/latin-900.css";
 
 import { DemoBanner } from "@/components/demo-banner";
 
 import "./globals.css";
-
-// Polices auto-hébergées par Next.js au moment du build : aucun appel à Google à l'exécution.
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "LensUp Work : voyez au-delà des offres d'emploi", template: "%s | LensUp Work" },
@@ -19,7 +18,7 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="fr">
       <body>
         <a
           href="#contenu"
