@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+
+import teamImage from "@/assets/team-collaboration.jpg";
 
 export const metadata: Metadata = {
   title: "Méthodologie",
@@ -26,6 +29,16 @@ export default function MethodologiePage() {
     <main id="contenu" className="mx-auto max-w-[720px] px-4 pt-12 pb-20 sm:px-6">
       <h1 className="mb-4 text-[clamp(32px,5vw,42px)] leading-tight">Méthodologie</h1>
       <p className="text-muted-foreground">Un signalement passe par trois étapes avant et après sa publication.</p>
+      <div className="relative mt-8 sm:pt-6 sm:pl-6">
+        <div aria-hidden="true" className="absolute top-0 right-10 bottom-10 left-0 hidden rounded-[2.25rem] border-2 border-brand-bright/45 sm:block" />
+        <Image
+          src={teamImage}
+          alt="Deux femmes travaillent ensemble devant un ordinateur portable"
+          placeholder="blur"
+          sizes="(min-width: 768px) 700px, 100vw"
+          className="relative aspect-[16/9] w-full rounded-[2rem] object-cover"
+        />
+      </div>
       <ol className="mt-8 border-t border-border">
         {STEPS.map((s) => (
           <li key={s.title} className="border-b border-border py-4">
