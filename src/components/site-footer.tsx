@@ -30,12 +30,9 @@ const SECTIONS: { title: string; links: readonly FooterLink[] }[] = [
 export function SiteFooter() {
   return (
     <footer className="mt-8 border-t border-border">
-      <nav
-        aria-label="Pied de page"
-        className="mx-auto grid max-w-[1120px] gap-8 px-4 pt-8 pb-10 text-sm text-muted-foreground sm:grid-cols-3 sm:px-6"
-      >
+      <div className="mx-auto grid max-w-[1120px] gap-8 px-4 pt-8 pb-10 text-sm text-muted-foreground sm:grid-cols-3 sm:px-6">
         {SECTIONS.map((section) => (
-          <div key={section.title}>
+          <nav key={section.title} aria-label={section.title}>
             <h2 className="mb-2 text-sm font-semibold text-foreground">{section.title}</h2>
             <ul className="m-0 list-none p-0">
               {section.links.map((l) => (
@@ -46,9 +43,9 @@ export function SiteFooter() {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
         ))}
-      </nav>
+      </div>
     </footer>
   );
 }
