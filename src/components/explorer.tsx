@@ -148,13 +148,13 @@ export function Explorer({ intro, media }: { intro?: React.ReactNode; media?: Re
   return (
     <>
       <div className="bg-gradient-to-b from-hero-from from-60% to-hero-to">
-        <div className="mx-auto grid max-w-[1240px] items-center gap-x-12 gap-y-14 px-4 pt-8 pb-16 sm:px-6 lg:grid-cols-2 lg:pt-20 lg:pb-28">
+        <div className="mx-auto grid max-w-[1240px] items-center gap-x-12 gap-y-14 px-4 pt-8 pb-8 sm:px-6 sm:pb-16 md:grid-cols-2 md:gap-x-10 lg:gap-x-12 lg:pt-20 lg:pb-28">
           <div className="relative z-10 min-w-0">
             {intro}
             <form
               role="search"
               aria-label="Rechercher une offre signalée"
-              className="grid rounded-xl bg-card shadow-[0_12px_40px_-12px_rgba(58,61,59,0.25)] sm:grid-cols-[1.2fr_1fr_auto] sm:items-center lg:-mr-24"
+              className="grid rounded-xl bg-card shadow-[0_12px_40px_-12px_rgba(58,61,59,0.25)] sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto] sm:items-center md:grid-cols-1 xl:-mr-24 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_auto]"
               onSubmit={(e) => {
                 e.preventDefault();
                 update({ query: draft.query, where: draft.where });
@@ -170,13 +170,13 @@ export function Explorer({ intro, media }: { intro?: React.ReactNode; media?: Re
                   id="q"
                   type="search"
                   autoComplete="off"
-                  placeholder="Poste, entreprise ou plateforme"
+                  placeholder="Poste ou entreprise"
                   value={draft.query}
                   onChange={(e) => setDraft((d) => ({ ...d, query: e.target.value }))}
-                  className="h-14 w-full bg-transparent pr-4 pl-12 text-base placeholder:text-subtle focus-visible:outline-offset-[-2px]"
+                  className="h-14 w-full bg-transparent pr-3 pl-11 text-base placeholder:text-subtle focus-visible:outline-offset-[-2px]"
                 />
               </div>
-              <div className="relative sm:border-l sm:border-input">
+              <div className="relative sm:border-l sm:border-input md:border-l-0 xl:border-l">
                 <label htmlFor="ou" className="sr-only">
                   Ville ou région
                 </label>
@@ -188,11 +188,11 @@ export function Explorer({ intro, media }: { intro?: React.ReactNode; media?: Re
                   placeholder="Ville ou région"
                   value={draft.where}
                   onChange={(e) => setDraft((d) => ({ ...d, where: e.target.value }))}
-                  className="h-14 w-full bg-transparent pr-4 pl-12 text-base placeholder:text-subtle focus-visible:outline-offset-[-2px]"
+                  className="h-14 w-full bg-transparent pr-3 pl-11 text-base placeholder:text-subtle focus-visible:outline-offset-[-2px]"
                 />
               </div>
               <div className="p-2.5">
-                <Button type="submit" className="h-12 w-full px-7 text-[15px] sm:w-auto">
+                <Button type="submit" className="h-12 w-full px-7 text-[15px] sm:w-auto md:w-full xl:w-auto">
                   Rechercher
                 </Button>
               </div>
