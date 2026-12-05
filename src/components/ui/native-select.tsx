@@ -9,7 +9,7 @@ function NativeSelect({ className, ...props }: React.ComponentProps<"select">) {
     <div className={cn("relative min-w-0", className)}>
       <select
         data-slot="native-select"
-        className="h-11 w-full min-w-0 appearance-none rounded-md border border-input bg-card pr-9 pl-3 text-base text-foreground sm:text-[15px]"
+        className="h-11 w-full min-w-0 appearance-none rounded-md border border-input bg-card pr-9 pl-3 text-base text-foreground aria-invalid:border-contested sm:text-[15px]"
         {...props}
       />
       <ChevronDownIcon
