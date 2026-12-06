@@ -55,6 +55,7 @@ src/lib/store/             couche de données : mode démo (navigateur) ou Supab
 supabase/schema.sql        tables, règles d'accès et fonctions de la base
 supabase/seed.sql          données de démonstration (générées par scripts/generate-seed.ts)
 public/*.html              redirections des anciennes adresses (.html)
+docs/modele-economique.md  modèle économique : financeurs, licence des données, lignes rouges, risques
 ```
 
 ## Adresses
