@@ -17,7 +17,7 @@ test.describe("Accueil : recherche", () => {
       "Poste ou entreprise",
     );
     await expect(page.locator("main")).toContainText("Consultez les observations de candidats, repérez les annonces qui interrogent");
-    await expect(page).toHaveTitle("LensUp Work : voyez au-delà des offres d'emploi");
+    await expect(page).toHaveTitle("GWIRA : voyez au-delà des offres d'emploi");
     await expect(page.getByLabel("Ville ou région")).toBeVisible();
     await expect(page.getByRole("button", { name: "Rechercher" })).toBeVisible();
     await expect(count(page)).toContainText("7 offres signalées au total");
@@ -67,7 +67,7 @@ test.describe("Accueil : recherche avancée", () => {
     }
     await expect(page.locator("main button[aria-pressed]")).toHaveCount(0);
     // Chiffres clés retirés de l'accueil pour le moment (composant SiteStats conservé).
-    await expect(page.getByRole("region", { name: "LensUp Work en chiffres" })).toHaveCount(0);
+    await expect(page.getByRole("region", { name: "GWIRA en chiffres" })).toHaveCount(0);
   });
 
   test("propose tous les types de contrat, dans l'ordre", async ({ page }) => {
@@ -145,7 +145,7 @@ test.describe("Accueil : recherche avancée", () => {
 
   test("l'ancienne adresse /explorer/ renvoie vers l'accueil avec ses critères", async ({ page }) => {
     await page.goto("explorer/?motif=FRAUD");
-    await expect(page).toHaveURL(/\/Jghost\/\?motif=FRAUD$/);
+    await expect(page).toHaveURL(/\/gwira\/\?motif=FRAUD$/);
     await expect(count(page)).toContainText("1 offre sur 7");
   });
 });

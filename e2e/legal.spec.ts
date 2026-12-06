@@ -26,7 +26,7 @@ for (const p of PAGES) {
     await expect(page.getByRole("navigation", { name: "Documents légaux" }).locator("[aria-current=page]")).toHaveCount(1);
 
     // Aucun lien interne cassé, ancres comprises.
-    const hrefs = await page.locator("main a[href^='/Jghost/']").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
+    const hrefs = await page.locator("main a[href^='/gwira/']").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
     for (const href of new Set(hrefs)) {
       const [path, hash] = href.split("#");
       const res = await request.get(path!);

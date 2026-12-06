@@ -5,7 +5,7 @@ import { ContactEmail, LegalPage, LegalSection } from "@/components/legal-page";
 
 export const metadata: Metadata = {
   title: "Conditions générales d'utilisation",
-  description: "Règles d'utilisation de LensUp Work : consultation, contribution, modération et responsabilités.",
+  description: "Règles d'utilisation de GWIRA : consultation, contribution, modération et responsabilités.",
 };
 
 export default function CguPage() {
@@ -13,16 +13,16 @@ export default function CguPage() {
     <LegalPage
       title="Conditions générales d'utilisation"
       current="/cgu/"
-      intro="Ces conditions encadrent la consultation de LensUp Work et la contribution au service. En utilisant le site, vous les acceptez."
+      intro="Ces conditions encadrent la consultation de GWIRA et la contribution au service. En utilisant le site, vous les acceptez."
     >
       <LegalSection id="objet" title="1. Objet du service">
         <p>
-          LensUp Work permet aux candidats de signaler des offres d&apos;emploi qui leur paraissent problématiques (offre restée
+          GWIRA permet aux candidats de signaler des offres d&apos;emploi qui leur paraissent problématiques (offre restée
           en ligne malgré un recrutement terminé, republications répétées, écart entre l&apos;annonce et le poste, suspicion
           d&apos;arnaque) et de consulter les signalements publiés après modération.
         </p>
         <p>
-          LensUp Work n&apos;est ni un site d&apos;avis sur les employeurs, ni un cabinet de recrutement, ni une instance chargée de
+          GWIRA n&apos;est ni un site d&apos;avis sur les employeurs, ni un cabinet de recrutement, ni une instance chargée de
           juger les intentions des entreprises. Un signalement documente une observation ; il ne constitue pas une preuve
           d&apos;irrégularité.
         </p>
@@ -72,7 +72,7 @@ export default function CguPage() {
 
       <LegalSection id="responsabilite" title="6. Responsabilités">
         <p>
-          L&apos;auteur d&apos;un signalement est responsable des informations qu&apos;il transmet. LensUp Work s&apos;efforce de vérifier les
+          L&apos;auteur d&apos;un signalement est responsable des informations qu&apos;il transmet. GWIRA s&apos;efforce de vérifier les
           éléments publiés et distingue, sur chaque fiche, les faits vérifiés, les déclarations des utilisateurs et les
           informations contestées.
         </p>
@@ -84,7 +84,7 @@ export default function CguPage() {
 
       <LegalSection id="licence" title="7. Contenus transmis">
         <p>
-          En soumettant un signalement, vous autorisez LensUp Work à le publier, éventuellement reformulé par la modération,
+          En soumettant un signalement, vous autorisez GWIRA à le publier, éventuellement reformulé par la modération,
           et à l&apos;utiliser sous forme agrégée et anonymisée pour des statistiques, pour la durée de publication de la fiche.
         </p>
       </LegalSection>

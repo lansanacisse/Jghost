@@ -1,8 +1,8 @@
 {
-  "name": "ghostjob",
+  "name": "gwira",
   "version": "0.1.0",
   "private": true,
-  "description": "LensUp Work, plateforme collaborative de signalement des offres d'emploi suspectes (prototype).",
+  "description": "GWIRA, plateforme collaborative de signalement des offres d'emploi suspectes (prototype).",
   "engines": {
     "node": ">=20.9"
   },

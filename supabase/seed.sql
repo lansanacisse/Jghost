@@ -20,7 +20,7 @@ insert into report_events (report_id, at, actor, action, note) values
 ('GJ-01907', '2026-11-28T06:42:00Z', 'Candidat', 'submitted', null),
 ('GJ-01903', '2026-11-28T05:51:00Z', 'Candidat', 'submitted', null),
 ('GJ-01899', '2026-11-27T09:10:00Z', 'Candidat', 'submitted', null),
-('GJ-01899', '2026-11-27T11:02:00Z', 'moderation@lensup.demo', 'info_requested', 'Merci de joindre une capture datée montrant l''annonce en ligne il y a plusieurs mois.'),
+('GJ-01899', '2026-11-27T11:02:00Z', 'moderation@gwira.demo', 'info_requested', 'Merci de joindre une capture datée montrant l''annonce en ligne il y a plusieurs mois.'),
 ('GJ-01896', '2026-11-26T15:30:00Z', 'Candidat', 'submitted', null),
 ('GJ-01815', '2026-11-27T08:15:00Z', 'Entreprise', 'request_received', null);
 

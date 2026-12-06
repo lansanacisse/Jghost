@@ -1,8 +1,8 @@
-# LensUp Work
+# GWIRA
 
 *See beyond the job.* Voyez au-delà des offres d'emploi.
 
-Prototype de LensUp Work, plateforme collaborative permettant de signaler, documenter et consulter les offres d'emploi suspectes (jobs fantômes, annonces régulièrement republiées, offres trompeuses ou frauduleuses), zone de lancement France. Les entreprises et signalements sont fictifs ; rien n'est enregistré.
+Prototype de GWIRA, plateforme collaborative permettant de signaler, documenter et consulter les offres d'emploi suspectes (jobs fantômes, annonces régulièrement republiées, offres trompeuses ou frauduleuses), zone de lancement France. Les entreprises et signalements sont fictifs ; rien n'est enregistré.
 
 ## Pile technique
 
@@ -21,7 +21,7 @@ npm run lint
 npm run build      # export statique dans out/
 ```
 
-Tests navigateur (Playwright), sur l'export statique servi sous `/Jghost` :
+Tests navigateur (Playwright), sur l'export statique servi sous `/gwira` :
 
 ```sh
 GITHUB_PAGES=true npm run build
@@ -31,7 +31,7 @@ npx playwright test
 
 Ils vérifient les filtres (cumul, adresse, états vides) et l'absence de débordement et d'erreur JavaScript sur 5 pages à 6 largeurs (320 à 1920 px). La CI les exécute à chaque PR.
 
-Pour reproduire le build de production (servi sous `/Jghost`) : `GITHUB_PAGES=true npm run build`.
+Pour reproduire le build de production (servi sous `/gwira`) : `GITHUB_PAGES=true npm run build`.
 
 ## Structure
 
@@ -74,7 +74,7 @@ demande des justificatifs ou change le motif, chaque action est datée dans l'hi
 rectification des entreprises sont traitées depuis l'onglet « Entreprises ».
 
 - **Sans configuration (mode démo)** : les données restent dans le navigateur du visiteur. Compte de modération
-  d'essai : `moderation@lensup.demo` / `demo-moderation`. C'est ce mode que testent les tests navigateur.
+  d'essai : `moderation@gwira.demo` / `demo-moderation`. C'est ce mode que testent les tests navigateur.
 - **Avec Supabase** : base partagée et vrais comptes modérateurs.
 
 ### Avis sur les recrutements

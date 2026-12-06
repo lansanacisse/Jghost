@@ -9,7 +9,7 @@ import { toPublicReport } from "./mapping";
 import type { CompanyRequest, Decision, EventAction, ModEvent, ModReport, ModReview, RequestKind, Store, Submission } from "./types";
 
 /** Identifiants du compte modérateur de démonstration (affichés sur l'écran de connexion en mode démo). */
-export const DEMO_MODERATOR = { email: "moderation@lensup.demo", password: "demo-moderation" } as const;
+export const DEMO_MODERATOR = { email: "moderation@gwira.demo", password: "demo-moderation" } as const;
 
 export interface KeyValueStorage {
   getItem(key: string): string | null;
@@ -17,8 +17,8 @@ export interface KeyValueStorage {
   removeItem(key: string): void;
 }
 
-const STATE_KEY = "lensup-demo-v2";
-const SESSION_KEY = "lensup-demo-session";
+const STATE_KEY = "gwira-demo-v2";
+const SESSION_KEY = "gwira-demo-session";
 
 interface DemoState {
   reports: ModReport[];
@@ -53,8 +53,8 @@ export function memoryStorage(): KeyValueStorage {
 function browserStorage(): KeyValueStorage {
   try {
     const s = window.localStorage;
-    s.setItem("lensup-test", "1");
-    s.removeItem("lensup-test");
+    s.setItem("gwira-test", "1");
+    s.removeItem("gwira-test");
     return s;
   } catch {
     return memoryStorage();

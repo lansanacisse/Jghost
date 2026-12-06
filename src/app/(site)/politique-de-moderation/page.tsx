@@ -7,7 +7,7 @@ import { CATEGORIES, STATUS } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Politique de modération",
   description:
-    "Comment LensUp Work examine et publie les signalements, signaler un contenu illicite, contester une décision et exercer le droit de réponse.",
+    "Comment GWIRA examine et publie les signalements, signaler un contenu illicite, contester une décision et exercer le droit de réponse.",
 };
 
 const STATUS_HELP: Record<keyof typeof STATUS, string> = {
@@ -97,7 +97,7 @@ export default function PolitiqueModerationPage() {
 
       <LegalSection id="signaler-un-contenu" title="Signaler un contenu illicite">
         <p>
-          Toute personne peut signaler un contenu publié sur LensUp Work qu&apos;elle estime illicite, par voie électronique à
+          Toute personne peut signaler un contenu publié sur GWIRA qu&apos;elle estime illicite, par voie électronique à
           l&apos;adresse <ContactEmail />. Pour être traité, le signalement indique :
         </p>
         <ul>
@@ -149,7 +149,7 @@ export default function PolitiqueModerationPage() {
 
       <LegalSection id="transparence" title="Transparence">
         <p>
-          À l&apos;ouverture du service, LensUp Work publiera périodiquement le nombre de signalements reçus, publiés et refusés, de
+          À l&apos;ouverture du service, GWIRA publiera périodiquement le nombre de signalements reçus, publiés et refusés, de
           contestations et de rectifications, ainsi que les délais moyens de traitement.
         </p>
       </LegalSection>

@@ -1,4 +1,4 @@
--- LensUp Work : schéma de la base Supabase (signalements, modération, demandes des entreprises).
+-- GWIRA : schéma de la base Supabase (signalements, modération, demandes des entreprises).
 --
 -- Principe de sécurité : le site est public et utilise la clé « anon ». Les visiteurs ne lisent que la vue
 -- public_reports (signalements publiés, sans donnée privée) et n'écrivent qu'à travers deux fonctions

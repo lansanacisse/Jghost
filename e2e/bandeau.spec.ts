@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const MESSAGE = "LensUp Work, prototype 2026. Les entreprises et signalements présentés sont fictifs.";
+const MESSAGE = "GWIRA, prototype 2026. Les entreprises et signalements présentés sont fictifs.";
 
 test.describe("Bande défilante d'avertissement", () => {
   for (const path of ["./", "signaler/", "mentions-legales/", "moderation/"]) {

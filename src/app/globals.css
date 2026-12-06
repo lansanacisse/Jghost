@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Thème LensUp Work : noir sur blanc, minimaliste, police Lato.
+/* Thème GWIRA : noir sur blanc, minimaliste, police Lato.
    Variables au format shadcn/ui pour que les composants s'y branchent directement.
    Seule couleur conservée : l'orange des alertes et des erreurs. Gris assez foncés
    pour rester lisibles (contraste WCAG AA sur fond blanc). */

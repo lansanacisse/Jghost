@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// Les tests tournent sur l'export statique (out/), servi sous /Jghost comme sur GitHub Pages.
+// Les tests tournent sur l'export statique (out/), servi sous /gwira comme sur GitHub Pages.
 // Prérequis : GITHUB_PAGES=true npm run build
 const PORT = 4173;
 
@@ -11,13 +11,13 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["list"]] : "list",
   use: {
-    baseURL: `http://127.0.0.1:${PORT}/Jghost/`,
+    baseURL: `http://127.0.0.1:${PORT}/gwira/`,
     locale: "fr-FR",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: `rm -rf .e2e && mkdir -p .e2e && cp -r out .e2e/Jghost && python3 -m http.server ${PORT} --bind 127.0.0.1 -d .e2e`,
-    url: `http://127.0.0.1:${PORT}/Jghost/`,
+    command: `rm -rf .e2e && mkdir -p .e2e && cp -r out .e2e/gwira && python3 -m http.server ${PORT} --bind 127.0.0.1 -d .e2e`,
+    url: `http://127.0.0.1:${PORT}/gwira/`,
     reuseExistingServer: !process.env.CI,
   },
 });

@@ -228,10 +228,10 @@ describe("avis sur les recrutements", () => {
 
   it("complète un état enregistré avant l'ajout des avis", async () => {
     await store.submitReport(submission);
-    const raw = JSON.parse(storage.getItem("lensup-demo-v2") ?? "{}") as Record<string, unknown>;
+    const raw = JSON.parse(storage.getItem("gwira-demo-v2") ?? "{}") as Record<string, unknown>;
     delete raw.reviews;
     delete raw.reviewSeq;
-    storage.setItem("lensup-demo-v2", JSON.stringify(raw));
+    storage.setItem("gwira-demo-v2", JSON.stringify(raw));
     expect((await createDemoStore(storage).listReviews()).length).toBeGreaterThan(0);
   });
 });

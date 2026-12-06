@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 // Parcours complet en mode démo (base non configurée) : envoi, modération, publication, demande d'entreprise.
 
-const MOD = { email: "moderation@lensup.demo", password: "demo-moderation" };
+const MOD = { email: "moderation@gwira.demo", password: "demo-moderation" };
 const TITLE = "Technicien·ne support informatique";
 const COMPANY = "Société Exemple";
 const CONTEST =
