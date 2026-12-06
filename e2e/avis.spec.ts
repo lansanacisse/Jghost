@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 // Avis sur les recrutements, en mode démo : consultation, envoi, modération puis publication.
 
-const MOD = { email: "moderation@lensup.demo", password: "demo-moderation" };
+const MOD = { email: "moderation@gwira.demo", password: "demo-moderation" };
 const TITLE = "Gestionnaire de paie";
 const COMPANY = "Société Avis Test";
 

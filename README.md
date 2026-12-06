@@ -1,8 +1,8 @@
-# LensUp Work
+# GWIRA
 
 *See beyond the job.* Voyez au-delà des offres d'emploi.
 
-Prototype de LensUp Work, plateforme collaborative permettant de signaler, documenter et consulter les offres d'emploi suspectes (jobs fantômes, annonces régulièrement republiées, offres trompeuses ou frauduleuses), zone de lancement France. Les entreprises et signalements sont fictifs ; rien n'est enregistré.
+Prototype de GWIRA, plateforme collaborative permettant de signaler, documenter et consulter les offres d'emploi suspectes (jobs fantômes, annonces régulièrement republiées, offres trompeuses ou frauduleuses), zone de lancement France. Les entreprises et signalements sont fictifs ; rien n'est enregistré.
 
 ## Pile technique
 
@@ -74,7 +74,7 @@ demande des justificatifs ou change le motif, chaque action est datée dans l'hi
 rectification des entreprises sont traitées depuis l'onglet « Entreprises ».
 
 - **Sans configuration (mode démo)** : les données restent dans le navigateur du visiteur. Compte de modération
-  d'essai : `moderation@lensup.demo` / `demo-moderation`. C'est ce mode que testent les tests navigateur.
+  d'essai : `moderation@gwira.demo` / `demo-moderation`. C'est ce mode que testent les tests navigateur.
 - **Avec Supabase** : base partagée et vrais comptes modérateurs.
 
 ### Avis sur les recrutements

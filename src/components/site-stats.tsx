@@ -24,7 +24,7 @@ export function SiteStats() {
   return (
     <section aria-labelledby="h-chiffres" className="mx-auto max-w-[1240px] px-4 pt-4 pb-6 sm:px-6">
       <h2 id="h-chiffres" className="mb-4 text-xl font-bold">
-        LensUp Work en chiffres
+        GWIRA en chiffres
       </h2>
       <dl className="m-0 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {items.map((item, i) => (

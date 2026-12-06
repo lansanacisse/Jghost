@@ -90,7 +90,7 @@ export const DEMO_EVENTS: ModEvent[] = [
     id: "e4",
     reportId: "GJ-01899",
     at: "2026-11-27T11:02:00Z",
-    actor: "moderation@lensup.demo",
+    actor: "moderation@gwira.demo",
     action: "info_requested",
     note: "Merci de joindre une capture datée montrant l'annonce en ligne il y a plusieurs mois.",
   },

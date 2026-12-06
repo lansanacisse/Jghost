@@ -3,7 +3,7 @@
 import { PauseIcon, PlayIcon } from "lucide-react";
 import { useState } from "react";
 
-const MESSAGE = "LensUp Work, prototype 2026. Les entreprises et signalements présentés sont fictifs.";
+const MESSAGE = "GWIRA, prototype 2026. Les entreprises et signalements présentés sont fictifs.";
 const COPIES = 6;
 
 /**

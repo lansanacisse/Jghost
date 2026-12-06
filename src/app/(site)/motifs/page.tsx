@@ -5,7 +5,7 @@ import { CATEGORIES } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Ce que l'on peut signaler",
-  description: "Les motifs de signalement sur LensUp Work : job fantôme, republication, annonce trompeuse et arnaque.",
+  description: "Les motifs de signalement sur GWIRA : job fantôme, republication, annonce trompeuse et arnaque.",
 };
 
 export default function MotifsPage() {

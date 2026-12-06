@@ -27,7 +27,7 @@ export function ReportView({ id, initial }: { id: string; initial: Report | null
         if (found) {
           setR(found);
           setState("ready");
-          if (!initial) document.title = `${found.title}, ${found.company} | LensUp Work`;
+          if (!initial) document.title = `${found.title}, ${found.company} | GWIRA`;
         } else if (!initial) setState("missing");
       })
       .catch(() => alive && !initial && setState("error"));

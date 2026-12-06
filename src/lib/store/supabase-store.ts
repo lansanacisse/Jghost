@@ -104,7 +104,7 @@ interface Session {
 
 const PUBLIC_COLUMNS =
   "id,status,cat,title,company,contract_type,city,platform,url,pub_date,last_seen,description,sector,size,submitted_at,published_at,reply_date,reply_text,observations,history";
-const SESSION_KEY = "lensup-supabase-session";
+const SESSION_KEY = "gwira-supabase-session";
 
 export function rowToModReport(r: ReportRow): ModReport {
   return {

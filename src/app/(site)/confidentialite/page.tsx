@@ -9,7 +9,7 @@ const DATABASE = Boolean(SUPABASE_URL);
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité",
-  description: "Données personnelles traitées par LensUp Work, durées de conservation et droits des personnes (RGPD).",
+  description: "Données personnelles traitées par GWIRA, durées de conservation et droits des personnes (RGPD).",
 };
 
 const PLANNED = [

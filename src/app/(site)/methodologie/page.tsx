@@ -49,7 +49,7 @@ export default function MethodologiePage() {
       </ol>
       <p className="mt-8 text-muted-foreground">
         <strong className="font-semibold text-foreground">Un signalement n&apos;est pas une preuve d&apos;irrégularité.</strong>{" "}
-        LensUp Work documente des observations, il ne se prononce pas sur les intentions des employeurs.
+        GWIRA documente des observations, il ne se prononce pas sur les intentions des employeurs.
       </p>
       <p className="mt-4 text-muted-foreground">
         Les motifs possibles sont décrits dans{" "}

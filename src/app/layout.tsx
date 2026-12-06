@@ -9,7 +9,7 @@ import { DemoBanner } from "@/components/demo-banner";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "LensUp Work : voyez au-delà des offres d'emploi", template: "%s | LensUp Work" },
+  title: { default: "GWIRA : voyez au-delà des offres d'emploi", template: "%s | GWIRA" },
   description:
     "Plateforme collaborative pour signaler, documenter et consulter les offres d'emploi suspectes : jobs fantômes, annonces republiées, offres trompeuses ou frauduleuses.",
 };

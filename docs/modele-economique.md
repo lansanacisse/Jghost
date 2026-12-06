@@ -1,8 +1,8 @@
-# GhostJob — Modèle économique
+# GWIRA — Modèle économique
 
 4 déc. 2026 · L. Ci
 
-GhostJob est gratuit pour les candidats et financé par ceux qui subissent ou combattent les jobs fantômes, jamais par les recruteurs signalés.
+GWIRA est gratuit pour les candidats et financé par ceux qui subissent ou combattent les jobs fantômes, jamais par les recruteurs signalés.
 
 ## Principes
 
@@ -11,7 +11,7 @@ GhostJob est gratuit pour les candidats et financé par ceux qui subissent ou co
 - **Droit de réponse gratuit** : toute entreprise concernée peut répondre publiquement sans payer.
 - **Données personnelles jamais vendues** : seules des informations sur les offres et les entreprises, déjà publiées et modérées, sont partagées.
 
-Cette indépendance est un argument : personne ne peut soupçonner GhostJob d'être payé par ceux qu'il signale.
+Cette indépendance est un argument : personne ne peut soupçonner GWIRA d'être payé par ceux qu'il signale.
 
 ## Qui paie et pourquoi
 
