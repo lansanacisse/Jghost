@@ -22,10 +22,17 @@ export function SiteHeader() {
   const onReportPage = pathname.startsWith("/signaler");
 
   return (
-    <header className="sticky top-0 z-40 bg-hero-from/85 backdrop-blur supports-[backdrop-filter]:bg-hero-from/70">
+    <header className="relative z-40 bg-hero-from">
       <div className="mx-auto flex h-20 max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6">
         <Brand />
         <nav aria-label="Navigation principale" className="flex items-center gap-3.5 text-sm sm:gap-6">
+          <Link
+            href="/avis/"
+            aria-current={pathname.startsWith("/avis") ? "page" : undefined}
+            className="inline-flex min-h-11 items-center text-[15px] text-foreground hover:underline aria-[current=page]:font-semibold"
+          >
+            Avis<span className="hidden sm:inline">&nbsp;recrutements</span>
+          </Link>
           {!onReportPage && (
             <Button asChild className="h-11 px-4 text-[15px] sm:h-12 sm:px-7">
               <Link href="/signaler/">

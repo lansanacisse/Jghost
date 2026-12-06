@@ -10,6 +10,7 @@ const SECTIONS: { title: string; links: readonly FooterLink[] }[] = [
     title: "Le projet",
     links: [
       { href: "/", label: "Signalements" },
+      { href: "/avis/", label: "Avis sur les recrutements" },
       { href: "/methodologie/", label: "Méthodologie" },
     ],
   },
@@ -17,6 +18,7 @@ const SECTIONS: { title: string; links: readonly FooterLink[] }[] = [
     title: "Participer",
     links: [
       { href: "/signaler/", label: "Signaler une offre" },
+      { href: "/laisser-un-avis/", label: "Laisser un avis" },
       { href: "/motifs/", label: "Ce que l'on peut signaler" },
     ],
   },

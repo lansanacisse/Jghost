@@ -42,12 +42,15 @@ src/app/(site)/            pages publiques (en-tête et pied de page communs)
   signalements/[id]/       une page statique par signalement de démonstration
   signalement/             fiche des signalements publiés ensuite (?id=GJ-…)
   signaler/                formulaire en 3 étapes
+  avis/                    avis sur les recrutements : synthèse par entreprise, recherche, liste
+  laisser-un-avis/         formulaire d'avis (processus, issue, salaire annoncé et proposé, note)
 src/app/moderation/        espace modération (connexion, file, décisions, demandes des entreprises)
 src/components/            composants de l'application
 src/components/ui/         composants shadcn/ui
 src/lib/data.ts            données de démonstration et types
 src/lib/reports.ts         recherche, filtres, tri (testés)
 src/lib/validation.ts      validation du formulaire (testée)
+src/lib/reviews.ts         avis : libellés, validation, synthèse par entreprise (testés)
 src/lib/store/             couche de données : mode démo (navigateur) ou Supabase (testée)
 supabase/schema.sql        tables, règles d'accès et fonctions de la base
 supabase/seed.sql          données de démonstration (générées par scripts/generate-seed.ts)
@@ -72,6 +75,17 @@ rectification des entreprises sont traitées depuis l'onglet « Entreprises ».
 - **Sans configuration (mode démo)** : les données restent dans le navigateur du visiteur. Compte de modération
   d'essai : `moderation@lensup.demo` / `demo-moderation`. C'est ce mode que testent les tests navigateur.
 - **Avec Supabase** : base partagée et vrais comptes modérateurs.
+
+### Avis sur les recrutements
+
+Les candidats peuvent laisser un avis sur un processus de recrutement : étapes, nombre d'entretiens, durée, issue
+(offre, refus, pas de réponse…), salaire annoncé et salaire proposé, constats cochés, note de 1 à 5, témoignage et
+conseil. Chaque avis arrive dans l'onglet « Avis » de la modération et n'est publié qu'après validation ; l'e-mail
+n'est jamais publié. La page `/avis/` affiche par entreprise la note moyenne, le taux de réponse, le nombre
+d'entretiens moyen et le salaire proposé médian.
+
+Base Supabase déjà créée avant l'ajout des avis : exécutez seulement la section « Avis sur les processus de
+recrutement » de `supabase/schema.sql`.
 
 ### Brancher Supabase
 
