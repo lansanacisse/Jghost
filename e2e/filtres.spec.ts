@@ -145,7 +145,7 @@ test.describe("Accueil : recherche avancée", () => {
 
   test("l'ancienne adresse /explorer/ renvoie vers l'accueil avec ses critères", async ({ page }) => {
     await page.goto("explorer/?motif=FRAUD");
-    await expect(page).toHaveURL(/\/Jghost\/\?motif=FRAUD$/);
+    await expect(page).toHaveURL(/\/gwira\/\?motif=FRAUD$/);
     await expect(count(page)).toContainText("1 offre sur 7");
   });
 });

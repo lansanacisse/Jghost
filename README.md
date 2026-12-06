@@ -21,7 +21,7 @@ npm run lint
 npm run build      # export statique dans out/
 ```
 
-Tests navigateur (Playwright), sur l'export statique servi sous `/Jghost` :
+Tests navigateur (Playwright), sur l'export statique servi sous `/gwira` :
 
 ```sh
 GITHUB_PAGES=true npm run build
@@ -31,7 +31,7 @@ npx playwright test
 
 Ils vérifient les filtres (cumul, adresse, états vides) et l'absence de débordement et d'erreur JavaScript sur 5 pages à 6 largeurs (320 à 1920 px). La CI les exécute à chaque PR.
 
-Pour reproduire le build de production (servi sous `/Jghost`) : `GITHUB_PAGES=true npm run build`.
+Pour reproduire le build de production (servi sous `/gwira`) : `GITHUB_PAGES=true npm run build`.
 
 ## Structure
 
