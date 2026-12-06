@@ -6,6 +6,8 @@ const PAGES = [
   "./",
   "signalements/GJ-01842/",
   "signaler/",
+  "avis/",
+  "laisser-un-avis/",
   "motifs/",
   "methodologie/",
   "moderation/",

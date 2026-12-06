@@ -1,6 +1,9 @@
 // Contrat de la couche de données, commun au mode démo (navigateur) et au mode Supabase.
 
 import type { CategoryCode, CompanySize, ContractType, ObservationKind, Report, ReportStatus } from "@/lib/data";
+import type { ModReview, Review, ReviewDecision, ReviewSubmission } from "@/lib/reviews";
+
+export type { ModReview, Review, ReviewDecision, ReviewSubmission } from "@/lib/reviews";
 
 /** Ce qu'un candidat envoie depuis le formulaire « Signaler une offre ». */
 export interface Submission {
@@ -109,6 +112,9 @@ export interface Store {
   getPublished(id: string): Promise<Report | null>;
   submitReport(s: Submission): Promise<{ id: string }>;
   submitCompanyRequest(r: { reportId: string; kind: RequestKind; email: string; message: string }): Promise<void>;
+  /** Avis publiés sur les processus de recrutement, les plus récents d'abord. */
+  listReviews(): Promise<Review[]>;
+  submitReview(r: ReviewSubmission): Promise<{ id: string }>;
 
   // Espace modération (réservé aux modérateurs connectés)
   getSession(): Promise<{ email: string } | null>;
@@ -119,4 +125,7 @@ export interface Store {
   listRequests(): Promise<CompanyRequest[]>;
   decide(reportId: string, decision: Decision): Promise<void>;
   resolveRequest(requestId: string, accept: boolean, note: string): Promise<void>;
+  /** Tous les avis, y compris en attente et rejetés. */
+  listReviewQueue(): Promise<ModReview[]>;
+  decideReview(reviewId: string, decision: ReviewDecision): Promise<void>;
 }

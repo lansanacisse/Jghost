@@ -2,10 +2,11 @@
 // Utilisé tant que Supabase n'est pas configuré, et dans les tests.
 
 import { REPORTS, type Report } from "@/lib/data";
+import { isOutcome, toPublicReview } from "@/lib/reviews";
 
-import { DEMO_EVENTS, DEMO_QUEUE, DEMO_REQUESTS, seedToModReport } from "./demo-seed";
+import { DEMO_EVENTS, DEMO_QUEUE, DEMO_REQUESTS, DEMO_REVIEWS, seedToModReport } from "./demo-seed";
 import { toPublicReport } from "./mapping";
-import type { CompanyRequest, Decision, EventAction, ModEvent, ModReport, RequestKind, Store, Submission } from "./types";
+import type { CompanyRequest, Decision, EventAction, ModEvent, ModReport, ModReview, RequestKind, Store, Submission } from "./types";
 
 /** Identifiants du compte modérateur de démonstration (affichés sur l'écran de connexion en mode démo). */
 export const DEMO_MODERATOR = { email: "moderation@lensup.demo", password: "demo-moderation" } as const;
@@ -23,6 +24,9 @@ interface DemoState {
   reports: ModReport[];
   events: ModEvent[];
   requests: CompanyRequest[];
+  /** Absent des états enregistrés avant l'ajout des avis : complété au chargement. */
+  reviews?: ModReview[];
+  reviewSeq?: number;
   seq: number;
 }
 
@@ -31,6 +35,8 @@ const initialState = (): DemoState => ({
   reports: [...REPORTS.map(seedToModReport), ...structuredClone(DEMO_QUEUE)],
   events: structuredClone(DEMO_EVENTS),
   requests: structuredClone(DEMO_REQUESTS),
+  reviews: structuredClone(DEMO_REVIEWS),
+  reviewSeq: 122,
   seq: 1910,
 });
 
@@ -63,7 +69,12 @@ export function createDemoStore(storage: KeyValueStorage = browserStorage(), now
   const load = (): DemoState => {
     try {
       const raw = storage.getItem(STATE_KEY);
-      if (raw) return JSON.parse(raw) as DemoState;
+      if (raw) {
+        const state = JSON.parse(raw) as DemoState;
+        state.reviews ??= structuredClone(DEMO_REVIEWS);
+        state.reviewSeq ??= 122;
+        return state;
+      }
     } catch {
       /* état illisible : on repart des données de démonstration */
     }
@@ -148,6 +159,49 @@ export function createDemoStore(storage: KeyValueStorage = browserStorage(), now
       });
       log(s, r.reportId, "Entreprise", "request_received");
       save(s);
+    },
+
+    async listReviews() {
+      return (load().reviews ?? [])
+        .filter((r) => r.status === "PUBLISHED")
+        .map(toPublicReview)
+        .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+    },
+
+    async submitReview(sub) {
+      required(sub.company, "Entreprise manquante.");
+      required(sub.title, "Intitulé manquant.");
+      if (!isOutcome(sub.outcome)) throw new Error("Issue de la candidature manquante.");
+      if (!Number.isInteger(sub.rating) || sub.rating < 1 || sub.rating > 5) throw new Error("La note doit être comprise entre 1 et 5.");
+      if (sub.comment.trim().length < 30) throw new Error("Le témoignage doit compter au moins 30 caractères.");
+      const s = load();
+      const seq = s.reviewSeq ?? 122;
+      const id = `AV-${String(seq).padStart(5, "0")}`;
+      s.reviewSeq = seq + 1;
+      (s.reviews ??= []).push({
+        id,
+        status: "PENDING",
+        company: sub.company.trim(),
+        title: sub.title.trim(),
+        contractType: sub.contract,
+        city: sub.city.trim(),
+        appliedMonth: sub.appliedMonth || null,
+        interviews: sub.interviews,
+        duration: sub.duration || null,
+        outcome: sub.outcome,
+        salaryAnnounced: sub.salaryAnnounced,
+        salaryOffered: sub.salaryOffered,
+        rating: sub.rating,
+        tags: [...sub.tags],
+        comment: sub.comment.trim(),
+        advice: sub.advice.trim(),
+        email: sub.email.trim(),
+        submittedAt: iso(),
+        publishedAt: null,
+        decisionNote: null,
+      });
+      save(s);
+      return { id };
     },
 
     async getSession() {
@@ -242,6 +296,28 @@ export function createDemoStore(storage: KeyValueStorage = browserStorage(), now
         }
       }
       log(s, req.reportId, actor, accept ? "request_accepted" : "request_rejected", req.resolutionNote);
+      save(s);
+    },
+
+    async listReviewQueue() {
+      requireModerator();
+      return (load().reviews ?? []).sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
+    },
+
+    async decideReview(reviewId, decision) {
+      requireModerator();
+      const s = load();
+      const r = s.reviews?.find((x) => x.id === reviewId);
+      if (!r) throw new Error("Avis introuvable.");
+      if (decision.kind === "publish") {
+        r.status = "PUBLISHED";
+        r.publishedAt = iso();
+        r.decisionNote = null;
+      } else {
+        required(decision.note, "Indiquez le motif du rejet.");
+        r.status = "REJECTED";
+        r.decisionNote = decision.note.trim();
+      }
       save(s);
     },
   };

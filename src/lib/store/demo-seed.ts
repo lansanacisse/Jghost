@@ -2,7 +2,7 @@
 
 import type { Report } from "@/lib/data";
 
-import type { CompanyRequest, ModEvent, ModReport } from "./types";
+import type { CompanyRequest, ModEvent, ModReport, ModReview } from "./types";
 
 const base = {
   url: "",
@@ -136,3 +136,124 @@ export function seedToModReport(r: Report): ModReport {
     history: r.history,
   };
 }
+
+const review = (r: Partial<ModReview> & Pick<ModReview, "id" | "company" | "title" | "outcome" | "rating" | "comment" | "submittedAt">): ModReview => ({
+  contractType: "CDI",
+  city: "",
+  appliedMonth: null,
+  interviews: 0,
+  duration: null,
+  salaryAnnounced: null,
+  salaryOffered: null,
+  tags: [],
+  advice: "",
+  status: "PUBLISHED",
+  email: "",
+  publishedAt: r.status && r.status !== "PUBLISHED" ? null : r.submittedAt,
+  decisionNote: null,
+  ...r,
+});
+
+/** Avis de démonstration (entreprises fictives) : publiés, puis un avis en attente de modération. */
+export const DEMO_REVIEWS: ModReview[] = [
+  review({
+    id: "AV-00118",
+    company: "Kerlis Digital",
+    title: "Développeur Full-Stack",
+    city: "Nantes",
+    appliedMonth: "2026-09",
+    interviews: 3,
+    duration: "3_4W",
+    outcome: "OFFER",
+    salaryAnnounced: 45000,
+    salaryOffered: 46000,
+    rating: 5,
+    tags: ["CLEAR_JOB", "SALARY_EARLY", "FEEDBACK", "ON_TIME"],
+    comment:
+      "Un appel RH, un entretien technique avec l'équipe puis une rencontre avec le CTO. Chaque étape a été confirmée par e-mail avec la date de retour, et elle a été tenue.",
+    advice: "Préparez une présentation d'un projet personnel : c'est le cœur de l'entretien technique.",
+    submittedAt: "2026-11-05T09:00:00Z",
+  }),
+  review({
+    id: "AV-00117",
+    company: "Altamira Conseil",
+    title: "Data Analyst confirmé (H/F)",
+    city: "Lyon",
+    appliedMonth: "2026-06",
+    interviews: 0,
+    duration: "GT2M",
+    outcome: "NO_REPLY",
+    salaryAnnounced: 42000,
+    rating: 1,
+    comment:
+      "Candidature envoyée en juin, relance en juillet puis en septembre, sans aucun accusé de réception. L'annonce est toujours en ligne en novembre.",
+    submittedAt: "2026-11-02T09:00:00Z",
+  }),
+  review({
+    id: "AV-00115",
+    company: "Altamira Conseil",
+    title: "Consultant·e junior",
+    city: "Paris",
+    appliedMonth: "2026-08",
+    interviews: 4,
+    duration: "1_2M",
+    outcome: "REJECTED",
+    salaryOffered: 36000,
+    rating: 3,
+    tags: ["LONG_TEST", "RESPECTFUL"],
+    comment:
+      "Quatre entretiens dont une étude de cas à rendre en 48 heures (environ une journée de travail). Refus par e-mail type, sans retour sur l'étude de cas malgré ma demande.",
+    advice: "Demandez dès le premier échange combien d'étapes compte le processus.",
+    submittedAt: "2026-10-21T09:00:00Z",
+  }),
+  review({
+    id: "AV-00112",
+    company: "Maison Ondine",
+    title: "Assistant·e commercial·e",
+    city: "Paris",
+    appliedMonth: "2026-07",
+    interviews: 2,
+    duration: "1_2W",
+    outcome: "WITHDREW",
+    salaryAnnounced: 30000,
+    salaryOffered: 26000,
+    rating: 2,
+    tags: ["JOB_DIFFERENT", "SALARY_LOWER"],
+    comment:
+      "L'annonce indiquait un CDI à 30 000 €. Au second entretien, on m'a proposé un statut d'auto-entrepreneur pour l'équivalent de 26 000 €. J'ai retiré ma candidature.",
+    submittedAt: "2026-10-12T09:00:00Z",
+  }),
+  review({
+    id: "AV-00109",
+    company: "Brivane Logistique",
+    title: "Comptable fournisseurs",
+    contractType: "CDD",
+    city: "Tours",
+    appliedMonth: "2026-05",
+    interviews: 1,
+    duration: "3_4W",
+    outcome: "REJECTED",
+    salaryAnnounced: 32000,
+    rating: 3,
+    tags: ["RESPECTFUL"],
+    comment:
+      "Un entretien en visio avec la responsable comptable, agréable et précis sur les missions. Refus reçu trois semaines plus tard, sans explication mais avec un message personnalisé.",
+    submittedAt: "2026-09-30T09:00:00Z",
+  }),
+  review({
+    id: "AV-00121",
+    company: "Brivane Logistique",
+    title: "Chargé·e de recrutement",
+    city: "Tours",
+    appliedMonth: "2026-11",
+    interviews: 1,
+    duration: "1_2W",
+    outcome: "ONGOING",
+    rating: 4,
+    tags: ["FEEDBACK"],
+    comment: "Premier entretien téléphonique la semaine dernière, on m'a annoncé une réponse sous dix jours pour la suite.",
+    email: "candidate@exemple.fr",
+    status: "PENDING",
+    submittedAt: "2026-11-29T16:20:00Z",
+  }),
+];

@@ -217,6 +217,89 @@ revoke all on function submit_report(jsonb), submit_company_request(text, reques
 grant execute on function submit_report(jsonb), submit_company_request(text, request_kind, text, text) to anon, authenticated;
 grant execute on function moderate_report(text, jsonb), resolve_company_request(uuid, boolean, text), is_moderator() to authenticated;
 
+-- Avis sur les processus de recrutement --------------------------------------------------------------
+-- Même principe : les visiteurs lisent la vue public_reviews (avis publiés, sans e-mail) et n'écrivent
+-- qu'à travers submit_review ; la publication passe par moderate_review.
+
+create sequence review_seq start 200;
+
+create table reviews (
+  id text primary key default ('AV-' || lpad(nextval('review_seq')::text, 5, '0')),
+  status text not null default 'PENDING' check (status in ('PENDING', 'PUBLISHED', 'REJECTED')),
+  company text not null check (char_length(company) between 1 and 200),
+  title text not null check (char_length(title) between 1 and 200),
+  contract_type text not null check (contract_type in ('CDI', 'CDD', 'Intérim', 'Alternance', 'Stage', 'Freelance', 'Non précisé')),
+  city text not null default '' check (char_length(city) <= 120),
+  applied_month text check (applied_month ~ '^\d{4}-\d{2}$'),
+  interviews smallint not null default 0 check (interviews between 0 and 10),
+  duration text check (duration in ('LT1W', '1_2W', '3_4W', '1_2M', 'GT2M')),
+  outcome text not null check (outcome in ('OFFER', 'REJECTED', 'NO_REPLY', 'WITHDREW', 'ONGOING')),
+  salary_announced integer check (salary_announced between 5000 and 500000),
+  salary_offered integer check (salary_offered between 5000 and 500000),
+  rating smallint not null check (rating between 1 and 5),
+  tags text[] not null default '{}' check (tags <@ array['CLEAR_JOB', 'SALARY_EARLY', 'FEEDBACK', 'ON_TIME', 'RESPECTFUL',
+    'LONG_TEST', 'JOB_DIFFERENT', 'SALARY_LOWER', 'INAPPROPRIATE']),
+  comment text not null check (char_length(comment) between 30 and 5000),
+  advice text not null default '' check (char_length(advice) <= 2000),
+  email text not null default '' check (char_length(email) <= 320),
+  submitted_at timestamptz not null default now(),
+  published_at timestamptz,
+  decision_note text
+);
+
+alter table reviews enable row level security;
+create policy "modérateurs : lecture des avis" on reviews for select to authenticated using (is_moderator());
+create policy "public : avis publiés" on reviews for select to anon using (status = 'PUBLISHED');
+
+create view public_reviews with (security_invoker = true) as
+  select id, company, title, contract_type, city, applied_month, interviews, duration, outcome, salary_announced,
+         salary_offered, rating, tags, comment, advice, submitted_at, published_at
+  from reviews
+  where status = 'PUBLISHED';
+
+revoke all on reviews from anon, authenticated;
+grant select on reviews to authenticated;
+grant select (id, status, company, title, contract_type, city, applied_month, interviews, duration, outcome, salary_announced,
+              salary_offered, rating, tags, comment, advice, submitted_at, published_at) on reviews to anon;
+grant select on public_reviews to anon, authenticated;
+
+create or replace function submit_review(p jsonb) returns text
+language plpgsql security definer set search_path = public as $$
+declare new_id text;
+begin
+  insert into reviews (status, company, title, contract_type, city, applied_month, interviews, duration, outcome,
+                       salary_announced, salary_offered, rating, tags, comment, advice, email)
+  values ('PENDING', trim(p->>'company'), trim(p->>'title'), p->>'contract', coalesce(trim(p->>'city'), ''),
+          nullif(p->>'appliedMonth', ''), coalesce((p->>'interviews')::smallint, 0), nullif(p->>'duration', ''),
+          p->>'outcome', (p->>'salaryAnnounced')::integer, (p->>'salaryOffered')::integer, (p->>'rating')::smallint,
+          coalesce(array(select jsonb_array_elements_text(p->'tags')), '{}'),
+          trim(p->>'comment'), coalesce(trim(p->>'advice'), ''), coalesce(trim(p->>'email'), ''))
+  returning id into new_id;
+  return new_id;
+end;
+$$;
+
+create or replace function moderate_review(p_review_id text, p_decision jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+declare note text := nullif(trim(coalesce(p_decision->>'note', '')), '');
+begin
+  if not is_moderator() then raise exception 'Accès réservé aux modérateurs.'; end if;
+  if not exists (select 1 from reviews where id = p_review_id) then raise exception 'Avis introuvable.'; end if;
+  if p_decision->>'kind' = 'publish' then
+    update reviews set status = 'PUBLISHED', published_at = now(), decision_note = null where id = p_review_id;
+  elsif p_decision->>'kind' = 'reject' then
+    if note is null then raise exception 'Indiquez le motif du rejet.'; end if;
+    update reviews set status = 'REJECTED', decision_note = note where id = p_review_id;
+  else
+    raise exception 'Décision inconnue : %', p_decision->>'kind';
+  end if;
+end;
+$$;
+
+revoke all on function submit_review(jsonb), moderate_review(text, jsonb) from public, anon, authenticated;
+grant execute on function submit_review(jsonb) to anon, authenticated;
+grant execute on function moderate_review(text, jsonb) to authenticated;
+
 -- Ajouter un modérateur -------------------------------------------------------------------------------
 -- 1. Créez le compte dans Supabase : Authentication > Users > Add user (e-mail + mot de passe).
 -- 2. Exécutez, en remplaçant l'adresse :

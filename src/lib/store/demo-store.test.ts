@@ -179,3 +179,59 @@ describe("outils de modération", () => {
     expect(r.source).toBe("fr.indeed.com/…");
   });
 });
+
+describe("avis sur les recrutements", () => {
+  const avis = {
+    company: "Société Test",
+    title: "Comptable",
+    contract: "CDI" as const,
+    city: "Lille",
+    appliedMonth: "2026-10",
+    interviews: 2,
+    duration: "1_2W" as const,
+    outcome: "REJECTED" as const,
+    salaryAnnounced: 35000,
+    salaryOffered: null,
+    rating: 3,
+    tags: ["FEEDBACK" as const],
+    comment: "Deux entretiens, refus motivé reçu au bout de dix jours.",
+    advice: "",
+    email: "moi@exemple.fr",
+  };
+
+  it("garde un avis envoyé en attente jusqu'à sa publication", async () => {
+    const before = await store.listReviews();
+    expect(before.length).toBeGreaterThan(0);
+    const { id } = await store.submitReview(avis);
+    expect(id).toBe("AV-00122");
+    expect(await store.listReviews()).toHaveLength(before.length);
+
+    await signIn();
+    await store.decideReview(id, { kind: "publish" });
+    const after = await store.listReviews();
+    expect(after[0]).toMatchObject({ id, company: "Société Test", rating: 3 });
+    expect(after[0]).not.toHaveProperty("email");
+  });
+
+  it("réserve la file des avis aux modérateurs et exige un motif de rejet", async () => {
+    await expect(store.listReviewQueue()).rejects.toThrow("Connexion requise.");
+    await signIn();
+    const { id } = await store.submitReview(avis);
+    await expect(store.decideReview(id, { kind: "reject", note: " " })).rejects.toThrow("Indiquez le motif du rejet.");
+    await store.decideReview(id, { kind: "reject", note: "Propos non factuels." });
+    expect((await store.listReviewQueue()).find((r) => r.id === id)).toMatchObject({ status: "REJECTED", decisionNote: "Propos non factuels." });
+  });
+
+  it("refuse une note hors limites", async () => {
+    await expect(store.submitReview({ ...avis, rating: 6 })).rejects.toThrow("note");
+  });
+
+  it("complète un état enregistré avant l'ajout des avis", async () => {
+    await store.submitReport(submission);
+    const raw = JSON.parse(storage.getItem("lensup-demo-v2") ?? "{}") as Record<string, unknown>;
+    delete raw.reviews;
+    delete raw.reviewSeq;
+    storage.setItem("lensup-demo-v2", JSON.stringify(raw));
+    expect((await createDemoStore(storage).listReviews()).length).toBeGreaterThan(0);
+  });
+});

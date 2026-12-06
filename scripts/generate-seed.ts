@@ -2,7 +2,7 @@
 import { writeFileSync } from "node:fs";
 
 import { REPORTS } from "../src/lib/data";
-import { DEMO_EVENTS, DEMO_QUEUE, DEMO_REQUESTS, seedToModReport } from "../src/lib/store/demo-seed";
+import { DEMO_EVENTS, DEMO_QUEUE, DEMO_REQUESTS, DEMO_REVIEWS, seedToModReport } from "../src/lib/store/demo-seed";
 
 const q = (v: string | null | undefined): string => (v === null || v === undefined ? "null" : `'${v.replace(/'/g, "''")}'`);
 const j = (v: unknown): string => (v === null || v === undefined ? "null" : `${q(JSON.stringify(v))}::jsonb`);
@@ -15,6 +15,12 @@ const rows: string[] = [...REPORTS.map(seedToModReport), ...DEMO_QUEUE].map(
 const events = DEMO_EVENTS.map((e) => `(${q(e.reportId)}, ${q(e.at)}, ${q(e.actor)}, ${q(e.action)}, ${q(e.note)})`);
 const requests = DEMO_REQUESTS.map(
   (r) => `(${q(r.reportId)}, ${q(r.kind)}, ${q(r.email)}, ${q(r.message)}, ${q(r.status)}, ${q(r.createdAt)})`,
+);
+
+const n = (v: number | null): string => (v === null ? "null" : String(v));
+const reviews = DEMO_REVIEWS.map(
+  (r) =>
+    `(${q(r.id)}, ${q(r.status)}, ${q(r.company)}, ${q(r.title)}, ${q(r.contractType)}, ${q(r.city)}, ${q(r.appliedMonth)}, ${r.interviews}, ${q(r.duration)}, ${q(r.outcome)}, ${n(r.salaryAnnounced)}, ${n(r.salaryOffered)}, ${r.rating}, ${q(`{${r.tags.join(",")}}`)}, ${q(r.comment)}, ${q(r.advice)}, ${q(r.email)}, ${q(r.submittedAt)}, ${q(r.publishedAt)})`,
 );
 
 const sql = `-- Données de démonstration (générées par scripts/generate-seed.ts, ne pas modifier à la main).
@@ -30,6 +36,10 @@ ${events.join(",\n")};
 
 insert into company_requests (report_id, kind, email, message, status, created_at) values
 ${requests.join(",\n")};
+
+insert into reviews (id, status, company, title, contract_type, city, applied_month, interviews, duration, outcome,
+  salary_announced, salary_offered, rating, tags, comment, advice, email, submitted_at, published_at) values
+${reviews.join(",\n")};
 `;
 writeFileSync(new URL("../supabase/seed.sql", import.meta.url), sql);
-console.log(`seed.sql : ${rows.length} signalements, ${events.length} événements, ${requests.length} demandes`);
+console.log(`seed.sql : ${rows.length} signalements, ${events.length} événements, ${requests.length} demandes, ${reviews.length} avis`);

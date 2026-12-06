@@ -3,8 +3,10 @@
 
 import type { CategoryCode, CompanySize, ContractType, ObservationKind, ReportStatus } from "@/lib/data";
 
+import { toPublicReview, type ReviewDuration, type ReviewOutcome, type ReviewStatus, type ReviewTag } from "@/lib/reviews";
+
 import { toPublicReport } from "./mapping";
-import type { CompanyRequest, EventAction, ModEvent, ModReport, RequestKind, RequestStatus, Store } from "./types";
+import type { CompanyRequest, EventAction, ModEvent, ModReport, ModReview, RequestKind, RequestStatus, Store } from "./types";
 
 export interface ReportRow {
   id: string;
@@ -42,6 +44,54 @@ interface RequestRow {
   created_at: string;
   resolved_at: string | null;
   resolution_note: string | null;
+}
+
+export interface ReviewRow {
+  id: string;
+  status?: ReviewStatus;
+  company: string;
+  title: string;
+  contract_type: ContractType;
+  city: string;
+  applied_month: string | null;
+  interviews: number;
+  duration: ReviewDuration | null;
+  outcome: ReviewOutcome;
+  salary_announced: number | null;
+  salary_offered: number | null;
+  rating: number;
+  tags: ReviewTag[] | null;
+  comment: string;
+  advice: string;
+  email?: string;
+  submitted_at: string;
+  published_at: string | null;
+  decision_note?: string | null;
+}
+
+export function rowToModReview(r: ReviewRow): ModReview {
+  return {
+    id: r.id,
+    status: r.status ?? "PUBLISHED",
+    company: r.company,
+    title: r.title,
+    contractType: r.contract_type,
+    city: r.city,
+    appliedMonth: r.applied_month,
+    interviews: r.interviews,
+    duration: r.duration,
+    outcome: r.outcome,
+    salaryAnnounced: r.salary_announced,
+    salaryOffered: r.salary_offered,
+    rating: r.rating,
+    tags: r.tags ?? [],
+    comment: r.comment,
+    advice: r.advice,
+    email: r.email ?? "",
+    submittedAt: r.submitted_at,
+    publishedAt: r.published_at,
+    decisionNote: r.decision_note ?? null,
+  };
 }
 
 interface Session {
@@ -241,6 +291,16 @@ export function createSupabaseStore(url: string, anonKey: string, opts: Supabase
       );
     },
 
+    async listReviews() {
+      const rows = await api<ReviewRow[]>("public_reviews?select=*&order=published_at.desc", {}, "Impossible de charger les avis.");
+      return rows.map((r) => toPublicReview(rowToModReview(r)));
+    },
+
+    async submitReview(r) {
+      const id = await rpc<string>("submit_review", { p: r }, false, "L'envoi a échoué. Réessayez dans quelques instants.");
+      return { id };
+    },
+
     async getSession() {
       if (!(await token())) return null;
       if (!(await isModerator())) return null;
@@ -290,6 +350,15 @@ export function createSupabaseStore(url: string, anonKey: string, opts: Supabase
         true,
         "La demande n'a pas pu être traitée.",
       );
+    },
+
+    async listReviewQueue() {
+      const rows = await api<ReviewRow[]>("reviews?select=*&order=submitted_at.desc", { auth: true }, "Impossible de charger les avis.");
+      return rows.map(rowToModReview);
+    },
+
+    async decideReview(reviewId, decision) {
+      await rpc("moderate_review", { p_review_id: reviewId, p_decision: decision }, true, "La décision n'a pas pu être enregistrée.");
     },
   };
 }

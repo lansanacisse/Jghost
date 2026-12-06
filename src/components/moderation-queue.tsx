@@ -22,15 +22,17 @@ import {
   type Report,
 } from "@/lib/data";
 import { frDate } from "@/lib/reports";
+import { durationLabel, euros, frMonth, outcomeLabel, tagLabel, type ModReview } from "@/lib/reviews";
 import { DEMO_MODERATOR, getStore, type CompanyRequest, type EventAction, type ModEvent, type ModReport } from "@/lib/store";
 import { findDuplicates } from "@/lib/store/mapping";
 import { cn } from "@/lib/utils";
 
-type TabId = "todo" | "requests" | "published" | "rejected";
+type TabId = "todo" | "requests" | "reviews" | "published" | "rejected";
 
 const TABS: { id: TabId; label: string }[] = [
   { id: "todo", label: "À traiter" },
   { id: "requests", label: "Entreprises" },
+  { id: "reviews", label: "Avis" },
   { id: "published", label: "Publiés" },
   { id: "rejected", label: "Rejetés" },
 ];
@@ -56,6 +58,8 @@ const ACTION_LABEL: Record<EventAction, string> = {
 
 /** Auteurs génériques enregistrés par le site : inutile de les répéter dans l'historique. */
 const ANONYMOUS_ACTORS = new Set(["Candidat", "Entreprise"]);
+
+const REVIEW_STATUS = { PENDING: "À traiter", PUBLISHED: "Publié", REJECTED: "Rejeté" } as const;
 
 const KIND_LABEL = { claim: "Réponse de l'entreprise", contest: "Demande de rectification" } as const;
 const REQUEST_STATUS = { open: "À traiter", accepted: "Acceptée", rejected: "Refusée" } as const;
@@ -179,6 +183,7 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
   const [reports, setReports] = useState<ModReport[]>([]);
   const [requests, setRequests] = useState<CompanyRequest[]>([]);
   const [published, setPublished] = useState<Report[]>([]);
+  const [reviews, setReviews] = useState<ModReview[]>([]);
   const [tab, setTab] = useState<TabId>("todo");
   const [selId, setSelId] = useState("");
   const [loadError, setLoadError] = useState("");
@@ -186,8 +191,9 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
 
   const refresh = useCallback(async () => {
     try {
-      const [q, r, p] = await Promise.all([store.listQueue(), store.listRequests(), store.listPublished()]);
+      const [q, r, p, v] = await Promise.all([store.listQueue(), store.listRequests(), store.listPublished(), store.listReviewQueue()]);
       setReports(q);
+      setReviews(v);
       setRequests(r);
       setPublished(p);
       setLoadError("");
@@ -205,16 +211,20 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
   const counts: Record<TabId, number> = {
     todo: reports.filter((r) => inTab("todo", r)).length,
     requests: requests.filter((r) => r.status === "open").length,
+    reviews: reviews.filter((r) => r.status === "PENDING").length,
     published: reports.filter((r) => inTab("published", r)).length,
     rejected: reports.filter((r) => inTab("rejected", r)).length,
   };
 
-  const visibleReports = tab === "requests" ? [] : reports.filter((r) => inTab(tab, r));
+  const visibleReports = tab === "requests" || tab === "reviews" ? [] : reports.filter((r) => inTab(tab, r));
   // Demandes à traiter d'abord, puis les plus récentes.
   const visibleRequests = tab === "requests" ? [...requests].sort((a, b) => Number(b.status === "open") - Number(a.status === "open")) : [];
   const currentReport = visibleReports.find((r) => r.id === selId) ?? visibleReports[0];
   const currentRequest = visibleRequests.find((r) => r.id === selId) ?? visibleRequests[0];
-  const empty = loaded && visibleReports.length === 0 && visibleRequests.length === 0;
+  // Avis à traiter d'abord, puis les plus récents.
+  const visibleReviews = tab === "reviews" ? [...reviews].sort((a, b) => Number(b.status === "PENDING") - Number(a.status === "PENDING")) : [];
+  const currentReview = visibleReviews.find((r) => r.id === selId) ?? visibleReviews[0];
+  const empty = loaded && visibleReports.length === 0 && visibleRequests.length === 0 && visibleReviews.length === 0;
 
   return (
     <>
@@ -238,7 +248,7 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
                 aria-hidden="true"
                 className={cn(
                   "min-w-6 rounded-full px-1.5 text-center text-[13px] leading-6",
-                  counts[t.id] > 0 && (t.id === "todo" || t.id === "requests") ? "bg-brand text-white" : "bg-muted text-muted-foreground",
+                  counts[t.id] > 0 && (t.id === "todo" || t.id === "requests" || t.id === "reviews") ? "bg-brand text-white" : "bg-muted text-muted-foreground",
                 )}
               >
                 {counts[t.id]}
@@ -270,7 +280,7 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
         <p className="py-10 text-muted-foreground">Aucun élément dans cet onglet.</p>
       ) : (
         <div className="grid items-start gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
-          <section aria-label={tab === "requests" ? "Demandes des entreprises" : "Dossiers"} className="min-w-0">
+          <section aria-label={tab === "requests" ? "Demandes des entreprises" : tab === "reviews" ? "Avis" : "Dossiers"} className="min-w-0">
             <ul className="flex flex-col gap-2">
               {visibleReports.map((r) => (
                 <li key={r.id}>
@@ -304,9 +314,27 @@ function Dashboard({ email, onSignOut }: { email: string; onSignOut: () => void 
                   </ListButton>
                 </li>
               ))}
+              {visibleReviews.map((v) => (
+                <li key={v.id}>
+                  <ListButton current={currentReview?.id === v.id} onClick={() => setSelId(v.id)}>
+                    <span className="flex items-baseline justify-between gap-3 text-[13px]">
+                      <span className="font-mono text-muted-foreground">{v.id}</span>
+                      <span className={cn("font-medium", v.status === "PENDING" ? "text-info" : "text-muted-foreground")}>
+                        {REVIEW_STATUS[v.status]}
+                      </span>
+                    </span>
+                    <span className="mt-1 block font-semibold leading-snug">{v.title}</span>
+                    <span className="block text-sm text-muted-foreground">{v.company}</span>
+                    <span className="mt-2 block text-[13px] text-muted-foreground">
+                      {v.rating}/5, {outcomeLabel(v.outcome).toLowerCase()}, reçu le {dateOnly(v.submittedAt)}
+                    </span>
+                  </ListButton>
+                </li>
+              ))}
             </ul>
           </section>
 
+          {currentReview && <ReviewPanel key={currentReview.id} review={currentReview} onChanged={refresh} />}
           {currentReport && (
             <ReportPanel key={currentReport.id} report={currentReport} all={reports} published={published} onChanged={refresh} />
           )}
@@ -767,6 +795,110 @@ function RequestPanel({ request: q, report, onChanged }: { request: CompanyReque
         </p>
       </Block>
       <History reportId={q.reportId} version={`${q.status}-${feedback?.text ?? ""}`} />
+    </section>
+  );
+}
+
+/** Fiche d'un avis : contenu complet et décision (publier ou rejeter). */
+function ReviewPanel({ review: v, onChanged }: { review: ModReview; onChanged: () => Promise<void> }) {
+  const store = getStore();
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [feedback, setFeedback] = useState<{ text: string; error: boolean } | null>(null);
+
+  const decide = async (publish: boolean) => {
+    setBusy(true);
+    setFeedback(null);
+    try {
+      await store.decideReview(v.id, publish ? { kind: "publish" } : { kind: "reject", note });
+      setFeedback({ text: publish ? "Avis publié." : "Avis rejeté.", error: false });
+      setNote("");
+      await onChanged();
+    } catch (err) {
+      setFeedback({ text: errorText(err, "L'action a échoué."), error: true });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const facts: [string, React.ReactNode][] = [
+    ["Contrat", shownContract(v.contractType) ?? "Non précisé"],
+    ["Localisation", v.city || "Non précisée"],
+    ["Candidature", v.appliedMonth ? frMonth(v.appliedMonth) : "Non précisée"],
+    ["Issue", outcomeLabel(v.outcome)],
+    ["Entretiens", String(v.interviews)],
+    ["Durée", v.duration ? durationLabel(v.duration) : "Non précisée"],
+    ["Salaire annoncé", v.salaryAnnounced !== null ? euros(v.salaryAnnounced) : "Non renseigné"],
+    ["Salaire proposé", v.salaryOffered !== null ? euros(v.salaryOffered) : "Non renseigné"],
+  ];
+
+  return (
+    <section aria-labelledby="v-title" className={panelClass}>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[13px]">
+        <span className="font-mono text-muted-foreground">{v.id}</span>
+        <span className={cn("font-medium", v.status === "PENDING" ? "text-info" : "text-muted-foreground")}>{REVIEW_STATUS[v.status]}</span>
+      </div>
+      <h2 id="v-title" className="mt-1 text-[24px] leading-tight font-bold">
+        {v.title}
+      </h2>
+      <p className="mt-1 text-muted-foreground">
+        {v.company}, note {v.rating}/5, reçu le {dateTime(v.submittedAt)}
+      </p>
+
+      <Block title="Processus">
+        <Facts items={facts} />
+        {v.tags.length > 0 && <p className="mt-4 text-[15px]">Constats : {v.tags.map(tagLabel).join(" ; ")}.</p>}
+      </Block>
+
+      <Block title="Témoignage">
+        <blockquote className="m-0 rounded-xl bg-muted px-4 py-3 whitespace-pre-line">{v.comment}</blockquote>
+        {v.advice && (
+          <p className="mt-3 text-[15px]">
+            <span className="text-muted-foreground">Conseil : </span>
+            {v.advice}
+          </p>
+        )}
+        <p className="mt-3 text-[15px]">
+          <span className="text-muted-foreground">Contact (privé) : </span>
+          {v.email ? (
+            <a href={`mailto:${v.email}?subject=${encodeURIComponent(`Votre avis ${v.id}`)}`} className="text-brand">
+              {v.email}
+            </a>
+          ) : (
+            "aucun"
+          )}
+        </p>
+      </Block>
+
+      <Block title="Décision" className="border-t border-border pt-8">
+        {v.status !== "PENDING" && (
+          <p className="mb-4 text-[15px]">
+            {v.status === "PUBLISHED" ? `Publié le ${v.publishedAt ? dateTime(v.publishedAt) : "date inconnue"}.` : "Rejeté."}
+            {v.decisionNote && <span className="block text-muted-foreground">Motif : {v.decisionNote}</span>}
+          </p>
+        )}
+        <p className="mb-4 text-sm text-muted-foreground">
+          Vérifiez que l&apos;avis décrit des faits, ne nomme ni ne permet d&apos;identifier une personne et ne contient pas de
+          propos injurieux ou diffamatoires.
+        </p>
+        <Label htmlFor="v-note">Motif du rejet (obligatoire pour rejeter)</Label>
+        <Textarea id="v-note" rows={2} value={note} onChange={(e) => setNote(e.target.value)} />
+        <div className="mt-4 flex flex-wrap gap-2">
+          {v.status !== "PUBLISHED" && (
+            <Button type="button" disabled={busy} onClick={() => decide(true)}>
+              Publier
+            </Button>
+          )}
+          {v.status !== "REJECTED" && (
+            <Button type="button" variant="outline" disabled={busy} onClick={() => decide(false)}>
+              {v.status === "PUBLISHED" ? "Retirer et rejeter" : "Rejeter"}
+            </Button>
+          )}
+        </div>
+        <p role="status" className={cn("mt-3 min-h-6 text-[15px]", feedback?.error ? "text-contested" : "text-published")}>
+          {feedback?.text}
+        </p>
+      </Block>
     </section>
   );
 }
