@@ -1,6 +1,5 @@
 "use client";
 
-import { ScanEyeIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -9,10 +8,7 @@ import { Button } from "@/components/ui/button";
 export function Brand() {
   return (
     <Link href="/" className="inline-flex min-h-11 items-center gap-3 hover:text-foreground">
-      <span className="flex flex-col items-center leading-none">
-        <ScanEyeIcon className="mb-1 size-6 text-foreground" strokeWidth={2.25} aria-hidden="true" />
-        <span className="text-[15px] font-bold tracking-tight text-foreground">GWIRA</span>
-      </span>
+      <span className="text-[19px] leading-none font-bold tracking-tight text-foreground">GWIRA</span>
     </Link>
   );
 }
